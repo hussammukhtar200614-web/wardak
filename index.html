@@ -540,12 +540,31 @@ const PG=["صفحة واحدة","صفحتين","صفحات","صفحة"],DY=["ي�
 const RECITERS={afasy:["Mishary Alafasy","مشاري العفاسي","Alafasy_128kbps"],minsh:["Al-Minshawi, murattal","المنشاوي (مرتّل)","Minshawy_Murattal_128kbps"],minshm:["Al-Minshawi, mujawwad","المنشاوي (مجوّد)","Minshawy_Mujawwad_192kbps"],husr:["Al-Husary","الحصري","Husary_128kbps"],husrm:["Al-Husary, teaching","الحصري (المعلّم)","Husary_Muallim_128kbps"],basit:["Abdul Basit","عبد الباسط عبد الصمد","Abdul_Basit_Murattal_192kbps"],sudais:["As-Sudais","السديس","Abdurrahmaan_As-Sudais_192kbps"],maher:["Maher Al-Muaiqly","ماهر المعيقلي","MaherAlMuaiqly128kbps"]};
 const rname=()=>{const r=RECITERS[S.settings.reciter];return L(r[0],r[1])};
 // each ayah is its own file on everyayah.com. A hosted copy of وردك streams it in place; inside claude.ai (where pages can't play other sites' audio) it opens in a new tab
-// The bare everyayah.com host stopped answering (its DNS points at a server that never replies), so every stream hung.
-// www.everyayah.com serves the same files with CORS and range support; quranicaudio mirrors the same folders as a second try.
-const AHOSTS=["https://www.everyayah.com/data/","https://mirrors.quranicaudio.com/everyayah/"],NOMIRROR=new Set(["MaherAlMuaiqly128kbps"]);
-let AHOST=0;// the host that worked last, for this session
-const hostsFor=()=>NOMIRROR.has(RECITERS[S.settings.reciter][2])?AHOSTS.slice(0,1):AHOSTS;
-const audioURL=(n,a,h)=>{const hs=hostsFor();return`${hs[(h??AHOST)%hs.length]}${RECITERS[S.settings.reciter][2]}/${String(n).padStart(3,"0")}${String(a).padStart(3,"0")}.mp3`};
+// Where each reciter's ayat can come from, tried in order until one plays. everyayah.com and its quranicaudio mirror sit on
+// one CDN (BunnyCDN), and some of its edge servers don't answer on some networks: which one a browser gets depends on its DNS,
+// so one browser can fail while another on the same computer works. quran.com and islamic.network are separate networks.
+// cors: the file can also be saved for offline (islamic.network doesn't allow that, but plays fine).
+const AYC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+const AYG=AYC.reduce((o,c,i)=>(o.push(o[i]+c),o),[0]);// ayat before each surah, for islamic.network's 1–6236 numbering
+const p3=(n,a)=>String(n).padStart(3,"0")+String(a).padStart(3,"0");
+const EA=d=>({id:"ea",cors:true,u:(n,a)=>`https://www.everyayah.com/data/${d}/${p3(n,a)}.mp3`}),
+ MR=d=>({id:"mirror",cors:true,u:(n,a)=>`https://mirrors.quranicaudio.com/everyayah/${d}/${p3(n,a)}.mp3`}),
+ QC=d=>({id:"qurancom",cors:true,u:(n,a)=>`https://verses.quran.com/${d}/${p3(n,a)}.mp3`}),
+ IN=(b,e)=>({id:"islamicnet",cors:false,u:(n,a)=>`https://cdn.islamic.network/quran/audio/${b}/${e}/${AYG[n-1]+a}.mp3`});
+const ASRC={afasy:[EA("Alafasy_128kbps"),QC("Alafasy/mp3"),IN(128,"ar.alafasy"),MR("Alafasy_128kbps")],
+ minsh:[EA("Minshawy_Murattal_128kbps"),QC("Minshawi/Murattal/mp3"),MR("Minshawy_Murattal_128kbps")],
+ minshm:[EA("Minshawy_Mujawwad_192kbps"),QC("Minshawi/Mujawwad/mp3"),IN(64,"ar.minshawimujawwad"),MR("Minshawy_Mujawwad_192kbps")],
+ husr:[EA("Husary_128kbps"),IN(128,"ar.husary"),MR("Husary_128kbps")],
+ husrm:[EA("Husary_Muallim_128kbps"),MR("Husary_Muallim_128kbps")],
+ basit:[EA("Abdul_Basit_Murattal_192kbps"),QC("AbdulBaset/Murattal/mp3"),IN(192,"ar.abdulbasitmurattal"),MR("Abdul_Basit_Murattal_192kbps")],
+ sudais:[EA("Abdurrahmaan_As-Sudais_192kbps"),QC("Sudais/mp3"),IN(192,"ar.abdurrahmaansudais"),MR("Abdurrahmaan_As-Sudais_192kbps")],
+ maher:[EA("MaherAlMuaiqly128kbps"),IN(128,"ar.mahermuaiqly")]};
+const hostsFor=()=>ASRC[S.settings.reciter]||ASRC.afasy;
+// the source that played last, per reciter, kept between visits so a blocked server costs one short wait, not one per visit
+const ASK="ward-audiosrc";let AHM={};try{AHM=JSON.parse(localStorage.getItem(ASK)||"{}")||{}}catch{}
+const ahostGet=()=>(AHM[S.settings.reciter]|0)%hostsFor().length;
+function ahostSet(h){h%=hostsFor().length;if(AHM[S.settings.reciter]===h)return;AHM[S.settings.reciter]=h;try{localStorage.setItem(ASK,JSON.stringify(AHM))}catch{}}
+const audioURL=(n,a,h)=>{const hs=hostsFor();return hs[(h??ahostGet())%hs.length].u(n,a)};
 const akey=(n,a)=>S.settings.reciter+"/"+String(n).padStart(3,"0")+String(a).padStart(3,"0");
 // Alafasy's whole Quran ships with the planner: one file per surah, with byte offsets for each ayah
 let AIDX=null,aidxLoad=null;const SBLOB=new Map();
@@ -572,14 +591,14 @@ const canPlay=(n,a)=>HAVE.has(akey(n,a))||builtin(n,a)||canStream();
 // fetch one ayah from the first host that answers (8 s each), save it on this device, and hand back a playable blob
 const SAVING=new Map();
 function fetchAyah(x,nosave){const k=akey(x.n,x.a);if(SAVING.has(k))return SAVING.get(k);
- const p=(async()=>{const hs=hostsFor();for(let t=0;t<hs.length;t++){const h=(AHOST+t)%hs.length,ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
-  try{const r=await fetch(audioURL(x.n,x.a,h),{signal:ac.signal});if(!r.ok)continue;const b=await r.blob();if(b.size<200)continue;AHOST=h;
+ const p=(async()=>{const hs=hostsFor(),h0=ahostGet();for(let t=0;t<hs.length;t++){const h=(h0+t)%hs.length;if(!hs[h].cors)continue;const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);
+  try{const r=await fetch(audioURL(x.n,x.a,h),{signal:ac.signal});if(!r.ok)continue;const b=await r.blob();if(b.size<200)continue;
    if(S.settings.keepAudio&&!nosave)aPutMany([[k,b]]).then(()=>{HAVE.add(k)}).catch(()=>{});return b}catch{}finally{clearTimeout(to)}}
   return null})().finally(()=>SAVING.delete(k));SAVING.set(k,p);return p}
 async function srcFor(x){const k=akey(x.n,x.a);
  if(HAVE.has(k)){const b=await aGet(k).catch(()=>null);if(b)return{url:URL.createObjectURL(b),blob:true}}
  if(builtin(x.n,x.a)){const b=await builtinBlob(x.n,x.a).catch(()=>null);if(b)return{url:URL.createObjectURL(b),blob:true}}
- return canStream()?{url:audioURL(x.n,x.a),blob:false}:null}
+ return canStream()?{url:audioURL(x.n,x.a),blob:false,h:ahostGet()}:null}
 const listenLink=(n,a,label,mode)=>canPlay(n,a)?`<button class="listen" data-play="${n}:${a}" data-mode="${mode||"one"}">▶ ${label||L("Play","تشغيل")} · ${esc(rname())}</button>`:`<a class="listen" href="${audioURL(n,a)}" target="_blank" rel="noopener">▶ ${label||L("Listen","استمع")} · ${esc(rname())}</a>`;
 // ---- recitation audio kept on this device (IndexedDB), imported from verse-by-verse files named like 017001.mp3 ----
 const HAVE=new Set();let ADB=null,audioMsg="",importing=false,audioOpen=false;
@@ -1315,8 +1334,8 @@ const SPEEDS=[.75,1,1.25],REPS=[1,3,5,0];
 const player={a:null,url:null,list:null,i:-1,tok:0,next:null,warm:null,played:0,err:null,loading:false,cont:true,to:null,unlocked:false,tries:0,save:null,ab:null};
 const SILENT="data:audio/wav;base64,UklGRrQBAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YZABAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICA";
 const top0=()=>scrollTo({top:0,left:0,behavior:"instant"});
-// ayah counts per surah: audio needs only these, so it never waits for mushaf.json (and plays inside the tap, which iPhones require)
-const AYC=[7,286,200,176,120,165,206,75,129,109,123,111,43,52,99,128,111,110,98,135,112,78,118,64,77,227,93,88,69,60,34,30,73,54,45,83,182,88,75,85,54,53,89,59,37,35,38,29,18,45,60,49,62,55,78,96,29,22,24,13,14,11,11,18,12,12,30,52,52,44,28,28,20,56,40,31,50,40,46,42,29,19,36,25,22,17,19,26,30,20,15,21,11,8,8,19,5,8,8,11,11,8,3,9,5,4,7,3,6,3,5,4,5,6];
+// ayah counts per surah (AYC, defined with the audio sources): audio needs only these, so it never waits for mushaf.json
+
 const audioList=n=>Array.from({length:AYC[n-1]},(_,i)=>({n,a:i+1}));
 const playingId=()=>player.list&&player.i>=0?player.list[player.i].n+":"+player.list[player.i].a:null;
 function audioEl(){if(!player.a){const a=player.a=new Audio();a.preload="auto";a.setAttribute("playsinline","");a.onplay=a.onpause=()=>{if(player.list)renderPlayer()}}return player.a}
@@ -1326,9 +1345,9 @@ function dropNext(){const n=player.next;player.next=null;player.warm=null;if(n)n
 function stopPlay(){player.tok++;player.save=null;player.ab=null;clearTimeout(player.to);if(player.a){player.a.pause();player.a.onended=player.a.onerror=player.a.onplaying=null}if(player.url)URL.revokeObjectURL(player.url);player.url=null;player.i=-1;player.list=null;player.err=null;player.loading=false;dropNext();syncAudio()}
 function playList(list,i,o={}){if(!list||!list.length)return;unlockAudio();if(player.list!==list)player.ab=null;player.list=list;player.cont=o.cont!==false;playAt(Math.max(0,Math.min(list.length-1,i)))}
 // a stream needs no waiting, so it starts inside the tap
-const srcNow=x=>!HAVE.has(akey(x.n,x.a))&&!builtin(x.n,x.a)&&canStream()?{url:audioURL(x.n,x.a),blob:false}:null;
+const srcNow=x=>!HAVE.has(akey(x.n,x.a))&&!builtin(x.n,x.a)&&canStream()?{url:audioURL(x.n,x.a,player.src),blob:false,h:player.src}:null;
 async function playAt(i,again){const list=player.list;if(!list||i<0||i>=list.length){stopPlay();return}const x=list[i],tok=++player.tok,a=audioEl();
- clearTimeout(player.to);if(!again)player.tries=0;player.i=i;player.played=0;player.err=null;player.loading=true;
+ clearTimeout(player.to);if(!again){player.tries=0;player.src=ahostGet()}player.i=i;player.played=0;player.err=null;player.loading=true;
  const nx=player.next;player.next=null;let src=null;
  if(nx&&nx.i===i&&nx.list===list)src=await nx.p.catch(()=>null);else if(nx)nx.p.then(s=>{if(s?.blob)URL.revokeObjectURL(s.url)}).catch(()=>{});
  if(!src)src=srcNow(x)||await srcFor(x);
@@ -1337,7 +1356,7 @@ async function playAt(i,again){const list=player.list;if(!list||i<0||i>=list.len
  player.blob=!!src.blob;
  if(player.url)URL.revokeObjectURL(player.url);player.url=src.blob?src.url:null;
  a.src=src.url;a.defaultPlaybackRate=a.playbackRate=S.settings.speed;
- a.onplaying=()=>{if(tok!==player.tok)return;clearTimeout(player.to);if(!src.blob&&S.settings.keepAudio&&!HAVE.has(akey(x.n,x.a)))fetchAyah(x);if(player.loading||player.err){player.loading=false;player.err=null;renderPlayer()}};
+ a.onplaying=()=>{if(tok!==player.tok)return;clearTimeout(player.to);if(!src.blob)ahostSet(src.h??ahostGet());if(!src.blob&&S.settings.keepAudio&&!HAVE.has(akey(x.n,x.a)))fetchAyah(x);if(player.loading||player.err){player.loading=false;player.err=null;renderPlayer()}};
  a.onended=()=>{if(tok!==player.tok)return;player.played++;const ab=player.ab;
   if(S.settings.rep===0||player.played<S.settings.rep){a.currentTime=0;a.play().catch(()=>{})}
   // A–B loop: at the end of B, go back to A
@@ -1345,14 +1364,15 @@ async function playAt(i,again){const list=player.list;if(!list||i<0||i>=list.len
   else if(player.cont&&i+1<list.length)playAt(i+1);else renderPlayer()};
  a.onerror=()=>{if(tok===player.tok)audioFail(src.blob?"file":"stream")};
  // a stream that hasn't started within 12 s counts as failed, so it never hangs silently
- player.to=setTimeout(()=>{if(tok===player.tok&&player.loading)audioFail("timeout")},9000);
+ const stall=()=>{if(tok===player.tok&&player.loading)audioFail("timeout")};player.to=setTimeout(stall,5000);
+ a.onloadedmetadata=()=>{if(tok!==player.tok||!player.loading)return;clearTimeout(player.to);player.to=setTimeout(stall,15000)};
  a.play().catch(e=>{if(tok!==player.tok||e?.name==="AbortError")return;if(e?.name==="NotAllowedError"){clearTimeout(player.to);player.loading=false;player.err="tap";renderPlayer()}else audioFail("stream")});
  syncAudio(true);
  // fetch the next ayah now, so it follows without a gap
  if(player.cont&&i+1<list.length){const n2=list[i+1];player.next={i:i+1,list,p:srcFor(n2).then(async s=>{if(s&&!s.blob&&navigator.onLine!==false){const b=await fetchAyah(n2);if(b)return{url:URL.createObjectURL(b),blob:true}}return s})}}}
 function audioFail(kind){clearTimeout(player.to);
  // a stream that errors or stalls tries the other host before the player gives up
- if((kind==="stream"||kind==="timeout")&&!player.blob&&player.tries<hostsFor().length-1&&navigator.onLine!==false){player.tries++;AHOST=(AHOST+1)%hostsFor().length;playAt(player.i,true);return}
+ if((kind==="stream"||kind==="timeout")&&!player.blob&&player.tries<hostsFor().length-1&&navigator.onLine!==false){player.tries++;player.src=(player.src+1)%hostsFor().length;playAt(player.i,true);return}
  player.loading=false;player.err=navigator.onLine===false?"offline":kind;try{player.a.pause()}catch{}renderPlayer();
  const x=player.list?.[player.i];if(x)toast(navigator.onLine===false?L("You're offline and this ayah isn't saved yet","أنت غير متصل وهذه الآية غير محفوظة بعد"):L(`Couldn't load ${sname(x.n)} ${x.a} (${rname()})`,`تعذّر تحميل سورة ${sname(x.n)} الآية ${x.a} (${rname()})`),true)}
 // save every ayah in the player's list to this device, a few at a time
@@ -1573,7 +1593,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(d.play){const[n,a]=d.play.split(":").map(Number),r=reader;unlockAudio();if(r&&r.list&&r.idx.has(d.play)){playList(r.list,r.idx.get(d.play),{cont:d.mode==="from"||S.settings.cont});return}playList(audioList(n),a-1);return}
  if(d.ap){const a=player.a;if(d.ap==="close"){stopPlay();return}if(!player.list)return;
   if(d.ap==="pp"){unlockAudio();if(player.err==="tap"){player.err=null;a.play().then(()=>renderPlayer()).catch(()=>{});renderPlayer()}else if(player.err||!a||a.ended)playAt(player.i);else if(a.paused)a.play().catch(()=>{});else a.pause();return}
-  if(d.ap==="retry"){AHOST=(AHOST+1)%hostsFor().length;playAt(player.i);return}
+  if(d.ap==="retry"){playAt(player.i);return}
   if(d.ap==="save"){saveList();return}
   if(d.ap==="ab"){const ab=player.ab;if(!ab)player.ab={a:player.i,b:null,n:0};else if(ab.b==null){if(player.i<ab.a){ab.b=ab.a;ab.a=player.i}else ab.b=player.i;ab.n=0;toast(L(`Looping ayat ${player.list[ab.a].a}–${player.list[ab.b].a}`,`تكرار الآيات ${player.list[ab.a].a}–${player.list[ab.b].a}`),true)}else player.ab=null;renderPlayer();return}
   if(d.ap==="prev"){if(player.i>0)playAt(player.i-1);return}

@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v28)
+# وردك (Wardak): installable offline hifz planner (v29)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -36,6 +36,12 @@ tools/                 build_audio.py, build_pwa.py, rub-al-hizb.json
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v29
+- **Audio on networks where the CDN is half-broken:** everyayah.com and its quranicaudio mirror share one CDN (BunnyCDN), and some of its edge servers (for example `169.150.247.34`) don't answer on some networks. Which one a browser gets depends on its DNS, so audio could work on a phone and fail in desktop Chrome on the same connection. Each reciter now also has sources on other networks: `verses.quran.com` and `cdn.islamic.network`.
+  - A source that sends nothing for 5 s is skipped.
+  - The source that played is remembered per reciter (localStorage `ward-audiosrc`), so later visits start with it.
+  - Files from islamic.network play but can't be saved offline (that server doesn't allow it), so saving uses the other sources.
 
 ## What's new in v28
 - **Audio that starts in the tap:** "Listen" and ▶ buttons build the ayah list from a built-in table of ayah counts, so they no longer wait for `mushaf.json`. The stream starts inside the tap, which iPhones require, and audio works even when `index.html` is opened straight from the folder. A banner then explains that the browser blocks the mushaf text and fonts on a `file://` page, and links to the hosted app.
