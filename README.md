@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v31)
+# وردك (Wardak): installable offline hifz planner (v32)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -36,6 +36,15 @@ tools/                 build_audio.py, build_pwa.py, rub-al-hizb.json
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v32
+- **Two-page mushaf spread:** on wide screens (900 px or more, or a landscape screen 700 px or more) the reader shows two pages side by side, like a printed mushaf.
+  - The odd page is on the right and the even page on the left, meeting at a shaded spine.
+  - The spread is sized from the screen height, so both whole pages fit on screen at once.
+  - Swipes, the ‹ › buttons and the arrow keys turn a whole spread.
+  - The title shows both page numbers, for example «الصفحتان 3–4».
+  - A section that starts on an even page leaves the right-hand side of its first spread blank, as in the printed copy.
+  - Phones held upright keep one page; turning one sideways switches to the spread.
 
 ## What's new in v31
 - **Setup flow:**
