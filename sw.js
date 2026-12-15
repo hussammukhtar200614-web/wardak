@@ -1,6 +1,6 @@
 /* وردك (Wardak) service worker. The app shell, mushaf data and fonts are precached and served cache-first (bump VERSION to ship
    a release, which also shows the "Update" banner); recitation audio is cached as it plays, or all at once from Me → Offline. */
-const VERSION = "ward-v27";
+const VERSION = "ward-v28";
 const SHELL = "ward-shell-" + VERSION;
 const AUDIO = "hifz-audio"; // name kept from the Hifz planner so audio that is already downloaded survives the rename
 // the app can't open without these; everything else (mushaf text, Quran font, icons, fonts) is cached when it can be,
@@ -29,6 +29,17 @@ function utf8(r, path) {
   const h = new Headers(r.headers);
   h.set("Content-Type", base + "; charset=utf-8");
   return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+}
+
+// "bytes=a-b", "bytes=a-" or "bytes=-n" from a whole response, as a 206 (416 if it can't be met)
+async function ranged(full, header) {
+  const b = await full.blob(), size = b.size, m = /bytes=(\d*)-(\d*)/.exec(header || "");
+  if (!m) return new Response(b, { status: 200, headers: { "Content-Type": "audio/mpeg", "Content-Length": String(size), "Accept-Ranges": "bytes" } });
+  let start = m[1] === "" ? Math.max(0, size - Number(m[2])) : Number(m[1]);
+  let end = m[1] !== "" && m[2] !== "" ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start >= size || start > end) return new Response("", { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+  return new Response(b.slice(start, end + 1, "audio/mpeg"), { status: 206, headers: {
+    "Content-Type": "audio/mpeg", "Content-Length": String(end - start + 1), "Content-Range": `bytes ${start}-${end}/${size}`, "Accept-Ranges": "bytes" } });
 }
 
 self.addEventListener("install", e => {
@@ -90,15 +101,21 @@ self.addEventListener("fetch", e => {
     return;
   }
 
-  // recitation: whole surah files, cache first. Range requests get the full file (status 200); the app slices it.
+  // recitation: whole surah files, cache first. A Range request gets a real 206 slice of the cached file:
+  // Safari refuses to play media answered with a whole-file 200.
   if (/\/audio\/\d{3}\.mp3$/.test(url.pathname)) {
     e.respondWith((async () => {
-      const c = await caches.open(AUDIO), key = url.href;
-      const hit = await c.match(key);
-      if (hit) return hit;
-      const net = await fetch(key);
-      if (net.ok) c.put(key, net.clone()).catch(() => {});
-      return net;
+      try {
+        const c = await caches.open(AUDIO), key = url.href;
+        let full = await c.match(key);
+        if (!full) {
+          const net = await fetch(key);
+          if (!net.ok) return net;
+          c.put(key, net.clone()).catch(() => {});
+          full = net;
+        }
+        return req.headers.has("range") ? ranged(full, req.headers.get("range")) : full;
+      } catch { return Response.error(); }
     })());
     return;
   }

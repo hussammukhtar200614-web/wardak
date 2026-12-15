@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v27)
+# وردك (Wardak): installable offline hifz planner (v28)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -36,6 +36,23 @@ tools/                 build_audio.py, build_pwa.py, rub-al-hizb.json
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v28
+- **Audio that starts in the tap:** "Listen" and ▶ buttons build the ayah list from a built-in table of ayah counts, so they no longer wait for `mushaf.json`. The stream starts inside the tap, which iPhones require, and audio works even when `index.html` is opened straight from the folder. A banner then explains that the browser blocks the mushaf text and fonts on a `file://` page, and links to the hosted app.
+- **Active recall:** "▶ Hear" plays the hidden ayah while its text stays blurred; tap the ayah to reveal it once you've checked yourself. An **A–B loop** in the player drills a passage: tap A–B on the first ayah, again on the last, again to stop.
+- **Lock screen and earbuds:** Media Session metadata (surah, ayah, reciter, artwork) with play, pause, previous/next ayah and seek.
+- **Range requests:** the service worker answers `Range` requests for cached surah files with a real `206`, which Safari needs.
+- **Home:** Today's wird, Needs تثبيت ("Do these first") and Streak tiles, and one **Start today's session** button. It works through new hifz, then recent review, then تثبيت, then regular revision.
+- **Similar verses:** a تثبيت passage always shows its look-alike dots, and marking any stumble on an ayah that has look-alikes opens the comparison.
+- **Offline storage:** ⤓ Save audio on every juz and in every surah sheet, with progress. Me → Offline shows storage used and lets you protect it from automatic cleanup.
+- **Backup:** the file adds a readable `statuses` section (`revised`, `needs_revision`, `hardcore_revision`, `newly_memorized`, with `updatedAt`), and a file with only that section can be restored.
+- **Design pass:**
+  - emerald-tinted neutrals, and warm tinted shadows instead of black;
+  - animations limited to `transform`/`opacity`/`translate`;
+  - button labels kept to one line, with shorter labels where needed;
+  - an eased multi-stop fade; `svh` sheet heights; no sideways scrolling at 320px;
+  - slashed zeros for numbers that act as identifiers; full description, Open Graph and Twitter tags, with `assets/og.png`.
+- **Motion:** buttons are magnetic (they lean a few pixels toward a mouse pointer; never on touch, never with reduced motion), and in-page jumps scroll smoothly. Switching tabs still jumps straight to the top.
 
 ## What's new in v27
 - **Audio fix:** the bare `everyayah.com` host stopped answering (its DNS points at a server that never replies), so every stream hung until it timed out. Audio now comes from `www.everyayah.com`, with `mirrors.quranicaudio.com/everyayah/` as an automatic second try (every reciter except Maher). A failed ayah shows a toast plus Retry, another reciter, or the link.
