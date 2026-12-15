@@ -463,7 +463,7 @@ html{scroll-padding-bottom:calc(var(--navh,69px) + var(--mp,0px) + 12px)}
 /* reader footer while reciting: small tools on one row, the main action under them */
 .rfoot .brk{flex:1 1 100%;height:0;order:8}.rfoot.rec .primary,.rfoot.rec .r2{order:9}.rfoot.rec .primary{flex:1 1 55%;max-width:420px}
 /* first-run quick setup */
-.obsteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.obsteps{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
 .obsteps li{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);font-weight:600;padding-top:8px;border-top:3px solid var(--line);min-width:0}
 .obsteps li span{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--line);color:var(--fg);font-size:12px}
 .obsteps li.on{color:var(--fg);border-color:var(--fill)}.obsteps li.on span{background:var(--fill);color:var(--on)}
@@ -482,6 +482,38 @@ html{scroll-padding-bottom:calc(var(--navh,69px) + var(--mp,0px) + 12px)}
 .obnav{margin-top:6px}.obnav .primary{min-width:150px}
 .obnow{font-size:15px}.obnow b.q{font-size:20px;font-weight:400}
 .obgo{width:100%;margin-top:6px}
+/* v31: setup polish */
+.obsteps li{white-space:nowrap}.obsteps li em{font-style:normal;overflow:hidden;text-overflow:ellipsis;min-width:0}
+:root[lang=ar] .masthead h2{line-height:1.5;padding-top:2px}
+.seg3.seg2{grid-template-columns:repeat(2,minmax(0,1fr))}
+:root[dir=rtl] select{direction:rtl;text-align:right;unicode-bidi:plaintext}.ob select{width:100%}
+.brushes{display:flex;flex-wrap:wrap;gap:6px}
+.brush{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:600;color:var(--fg);box-shadow:none}
+.brush small{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.brush[aria-checked=true]{border-color:var(--fill);background:color-mix(in srgb,var(--fill) 10%,var(--surface));box-shadow:0 0 0 1px var(--fill)}
+.brush.b-solid[aria-checked=true]{border-color:var(--solid);box-shadow:0 0 0 1px var(--solid);background:color-mix(in srgb,var(--solid) 10%,var(--surface))}
+.brush.b-new[aria-checked=true]{border-color:var(--new);box-shadow:0 0 0 1px var(--new);background:color-mix(in srgb,var(--new) 10%,var(--surface))}
+.brush.b-hard[aria-checked=true]{border-color:var(--hard);box-shadow:0 0 0 1px var(--hard);background:color-mix(in srgb,var(--hard) 10%,var(--surface))}
+.brush.b-need[aria-checked=true]{border-color:var(--need);box-shadow:0 0 0 1px var(--need);background:color-mix(in srgb,var(--need) 12%,var(--surface))}
+.brush.b-none[aria-checked=true]{border-color:var(--muted);box-shadow:0 0 0 1px var(--muted)}
+.ob .jgrid{touch-action:none;user-select:none;-webkit-user-select:none}
+.ob .jgrid.sg{touch-action:pan-y;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.ob .jgrid.sg .jp{display:flex;align-items:center;gap:6px;justify-content:flex-start;padding:0 10px;min-height:42px;font-size:14px;font-weight:600;text-align:start;overflow:hidden}
+.ob .jgrid.sg .jp b{flex:none;font-size:12px;opacity:.7;font-variant-numeric:tabular-nums;unicode-bidi:isolate}
+.ob .jgrid.sg .jp span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.obq{width:100%}
+.spick{display:flex;flex-direction:column;gap:6px;min-width:0}
+.spl{max-height:min(260px,40svh);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;background:var(--surface);display:flex;flex-direction:column;padding:4px}
+.spl button{border:0;background:none;box-shadow:none;text-align:start;justify-content:flex-start;min-height:40px;padding:6px 10px;border-radius:8px;font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.spl button bdi{font-variant-numeric:tabular-nums;color:var(--muted)}
+.spl button[aria-selected=true]{background:color-mix(in srgb,var(--fill) 12%,var(--surface));color:var(--accent);font-weight:700}
+.brush .bi{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--none);flex:none}
+.brush.b-solid .bi{background:var(--solid)}.brush.b-new .bi{background:var(--new)}.brush.b-hard .bi{background:var(--hard)}.brush.b-need .bi{background:var(--need)}.brush.b-none .bi{background:var(--muted)}
+.obsumm{margin:0;display:flex;flex-direction:column;gap:10px}.obsumm div{display:flex;flex-direction:column;gap:2px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.obsumm dt{font-size:12.5px;color:var(--muted);font-weight:600}.obsumm dd{margin:0;display:flex;flex-wrap:wrap;gap:4px 14px}
+.obst{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+main{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+.obnav{padding-bottom:8px}
 /* v30: strength setup, start picker, khatmah cycle, reset dialog */
 .obopts.one{grid-template-columns:1fr}.obopt.sm{min-height:0;padding:10px 14px}.obopt.sm b{font-size:15px}
 .jp.c-need{background:var(--need);border-color:var(--need);color:#fff}.jp.c-hard{background:var(--hard);border-color:var(--hard);color:#fff}
@@ -873,7 +905,7 @@ function goalHTML(u){if(!u)return"";let pos=hifzPos(u),days=0;const pace=S.setti
   if(n<1)h+=`<p class="small">${L("That date has passed. Pick a new one.","مضى هذا التاريخ. اختر تاريخًا آخر.")}</p>`;
   else{const need=Math.min(20,Math.max(.5,Math.ceil(left/n*2)/2));h+=`<p class="small">${L(`For ${nice(new Date(g+"T12:00"))} you need about ${need} page${need>1?"s":""} a day.`,`لتُتمّها في ${nice(new Date(g+"T12:00"))} تحتاج إلى نحو ${cnt(need,PG)} يوميًا.`)}</p>${need!==pace?`<div><button data-usepace="${need}"${dis()}>${L(`Use ${need} a day`,`اعتمد ${cnt(need,PG)} يوميًا`)}</button></div>`:""}`}}
  return h}
-const surahOpts=cur=>SURAHS.map(u=>`<option value="${u.n}"${u.n===cur?" selected":""}>${u.n}. ${esc(sname(u.n))}</option>`).join("");
+const surahOpts=cur=>SURAHS.map(u=>`<option value="${u.n}"${u.n===cur?" selected":""}>${isAr()?`\u2066${u.n}\u2069 - ${esc(sname(u.n))}`:`${u.n}. ${esc(sname(u.n))}`}</option>`).join("");
 const ayahLink=(n,a)=>`<a href="https://quran.com/${n}/${a}" target="_blank" rel="noopener">${esc(sname(n))} ${a}</a>`;
 let revTab="tests",weekOpen=false;
 function reviewView(){const due=dueSlips();
@@ -921,7 +953,7 @@ const spFrom=pos=>({mode:"juz",j:juzAt(pos),n:surAt(pos),p:Math.max(1,Math.min(6
 function spHTML(o,of){const q=[["juz",1,L("Juz 1 · Al-Fatihah","الجزء الأول · الفاتحة")],["juz",30,L("Juz Amma","جزء عمّ")]];
  return`<div class="obopts">${q.map(([m,v,l])=>`<button class="obopt sm" data-sp="${of}:pick:${m}:${v}" aria-pressed="${o.mode===m&&o.j===v}"><b>${l}</b></button>`).join("")}</div>
  <div class="seg3" role="group" aria-label="${L("Start by","ابدأ حسب")}">${[["juz",L("Juz","الجزء")],["surah",L("Surah","السورة")],["page",L("Page","الصفحة")]].map(([m,l])=>`<button data-sp="${of}:mode:${m}" aria-pressed="${o.mode===m}">${l}</button>`).join("")}</div>
- ${o.mode==="juz"?`<label>${L("Juz","الجزء")} <select data-spf="${of}:j">${[...Array(30)].map((_,i)=>`<option value="${i+1}"${o.j===i+1?" selected":""}>${L("Juz ","الجزء ")+(i+1)}</option>`).join("")}</select></label>`:o.mode==="surah"?`<label>${L("Surah","السورة")} <select data-spf="${of}:n">${surahOpts(o.n)}</select></label>`:`<label>${L("Page (1–604)","الصفحة (1–604)")} <input type="number" inputmode="numeric" min="1" max="604" value="${o.p}" data-spf="${of}:p"></label>`}
+ ${o.mode==="juz"?`<label>${L("Juz","الجزء")} <select data-spf="${of}:j">${[...Array(30)].map((_,i)=>`<option value="${i+1}"${o.j===i+1?" selected":""}>${L("Juz ","الجزء ")+(i+1)}</option>`).join("")}</select></label>`:o.mode==="surah"?surPick(o.n,`data-sp="${of}:sur:`,"sp"+of):`<label>${L("Page (1–604)","الصفحة (1–604)")} <input type="number" inputmode="numeric" min="1" max="604" value="${o.p}" data-spf="${of}:p"></label>`}
  <p class="obnow">${L("Revision starts at","تبدأ المراجعة من")} <b>${esc(posName(spPos(o)))}</b></p>`}
 const DAYSO=()=>[[7,L("7 days","7 أيام"),L("4–5 juz a day · Fami bi-shawq","4–5 أجزاء يوميًا · فمي بشوق")],[10,L("10 days","10 أيام"),L("3 juz a day","3 أجزاء يوميًا")],[15,L("15 days","15 يومًا"),L("2 juz a day","جزآن يوميًا")],[30,L("30 days","30 يومًا"),L("1 juz a day","جزء واحد يوميًا")]];
 const daysHTML=(cur,of)=>`<div class="obopts">${DAYSO().map(([v,t,d])=>`<button class="obopt" data-${of}="days:${v}" aria-pressed="${cur===v}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;
@@ -929,44 +961,62 @@ const daysHTML=(cur,of)=>`<div class="obopts">${DAYSO().map(([v,t,d])=>`<button 
 let ob=null,obForce=false;
 const OBP={amma:{back:114,fwd:78},tabarak:{back:77,fwd:67},baqarah:{back:2,fwd:2}};
 const obState=()=>ob||(ob={step:1,lvl:null,sp:{mode:"juz",j:1,n:1,p:1},days:10,by:"juz",surs:{},preset:"amma",dir:"back",n:114,juz:{},sabaq:S.settings.sabaq||1,pages:S.settings.pages||20});
-// a tap moves a juz or surah to the next state; hafiz flows include Needs revision, so one tap from it marks تثبيت
-const obCyc=o=>o.lvl==="mem"?["solid","new","hard"]:["solid","need","hard","new"];
 const obSur=(o,n)=>{const v=o.surs[n];return v==="none"?null:v||(o.lvl!=="mem"?o.juz[juzOf(byN(n).s)]:null)||null};
-const obTap=(o,m,k)=>{if(m[k]==="none")delete m[k];const c=obCyc(o),i=c.indexOf(m[k]);if(m[k]&&(i<0||i===c.length-1))delete m[k];else m[k]=c[m[k]?i+1:0]};
+
 const obStart=()=>{const o=obState();return o.preset==="other"?o.n:OBP[o.preset][o.dir]};
 const obMark=()=>{S.settings.onboarded=true;try{localStorage.setItem("hasCompletedOnboarding","1")}catch{}};
-const obSteps=o=>{const a=L("Your level","مستوى حفظك"),k=L("What you know","محفوظك"),p=L("Your plan","خطتك");return o.lvl==="mem"?[a,L("Where you are","موضعك"),k,p]:[a,k,p]};
+const obSteps=o=>{const a=L("Level","مستواك"),k=L("What you know","محفوظك"),p=L("Your plan","خطتك");return o.lvl==="mem"?[a,L("Where you are","موضعك"),k,p]:[a,k,p]};
 // which step shows what: "lvl", "pos" (memorizing now), "know" (grid + start picker), "plan"
 const obWhat=o=>o.step===1?"lvl":o.lvl==="mem"?["","lvl","pos","know","plan"][o.step]:["","lvl","know","plan"][o.step];
 const LVL=()=>[["solid",L("Full hafiz · solid","حافظ متقن"),L("Every surah starts as Revised, with a fast khatmah cycle","تبدأ كل السور «مُراجَعة» مع دورة ختمة سريعة")],["cons",L("Full hafiz · needs consolidation","حافظ يحتاج تثبيت ومراجعة"),L("Every surah starts as Needs revision; you mark the weak parts for تثبيت","تبدأ كل السور «يحتاج مراجعة»، وتحدّد المواضع الضعيفة للتثبيت")],["mem",L("Currently memorizing","في مرحلة الحفظ"),L("Choose what you have memorized so far","اختر ما حفظته حتى الآن")]];
-function obGrid(o){const by=o.by;
+// the grid is painted with one status at a time: pick a brush, then tap or drag across juz / surahs
+const obBr=o=>o.lvl==="mem"?["solid","new","hard","none"]:["solid","need","hard","new","none"];
+const obBrush=o=>obBr(o).includes(o.brush)?o.brush:o.lvl==="cons"?"hard":"solid";
+const obGet=(o,kind,k)=>kind==="juz"?o.juz[k]||null:obSur(o,k);
+function obPut(o,kind,k,st){if(kind==="juz"){if(st&&st!=="none")o.juz[k]=st;else delete o.juz[k]}else o.surs[k]=st||"none"}
+// tapping an item that already has the brush's status clears it
+const obNext=(o,kind,k)=>{const br=obBrush(o);return br!=="none"&&obGet(o,kind,k)===br?"none":br};
+const obCellLbl=(name,st)=>`${name}: ${st?LABEL[st]:L("not memorized","غير محفوظ")}`;
+function obGrid(o){const by=o.by,br=obBrush(o),all=[...Object.values(o.juz),...Object.values(o.surs)].filter(v=>v!=="none"),ct=k=>all.filter(v=>v===k).length;
  const tg=`<div class="seg3 seg2" role="group" aria-label="${L("Choose by","اختر حسب")}"><button data-ob="by:juz" aria-pressed="${by==="juz"}">${L("By juz","حسب الجزء")}</button><button data-ob="by:surah" aria-pressed="${by==="surah"}">${L("By surah","حسب السورة")}</button></div>`;
- const cell=(st,act,num,name)=>`<button class="jp${st?" c-"+st:""}" data-ob="${act}:${num}" aria-label="${esc(name)}: ${st?LABEL[st]:L("not memorized","غير محفوظ")}"${by==="surah"?` title="${esc(name)}"`:""}>${num}</button>`;
- const cells=by==="juz"?[...Array(30)].map((_,i)=>cell(o.juz[i+1],"juz",i+1,L("Juz ","الجزء ")+(i+1))):SURAHS.map(u=>cell(obSur(o,u.n),"sur",u.n,sname(u.n)));
- return tg+`<div class="jgrid${by==="surah"?" sg":""}" role="group" aria-label="${by==="juz"?L("Juz","الأجزاء"):L("Surahs","السور")}">${cells.join("")}</div>`}
+ const pills=`<div class="brushes" role="radiogroup" aria-label="${L("Status to apply","الحالة المطلوب تطبيقها")}">${obBr(o).map(k=>`<button role="radio" class="brush b-${k}" data-ob="brush:${k}" aria-checked="${br===k}"><i class="bi" aria-hidden="true">${{solid:"✓",new:"✦",hard:"!",need:"↻",none:"✕"}[k]}</i><span>${k==="none"?L("Clear","غير محفوظ / مسح"):LABEL[k]}</span>${k!=="none"&&ct(k)?`<small>${ct(k)}</small>`:""}</button>`).join("")}</div>`;
+ const q=norm(o.q||"");
+ const cell=(st,kind,num,name,label,hide)=>`<button class="jp${st?" c-"+st:""}" data-ob="${kind}:${num}" aria-label="${esc(obCellLbl(name,st))}"${hide?" hidden":""}>${label}</button>`;
+ const cells=by==="juz"?[...Array(30)].map((_,i)=>cell(o.juz[i+1],"juz",i+1,L("Juz ","الجزء ")+(i+1),i+1)):SURAHS.map(u=>{const f=u._f||(u._f=norm(u.n+" "+u.en+" "+u.ar));return cell(obSur(o,u.n),"sur",u.n,sname(u.n),`<b>${u.n}</b><span>${esc(sname(u.n))}</span>`,q&&!f.includes(q))});
+ return tg+pills+(by==="surah"?`<input type="search" id="ob-q" class="obq" value="${esc(o.q||"")}" placeholder="${L("Find a surah by name or number","ابحث عن سورة بالاسم أو الرقم")}" aria-label="${L("Find a surah","ابحث عن سورة")}" autocomplete="off">`:"")
+  +`<div class="jgrid${by==="surah"?" sg":""}" role="group" aria-label="${by==="juz"?L("Juz","الأجزاء"):L("Surahs","السور")}">${cells.join("")}</div>`}
+// the last step: everything chosen, at a glance
+function obSummary(o){const lv=(LVL().find(x=>x[0]===o.lvl)||[])[1]||"",js=Object.values(o.juz),ss=Object.values(o.surs).filter(v=>v!=="none");
+ const c=k=>{const a=js.filter(v=>v===k).length,b=ss.filter(v=>v===k).length;return[a?L(a+" juz",cnt(a,["جزء واحد","جزآن","أجزاء","جزءًا"])):"",b?L(b+" surah"+(b>1?"s":""),cnt(b,SR)):""].filter(Boolean).join(" + ")};
+ const st=(o.lvl==="mem"?["solid","new","hard"]:["solid","need","hard","new"]).map(k=>c(k)?`<span class="obst">${dot(k)}${LABEL[k]}: <b>${c(k)}</b></span>`:"").join("");
+ const n=obStart(),rows=[[L("Hifz level","مستوى الحفظ"),esc(lv)],
+  ...(o.lvl==="mem"?[[L("Memorizing","الحفظ الجديد"),`${esc(sname(n))} · ${o.dir==="back"?L("backward","تنازليًا"):L("forward","تصاعديًا")}`]]:[]),
+  [L("Revision starts at","تبدأ المراجعة من"),esc(posName(spPos(o.sp)))],
+  [L("Memorized","المحفوظ"),st||L("Nothing yet: revision starts as you finish surahs","لا شيء بعد: تبدأ المراجعة كلما أتممت سورة")],
+  [L("Daily pace","الوتيرة اليومية"),o.lvl==="mem"?L(`${o.sabaq} page new · ${o.pages} pages revision`,`الجديد ${o.sabaq} · المراجعة ${cnt(o.pages,PG)}`):L(`Khatmah in ${o.days} days · about ${Math.round(604/o.days)} pages a day`,`ختمة كل ${cnt(o.days,DY)} · نحو ${cnt(Math.round(604/o.days),PG)} يوميًا`)]];
+ return`<dl class="obsumm">${rows.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>`}
 function onboardHTML(){const o=obState(),n=obStart(),steps=obSteps(o),last=!!o.lvl&&o.step===steps.length;
- const go=`<button class="primary obgo" data-ob="go"${dis()}>${L("Generate my daily wird","أنشئ وردي اليومي")}</button>`;
+ const go=`<button class="primary obgo" data-ob="go"${dis()}>${L("Start Today's wird","ابدأ ورد اليوم")}</button>`;
  let h=`<div class="masthead"><h2>${obForce?L("Quick setup","الإعداد السريع"):L("Welcome","أهلًا بك")}</h2><p class="muted small">${L("A few quick steps to your daily wird.","خطوات سريعة إلى وردك اليومي.")}</p></div>
- <ol class="obsteps">${steps.map((t,i)=>`<li class="${i+1===o.step?"on":i+1<o.step?"done":""}"${i+1===o.step?` aria-current="step"`:""}><span>${i+1}</span>${t}</li>`).join("")}</ol><section class="card stack ob">`;
+ <ol class="obsteps">${steps.map((t,i)=>`<li class="${i+1===o.step?"on":i+1<o.step?"done":""}"${i+1===o.step?` aria-current="step"`:""}><span>${i+1}</span><em>${t}</em></li>`).join("")}</ol><section class="card stack ob">`;
  const w=obWhat(o);
  if(w==="lvl")h+=`<h3>${L("How strong is your current hifz overall?","ما مستوى تثبيت حفظك حالياً؟")}</h3><div class="obopts one">${LVL().map(([k,t,d])=>`<button class="obopt" data-ob="lvl:${k}" aria-pressed="${o.lvl===k}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;
  else if(w==="pos"){const then=[1,2].map(k=>n+(o.dir==="back"?-k:k)).filter(x=>x>=1&&x<=114).map(x=>esc(sname(x)));
   h+=`<h3>${L("Where are you memorizing now?","أين تحفظ الآن؟")}</h3><div class="obopts">${[["amma",L("Juz Amma","جزء عمّ"),L("Juz 30 · An-Naba to An-Nas","الجزء 30 · النبأ إلى الناس")],["tabarak",L("Juz Tabarak","جزء تبارك"),L("Juz 29 · Al-Mulk to Al-Mursalat","الجزء 29 · الملك إلى المرسلات")],["baqarah",L("Al-Baqarah","البقرة"),L("Juz 1 to 3","الأجزاء 1 إلى 3")],["other",L("Another surah","سورة أخرى"),L("Pick any surah","اختر أي سورة")]].map(([k,t,d])=>`<button class="obopt" data-ob="preset:${k}" aria-pressed="${o.preset===k}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
-  ${o.preset==="other"?`<label>${L("Surah","السورة")} <select id="ob-n">${surahOpts(o.n)}</select></label>`:""}
+  ${o.preset==="other"?surPick(o.n,'data-ob="n:',"obn"):""}
   <p class="small muted">${L("Direction","الاتجاه")}</p><div class="seg3 seg2" role="group" aria-label="${L("Direction","الاتجاه")}"><button data-ob="dir:back" aria-pressed="${o.dir==="back"}">${L("← Backward","تنازلي")}</button><button data-ob="dir:fwd" aria-pressed="${o.dir==="fwd"}">${L("Forward →","تصاعدي")}</button></div><p class="small muted">${o.dir==="back"?L("Backward goes toward Al-Fatihah, the usual way for children and new students.","التنازلي يتجه نحو الفاتحة، وهو المعتاد للصغار والمبتدئين."):L("Forward goes toward An-Nas, in mushaf order.","التصاعدي يتجه نحو الناس، بترتيب المصحف.")}</p>
   <p class="obnow">${L("You start with","تبدأ بـ")} <b class="q" lang="ar">سورة ${arName(n)}</b>${then.length?` <span class="small muted">· ${L("then","ثم")} ${then.join(comma())}</span>`:""}</p>`}
- else if(w==="know"){const all=[...Object.values(o.juz),...Object.values(o.surs)].filter(v=>v!=="none"),ct=k=>all.filter(v=>v===k).length,mem=o.lvl==="mem";
-  h+=`<h3>${L("What have you already memorized?","ما الذي حفظته من قبل؟")}</h3><p class="small muted">${mem?L("Tap once for Revised, again for Newly memorized, again for Needs تثبيت, and once more to clear. Your current surah stays in progress.","اضغط مرة لـ«مُراجَع»، ثم «حفظ جديد»، ثم «يحتاج تثبيت»، ثم للإلغاء. سورتك الحالية تبقى قيد الحفظ."):o.lvl==="cons"?L("Everything starts as Needs revision. Tap a weak juz once to mark it Needs تثبيت: it comes first in Today's wird.","يبدأ الكل «يحتاج مراجعة». اضغط على الجزء الضعيف مرة ليصير «يحتاج تثبيت» فيأتي أولًا في الورد."):L("Every juz starts as Revised. Tap to change one: Needs revision, Needs تثبيت, Newly memorized, or clear.","يبدأ كل جزء «مُراجَع». اضغط لتغييره: يحتاج مراجعة، يحتاج تثبيت، حفظ جديد، أو إلغاء.")}</p>
-  <div class="obleg">${obCyc(o).map(k=>`<span>${dot(k)}${LABEL[k]}${ct(k)?" · "+ct(k):""}</span>`).join("")}<span>${dot("none")}${L("Not memorized","غير محفوظ")}</span></div>${obGrid(o)}
-  <div class="row">${mem&&o.by==="juz"&&(o.dir==="back"?juzOf(byN(n).s)<30:juzOf(byN(n).s)>1)?`<button class="linkbtn" data-ob="before">${L("Mark every juz before mine on my path","حدّد كل الأجزاء التي قبل موضعي في المسار")}</button>`:""}<button class="linkbtn" data-ob="all">${L("Select all as Revised","تحديد الكل كمُراجَع")}</button>${all.length?`<button class="linkbtn" data-ob="clear">${L("Clear","امسح")}</button>`:""}</div>
+ else if(w==="know"){const all=[...Object.values(o.juz),...Object.values(o.surs)].filter(v=>v!=="none"),mem=o.lvl==="mem";
+  h+=`<h3>${L("What have you already memorized?","ما الذي حفظته من قبل؟")}</h3><p class="small muted">${o.lvl==="cons"?L("Everything starts as Needs revision. Pick a status, then tap or drag across the weak juz or surahs: Needs تثبيت comes first in Today's wird.","يبدأ الكل «يحتاج مراجعة». اختر الحالة ثم اضغط أو اسحب على الأجزاء أو السور الضعيفة، فـ«يحتاج تثبيت» يأتي أولًا في الورد."):o.lvl==="solid"?L("Every juz starts as Revised. Pick a status, then tap or drag across juz or surahs to change them.","يبدأ كل جزء «مُراجَع». اختر الحالة ثم اضغط أو اسحب على الأجزاء أو السور لتغييرها."):L("Pick a status, then tap or drag across juz or surahs. Tap again to clear. Your current surah stays in progress.","اختر الحالة ثم اضغط أو اسحب على الأجزاء أو السور، واضغط مرة أخرى للإلغاء. سورتك الحالية تبقى قيد الحفظ.")}</p>${obGrid(o)}
+  <div class="row">${mem&&o.by==="juz"&&(o.dir==="back"?juzOf(byN(n).s)<30:juzOf(byN(n).s)>1)?`<button class="linkbtn" data-ob="before">${L("Mark every juz before mine on my path","حدّد كل الأجزاء التي قبل موضعي في المسار")}</button>`:""}<button class="linkbtn" data-ob="all">${L("Select all as Revised","تحديد الكل كمُراجَع")}</button><button class="linkbtn" data-ob="amma">${L("Juz Amma (78–114)","جزء عمّ (78–114)")}</button>${all.length?`<button class="linkbtn" data-ob="clear">${L("Clear selection","مسح التحديد")}</button>`:""}</div>
   <h3 class="obsub">${L("Where do you want to start your revision?","من أين تريد أن تبدأ مراجعتك؟")}</h3>${spHTML(o.sp,"ob")}`}
  else if(o.lvl!=="mem"){const hd=Object.values(o.juz).filter(v=>v==="hard").length;
-  h+=`<h3>${L("How fast do you want to finish each khatmah?","في كم يومًا تريد أن تختم؟")}</h3>${daysHTML(o.days,"ob")}<ul class="obsum"><li>${L("Revision starts at","تبدأ المراجعة من")} ${esc(posName(spPos(o.sp)))}</li>${hd?`<li>${L(`${hd} juz marked Needs تثبيت come first each day`,`أجزاء «يحتاج تثبيت» تأتي أولًا كل يوم: ${hd}`)}</li>`:""}</ul>${go}`}
+  h+=`<h3>${L("How fast do you want to finish each khatmah?","في كم يومًا تريد أن تختم؟")}</h3>${daysHTML(o.days,"ob")}${obSummary(o)}${go}`}
  else{const all=[...Object.values(o.juz),...Object.values(o.surs)];
-  h+=`<h3>${L("Your daily plan","خطتك اليومية")}</h3><ul class="obsum"><li>${L("New memorization:","الحفظ الجديد:")} <b>${esc(sname(n))}</b>, ${o.dir==="back"?L("going backward","تنازليًا"):L("going forward","تصاعديًا")}</li><li>${L("Revision starts at","تبدأ المراجعة من")} ${esc(posName(spPos(o.sp)))}</li><li>${all.length?L(`Memorized: ${Object.keys(o.juz).length} juz and ${Object.keys(o.surs).length} surahs marked`,`المحفوظ: أجزاء ${Object.keys(o.juz).length} وسور ${Object.keys(o.surs).length}`):L("No memorized parts yet: revision starts as you finish surahs.","لا محفوظ بعد: تبدأ المراجعة كلما أتممت سورة.")}</li></ul>
+  h+=`<h3>${L("Your daily plan","خطتك اليومية")}</h3>${obSummary(o)}
   <p class="small muted">${L("New memorization a day","الحفظ الجديد يوميًا")}</p><div class="chips">${[[.5,L("½ page","نصف صفحة")],[1,L("1 page","صفحة")],[2,L("2 pages","صفحتان")]].map(([v,l])=>`<button data-ob="sabaq:${v}" class="${o.sabaq===v?"hot":""}" aria-pressed="${o.sabaq===v}">${l}</button>`).join("")}</div>
   <p class="small muted">${L("Revision a day","المراجعة يوميًا")}</p><div class="chips">${[[10,L("½ juz","نصف جزء")],[20,L("1 juz","جزء")],[40,L("2 juz","جزآن")]].map(([v,l])=>`<button data-ob="pages:${v}" class="${o.pages===v?"hot":""}" aria-pressed="${o.pages===v}">${l}</button>`).join("")}</div>${go}`}
- h+=`</section><div class="row between obnav">${o.step>1?`<button data-ob="back">${L("← Back","→ رجوع")}</button>`:`<button class="linkbtn" data-ob="skip">${obForce?L("Cancel","إلغاء"):L("I'll mark surahs myself","سأحدد السور بنفسي")}</button>`}${last?"":`<button class="primary" data-ob="next"${o.lvl?"":" disabled"}>${L("Next →","التالي ←")}</button>`}</div>`;
+ h+=`</section><div class="row between obnav">${o.step>1?`<button data-ob="back">${L("← Back","→ رجوع")}</button>`:`<button class="linkbtn" data-ob="skip">${obForce?L("Cancel","إلغاء"):L("I'll mark surahs myself","سأحدد السور بنفسي")}</button>`}${last||o.step===1?"":`<button class="primary" data-ob="next">${L("Next →","التالي ←")}</button>`}</div>`;
  return h}
 function applyOnboard(){const o=obState(),pos=spPos(o.sp);undo=JSON.stringify(S);
  if(o.lvl==="solid"||o.lvl==="cons"){S.parts={};for(const u of SURAHS)setMark(u.n,o.lvl==="solid"?"solid":"need");
@@ -978,6 +1028,11 @@ function applyOnboard(){const o=obState(),pos=spPos(o.sp);undo=JSON.stringify(S)
  obMark();S.today=null;obForce=false;ob=null;
  save();tab="today";render();top0();toast(L("Your daily wird is ready","وردك اليومي جاهز"))}
 // ---- one dialog for the khatmah cycle and for resetting progress ----
+// an inline searchable surah list instead of a native select (stays inside the card, RTL-safe labels)
+const pickQ={};
+const surLbl=u=>isAr()?`<bdi>${u.n}</bdi> - سورة ${u.ar}`:`<bdi>${u.n}</bdi>. ${esc(sname(u.n))}`;
+function surPick(cur,act,id){const q=norm(pickQ[id]||"");
+ return`<div class="spick"><input type="search" class="obq" data-pickq="${id}" value="${esc(pickQ[id]||"")}" placeholder="${L("Find a surah by name or number","ابحث عن سورة بالاسم أو الرقم")}" aria-label="${L("Find a surah","ابحث عن سورة")}" autocomplete="off"><div class="spl" role="listbox" aria-label="${L("Surahs","السور")}">${SURAHS.map(u=>{const f=u._f||(u._f=norm(u.n+" "+u.en+" "+u.ar));return`<button role="option" data-n="${u.n}" aria-selected="${u.n===cur}" ${act}${u.n}"${q&&!f.includes(q)?" hidden":""}>${surLbl(u)}</button>`}).join("")}</div></div>`}
 let dlg=null;
 function dlgOpen(kind){const k=S.khatma;dlg={kind,days:k?.days||30,sp:spFrom(k?.start||1)};$("toast").hidden=true;dlgDraw()}
 function dlgClose(){const el=$("dlg");dlg=null;if(el.open)el.close()}
@@ -1267,7 +1322,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(d.gowatch){tab="review";revTab="watch";render();top0();return}
  if(d.qretry){QERR=false;render();loadQ().then(()=>render()).catch(()=>render());return}
  if(d.unbm&&ready){const p=+d.unbm;S.bookmarks=S.bookmarks.filter(b=>b.p!==p);save();render();return}
- if(d.sp){const[of,k,m,v]=d.sp.split(":"),o=of==="ob"?obState().sp:dlg?.sp;if(!o)return;if(k==="mode")o.mode=m;else{o.mode=m;o.j=+v}of==="ob"?render():dlgDraw();return}
+ if(d.sp){const[of,k,m,v]=d.sp.split(":"),o=of==="ob"?obState().sp:dlg?.sp;if(!o)return;if(k==="mode")o.mode=m;else if(k==="sur"){o.mode="surah";o.n=+m}else{o.mode=m;o.j=+v}of==="ob"?render():dlgDraw();return}
  if(d.cy){const[k,v]=d.cy.split(":");
   if(k==="open"||k==="resetcy"||k==="reset"){dlgOpen(k==="open"?"cycle":k);return}
   if(k==="close"){dlgClose();return}
@@ -1283,13 +1338,15 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(k==="skip"){if(obForce){obForce=false;ob=null;render();return}if(!ready)return;obMark();ob=null;save();tab="mushaf";render();top0();return}
   if(k==="go"){if(ready)applyOnboard();return}
   if(k==="preset")o.preset=v;else if(k==="dir")o.dir=v;else if(k==="next")o.step=Math.min(obSteps(o).length,o.step+1);else if(k==="back")o.step=Math.max(1,o.step-1);
-  else if(k==="juz")obTap(o,o.juz,+v);
+  else if(k==="brush")o.brush=v;else if(k==="n")o.n=+v;
+  else if(k==="amma"){const br=obBrush(o);if(o.by==="juz")obPut(o,"juz",30,br==="none"?null:br);else for(let n=78;n<=114;n++)obPut(o,"sur",n,br)}
+  else if(k==="juz"||k==="sur"){if(obPaint.skip){obPaint.skip=false;return}obPut(o,k,+v,obNext(o,k,+v))}
   else if(k==="before"){const j0=juzOf(byN(obStart()).s);for(let j=1;j<=30;j++)if(o.dir==="back"?j>j0:j<j0)o.juz[j]="solid"}
-  else if(k==="lvl"){if(o.lvl!==v){o.lvl=v;o.days=v==="solid"?10:30;o.by="juz";o.juz={};o.surs={};if(v!=="mem")for(let j=1;j<=30;j++)o.juz[j]=v==="solid"?"solid":"need";o.sp=v==="mem"?{mode:"juz",j:30,n:78,p:582}:{mode:"juz",j:1,n:1,p:1}}}else if(k==="days")o.days=+v;else if(k==="by")o.by=v==="surah"?"surah":"juz";
-  else if(k==="sur"){const m={x:obSur(o,+v)||undefined};obTap(o,m,"x");o.surs[v]=m.x||"none"}
+  else if(k==="lvl"){o.step=2;if(o.lvl!==v){o.lvl=v;o.days=v==="solid"?10:30;o.by="juz";o.juz={};o.surs={};if(v!=="mem")for(let j=1;j<=30;j++)o.juz[j]=v==="solid"?"solid":"need";o.sp=v==="mem"?{mode:"juz",j:30,n:78,p:582}:{mode:"juz",j:1,n:1,p:1}}}else if(k==="days")o.days=+v;else if(k==="by"){o.by=v==="surah"?"surah":"juz";o.q=""}
+  
   else if(k==="all"){if(o.by==="surah")for(const u of SURAHS)o.surs[u.n]="solid";else{for(let j=1;j<=30;j++)o.juz[j]="solid";o.surs={}}}
   else if(k==="clear"){o.juz={};o.surs={}}else if(k==="sabaq")o.sabaq=+v;else if(k==="pages")o.pages=+v;
-  render();if(k==="next"||k==="back")top0();return}
+  render();if(k==="next"||k==="back"||k==="lvl")top0();return}
  if(d.pace&&ready){S.pace=d.pace==="normal"?null:{d:todayStr(),m:d.pace};changed();save();render();return}
  if(d.bound&&ready){S.settings.bound=d.bound;save();render();return}
  if(d.conf&&d.cn&&ready){const c={n:+d.cn,s:+d.cs,e:+d.ce};const cur=confOf(c);setConf([c],cur===d.conf?null:d.conf);if(cur===d.conf){const cf={...S.conf};delete cf[ckey(c)];S.conf=cf;save()}render();return}
@@ -1745,6 +1802,17 @@ document.addEventListener("change",e=>{if(e.target.id!=="import")return;const f=
 document.addEventListener("click",e=>{const r=e.target.closest("[data-sheet]");if(!r||reader)return;if(e.target.closest("input,select,a")&&!r.matches("button"))return;sheetN=+r.dataset.sheet;sheetCtx=r.dataset.ctx||null;noteOpen=null;render()});
 $("dlg").addEventListener("close",()=>{dlg=null});
 $("dlg").addEventListener("click",e=>{if(e.target===e.currentTarget)dlgClose();if(e.target.closest?.("[data-act=export]"))setTimeout(()=>dlg&&dlgDraw(),500)});
+// paint the setup grid: press on a cell, drag across others, everything touched gets the same status
+const obPaint={on:false,kind:null,val:null,seen:null,skip:false};
+function obPaintCell(el){const[kind,num]=el.dataset.ob.split(":"),k=+num,o=obState();if(obPaint.seen.has(k))return;obPaint.seen.add(k);
+ obPut(o,kind,k,obPaint.val);const st=obGet(o,kind,k);el.className="jp"+(st?" c-"+st:"");el.setAttribute("aria-label",obCellLbl(kind==="juz"?L("Juz ","الجزء ")+k:sname(k),st))}
+document.addEventListener("pointerdown",e=>{const el=e.target.closest?.(".ob .jgrid .jp");if(!el||e.button>0)return;const[kind,num]=el.dataset.ob.split(":");
+ Object.assign(obPaint,{on:true,kind,val:obNext(obState(),kind,+num),seen:new Set(),skip:true});obPaintCell(el);if(e.pointerType!=="mouse")try{el.releasePointerCapture(e.pointerId)}catch{}});
+document.addEventListener("pointermove",e=>{if(!obPaint.on)return;const el=document.elementFromPoint(e.clientX,e.clientY)?.closest?.(".ob .jgrid .jp");if(el&&el.dataset.ob.startsWith(obPaint.kind+":"))obPaintCell(el)});
+const obPaintEnd=()=>{if(!obPaint.on)return;obPaint.on=false;setTimeout(()=>{obPaint.skip=false;render()},0)};
+document.addEventListener("pointerup",obPaintEnd);document.addEventListener("pointercancel",obPaintEnd);
+document.addEventListener("input",e=>{const pq=e.target.dataset?.pickq;if(pq){pickQ[pq]=e.target.value;const q=norm(pickQ[pq]);e.target.nextElementSibling.querySelectorAll("button").forEach(b=>{const u=byN(+b.dataset.n);b.hidden=!!q&&!(u._f||(u._f=norm(u.n+" "+u.en+" "+u.ar))).includes(q)});return}
+ if(e.target.id!=="ob-q")return;const o=obState();o.q=e.target.value;const q=norm(o.q);document.querySelectorAll(".ob .jgrid.sg .jp").forEach(b=>{const u=byN(+b.dataset.ob.split(":")[1]);b.hidden=!!q&&!(u._f||(u._f=norm(u.n+" "+u.en+" "+u.ar))).includes(q)})});
 document.addEventListener("keydown",e=>{if(!reader&&sheetN&&e.key==="Escape"){sheetN=null;render();return}if(!reader&&(e.key==="Enter"||e.key===" ")&&e.target.matches?.(".srow[data-sheet]")){e.preventDefault();e.target.click()}});
 document.addEventListener("keydown",e=>{if(!reader)return;if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!e.target.closest?.("input,select,textarea")&&reader.list){e.preventDefault();goPage(reader.pg+(e.key==="ArrowLeft"?1:-1));return}if(e.key==="Escape"){if(reader.sel!=null){reader.sel=null;reader.sim=null;drawReader()}else{keepSlips();closeReader()}return}
  if((e.key==="Enter"||e.key===" ")&&e.target.dataset?.aya!==undefined){e.preventDefault();ayaTap(e.target)}});

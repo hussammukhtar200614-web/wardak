@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v30)
+# وردك (Wardak): installable offline hifz planner (v31)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -36,6 +36,20 @@ tools/                 build_audio.py, build_pwa.py, rub-al-hizb.json
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v31
+- **Setup flow:**
+  - Tapping a hifz level goes straight to the next step; step 1 has no Next button.
+  - The step bar stays on one row.
+  - The Arabic title has room so it isn't clipped.
+  - Content has bottom padding to clear the navigation bar.
+- **Searchable surah picker** replaces the native surah dropdown, in both "Another surah" and the start-point picker. Labels are isolated with `<bdi>` (`114 - سورة الناس` / `114. An-Nas`), so numbers never flip.
+- **Status brush:**
+  - Pick Revised, Newly memorized, Needs تثبيت, Needs revision (hafiz flows) or Clear, then tap or drag across juz or surahs.
+  - Tapping an item that already has that status clears it.
+  - The surah view shows names in a responsive grid with a search box.
+  - Bulk helpers: Select all as Revised, Juz Amma (78–114), Clear selection.
+- **Final summary:** hifz level, new memorization and direction, where revision starts, counts per status and daily pace, with a **Start Today's wird** button.
 
 ## What's new in v30
 - **Hifz strength setup.** On first use the app asks how strong your hifz is: *Full hafiz, solid* (حافظ متقن), *Full hafiz, needs consolidation* (حافظ يحتاج تثبيت ومراجعة) or *Currently memorizing* (في مرحلة الحفظ).

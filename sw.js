@@ -1,6 +1,6 @@
 /* وردك (Wardak) service worker. The app shell, mushaf data and fonts are precached and served cache-first (bump VERSION to ship
    a release, which also shows the "Update" banner); recitation audio is cached as it plays, or all at once from Me → Offline. */
-const VERSION = "ward-v30";
+const VERSION = "ward-v31";
 const SHELL = "ward-shell-" + VERSION;
 const AUDIO = "hifz-audio"; // name kept from the Hifz planner so audio that is already downloaded survives the rename
 // the app can't open without these; everything else (mushaf text, Quran font, icons, fonts) is cached when it can be,

@@ -56,3 +56,4 @@ Last published: see Done log. Live at https://hussammukhtar200614-web.github.io/
 ## Done log
 (append: phase, version, commit, test result)
 - **v30:** strength setup (3 levels; juz/surah grid with 4 states), start-point picker, khatmah cycle core, reset dialog (full and cycle only). Tests: e2e8 all pass; e2e7 and e2e5 pass. The next phases are renumbered: Phase 1 (check-in prompt and slip log) becomes v31, and so on.
+- **v31:** setup polish (auto-advance, one-row stepper, searchable surah picker, status brush with drag, surah names and search, bulk helpers, summary). e2e9: 63 checks pass. Next: two-page mushaf spread (user request), then Phase 1.
