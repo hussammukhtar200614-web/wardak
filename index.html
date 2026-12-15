@@ -482,6 +482,19 @@ html{scroll-padding-bottom:calc(var(--navh,69px) + var(--mp,0px) + 12px)}
 .obnav{margin-top:6px}.obnav .primary{min-width:150px}
 .obnow{font-size:15px}.obnow b.q{font-size:20px;font-weight:400}
 .obgo{width:100%;margin-top:6px}
+/* v30: strength setup, start picker, khatmah cycle, reset dialog */
+.obopts.one{grid-template-columns:1fr}.obopt.sm{min-height:0;padding:10px 14px}.obopt.sm b{font-size:15px}
+.jp.c-need{background:var(--need);border-color:var(--need);color:#fff}.jp.c-hard{background:var(--hard);border-color:var(--hard);color:#fff}
+.jgrid.sg{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.jgrid.sg .jp{min-height:38px;font-size:13px;border-radius:10px}
+.obleg{flex-wrap:wrap;row-gap:4px}.ob h3.obsub{margin-top:10px;padding-top:14px;border-top:1px solid var(--line)}
+.cybar{gap:8px}.cybar h3{margin:0}.cybar progress{width:100%}
+dialog#dlg{border:0;padding:0;border-radius:22px;background:var(--paper);color:var(--fg);width:min(480px,calc(100vw - 24px));max-height:calc(100svh - 32px);overflow:auto;overscroll-behavior:contain;box-shadow:var(--sh-2)}
+dialog#dlg::backdrop{background:var(--scrim,rgba(30,22,10,.45))}
+#dlg .dlgin{padding:20px;display:flex;flex-direction:column;gap:12px}#dlg h2{margin:0}#dlg h3{margin:4px 0 0}
+.dlgacts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;align-items:center;margin-top:4px}.dlgacts .linkbtn{margin-inline-end:auto}
+button.danger{background:var(--hard);border-color:var(--hard);color:#fff}button.dangerline{color:var(--hard);border-color:color-mix(in srgb,var(--hard) 45%,var(--line))}
+@media (prefers-reduced-motion:no-preference){dialog#dlg[open]{animation:dlgin .3s cubic-bezier(.2,.8,.2,1)}dialog#dlg[open]::backdrop{animation:dlgfade .3s ease}}
+@keyframes dlgin{from{opacity:0;transform:translateY(18px) scale(.98)}}@keyframes dlgfade{from{opacity:0}}
 /* mushaf tab: browse by juz, by surah, or bookmarks & weak ayat */
 .mnav{position:sticky;top:calc(6px + env(safe-area-inset-top,0px));z-index:3;box-shadow:0 8px 16px -12px rgba(40,30,10,.35)}
 .findbar{display:flex;flex-direction:column;gap:8px}.findbar label{display:flex;align-items:center;gap:8px}.findbar select{flex:1}
@@ -514,6 +527,7 @@ details.jz[open] .jzh::before{transform:rotate(90deg)}:root[dir=rtl] details.jz[
  <div id="netbar" role="status" hidden></div>
 <div id="view" class="stack"></div>
  <div id="toast" class="panel row" hidden></div>
+<dialog id="dlg" aria-labelledby="dlgt"></dialog>
 </main>
 <nav role="tablist" id="tabs" aria-label="Sections"></nav>
 <div id="mplayer" hidden></div>
@@ -654,10 +668,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const dstr=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const todayStr=()=>dstr(new Date());
-const STEPS=[1,3,7,14],addDays=(d,n)=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return dstr(x)};
+const CYD=[7,10,15,30],STEPS=[1,3,7,14],addDays=(d,n)=>{const x=new Date(d+"T12:00");x.setDate(x.getDate()+n);return dstr(x)};
 const ayKey=(a,b)=>{const[x,y]=a.split(":").map(Number),[p,q]=b.split(":").map(Number);return x-p||y-q};
 const dueSlips=()=>Object.keys(S.slips).filter(k=>S.slips[k].due<=todayStr()).sort(ayKey);
-const blank=()=>({marks:{},settings:{pages:20,hard:2,sabaq:1,every:3,font:29,lang:"en",theme:"auto",reciter:"afasy",auto:true,half:true,rep:1},hifz:{n:16,pos:267.3},ptr:{new:0,hard:0,need:0,solid:0},credit:{new:0,hard:0,need:0,solid:0},history:{},last:{},notes:{},goal:null,verses:[],slips:{},rec:{},path:{dir:"back",start:16,order:[]},conf:{},pace:null,today:null,bookmarks:[],parts:{}});
+const blank=()=>({marks:{},settings:{pages:20,hard:2,sabaq:1,every:3,font:29,lang:"en",theme:"auto",reciter:"afasy",auto:true,half:true,rep:1},hifz:{n:16,pos:267.3},ptr:{new:0,hard:0,need:0,solid:0},credit:{new:0,hard:0,need:0,solid:0},history:{},last:{},notes:{},goal:null,verses:[],slips:{},rec:{},path:{dir:"back",start:16,order:[]},conf:{},pace:null,today:null,bookmarks:[],parts:{},khatma:null});
 function clean(d){const s=blank();if(!d||typeof d!=="object")d={};
  const isDate=x=>/^\d{4}-\d\d-\d\d$/.test(x);
  if(!d.marks&&d.statuses?.surahs&&typeof d.statuses.surahs==="object"){d={...d,marks:{}};const F={revised:"solid",needs_revision:"need",hardcore_revision:"hard",newly_memorized:"new"};for(const[n,v]of Object.entries(d.statuses.surahs)){const st=F[v?.status];if(st&&+n>=1&&+n<=114)d.marks["s"+n]={st,since:String(v.updatedAt||"").slice(0,10),at:Date.parse(v.updatedAt)||undefined}}}
@@ -667,7 +681,7 @@ function clean(d){const s=blank();if(!d||typeof d!=="object")d={};
   for(const p of l.filter(p=>p&&(KEYS.includes(p.st)||p.st==="none")&&Number.isFinite(+p.s)&&Number.isFinite(+p.e)).map(p=>({s:Math.max(u.s,+p.s),e:Math.min(u.e,+p.e),st:p.st,since:isDate(p.since)?p.since:todayStr(),at:Number.isFinite(+p.at)?+p.at:Date.now()})).sort((a,b)=>a.s-b.s)){const q=t[t.length-1];if(q&&p.s<q.e)p.s=q.e;if(p.e-p.s>1e-3)t.push(p)}
   if(t.length){s.parts["s"+u.n]=t;tidy(s,u.n)}}
  const c=(v,a,b,def)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):def;
- s.settings={pages:c(d.settings?.pages,2,200,20),hard:c(d.settings?.hard,1,40,2),sabaq:c(d.settings?.sabaq,0,20,1),every:Math.round(c(d.settings?.every,1,7,3)),font:c(d.settings?.font,20,48,29),lang:d.settings?.lang==="ar"?"ar":"en",theme:["light","dark","sepia"].includes(d.settings?.theme)?d.settings.theme:"auto",reciter:RECITERS[d.settings?.reciter]?d.settings.reciter:"afasy",auto:d.settings?.auto!==false,half:d.settings?.half!==false,rep:[0,1,3,5,10].includes(+d.settings?.rep)?+d.settings.rep:1,accent:ACCENTS[d.settings?.accent]?d.settings.accent:"emerald",paper:["white","cream","sepia"].includes(d.settings?.paper)?d.settings.paper:"cream",hide:d.settings?.hide==="hide"?"hide":"blur",twins:d.settings?.twins!==false,weakline:d.settings?.weakline!==false,cont:d.settings?.cont!==false,start:d.settings?.start==="mushaf"?"mushaf":"today",lastPage:Math.round(c(d.settings?.lastPage,1,604,1)),showTests:d.settings?.showTests!==false,chunk:["rub","page","off"].includes(d.settings?.chunk)?d.settings.chunk:"rub",chunkMax:Math.round(c(d.settings?.chunkMax,3,20,5)),dv:2,script:["uthmani","simple","bare"].includes(d.settings?.script)?d.settings.script:"uthmani",bound:["page","rub","both"].includes(d.settings?.bound)?d.settings.bound:"both",simMem:d.settings?.simMem===true,focus:d.settings?.focus===true,speed:[.75,1,1.25].includes(+d.settings?.speed)?+d.settings.speed:1,reveal:d.settings?.reveal==="word"?"word":"ayah",onboarded:d.settings?.onboarded===true,keepAudio:d.settings?.keepAudio!==false};
+ s.settings={pages:c(d.settings?.pages,2,200,20),hard:c(d.settings?.hard,1,40,2),sabaq:c(d.settings?.sabaq,0,20,1),every:Math.round(c(d.settings?.every,1,7,3)),font:c(d.settings?.font,20,48,29),lang:d.settings?.lang==="ar"?"ar":"en",theme:["light","dark","sepia"].includes(d.settings?.theme)?d.settings.theme:"auto",reciter:RECITERS[d.settings?.reciter]?d.settings.reciter:"afasy",auto:d.settings?.auto!==false,half:d.settings?.half!==false,rep:[0,1,3,5,10].includes(+d.settings?.rep)?+d.settings.rep:1,accent:ACCENTS[d.settings?.accent]?d.settings.accent:"emerald",paper:["white","cream","sepia"].includes(d.settings?.paper)?d.settings.paper:"cream",hide:d.settings?.hide==="hide"?"hide":"blur",twins:d.settings?.twins!==false,weakline:d.settings?.weakline!==false,cont:d.settings?.cont!==false,start:d.settings?.start==="mushaf"?"mushaf":"today",lastPage:Math.round(c(d.settings?.lastPage,1,604,1)),showTests:d.settings?.showTests!==false,chunk:["rub","page","off"].includes(d.settings?.chunk)?d.settings.chunk:"rub",chunkMax:Math.round(c(d.settings?.chunkMax,3,20,5)),dv:2,script:["uthmani","simple","bare"].includes(d.settings?.script)?d.settings.script:"uthmani",bound:["page","rub","both"].includes(d.settings?.bound)?d.settings.bound:"both",simMem:d.settings?.simMem===true,focus:d.settings?.focus===true,speed:[.75,1,1.25].includes(+d.settings?.speed)?+d.settings.speed:1,reveal:d.settings?.reveal==="word"?"word":"ayah",onboarded:d.settings?.onboarded===true||d.settings?.hasCompletedOnboarding===true,keepAudio:d.settings?.keepAudio!==false};
  s.bookmarks=Array.isArray(d.bookmarks)?d.bookmarks.filter(b=>b&&+b.p>=1&&+b.p<=604).slice(0,200).map(b=>({p:Math.round(+b.p),d:/^\d{4}-\d\d-\d\d$/.test(b.d)?b.d:todayStr()})):[];
  for(const[k,v]of Object.entries(d.conf||{}))if(/^\d{1,3}:\d{1,6}$/.test(k)&&["solid","shaky","review"].includes(v?.c))s.conf[k]={c:v.c,d:isDate(v.d)?v.d:todayStr()};
  if(d.pace&&isDate(d.pace.d)&&["light","catch"].includes(d.pace.m))s.pace={d:d.pace.d,m:d.pace.m};
@@ -687,6 +701,7 @@ function clean(d){const s=blank();if(!d||typeof d!=="object")d={};
  if(Array.isArray(d.verses))s.verses=d.verses.filter(v=>v&&sn(v.n1)&&sn(v.n2)).slice(0,100).map(v=>({id:String(v.id),n1:+v.n1,a1:an(v.a1),n2:+v.n2,a2:an(v.a2),note:String(v.note||"").slice(0,200)}));
  for(const[k,v]of Object.entries(d.slips||{})){const m=/^(\d{1,3}):(\d{1,3})$/.exec(k);if(m&&+m[1]>=1&&+m[1]<=114&&+m[2]>=1&&+m[2]<=286&&v&&+v.c>0)s.slips[k]={c:Math.min(99,Math.round(+v.c)),d:isDate(v.d)?v.d:todayStr(),iv:STEPS.includes(+v.iv)?+v.iv:1,due:isDate(v.due)?v.due:todayStr()};const o=s.slips[k];if(o){if(+v.p>=1&&+v.p<=604)o.p=+v.p;const kk={};for(const t of["f","m","t"])if(+v.k?.[t]>0)kk[t]=Math.min(99,Math.round(+v.k[t]));o.k=kk}}
  for(const u of SURAHS){const a=d.rec?.["s"+u.n];if(Array.isArray(a)){const r=a.filter(x=>x&&isDate(x.d)&&+x.p>0).slice(-8).map(x=>({d:x.d,p:Math.min(60,+x.p),f:Math.max(0,Math.round(+x.f||0)),m:Math.max(0,Math.round(+x.m||0)),t:Math.max(0,Math.round(+x.t||0))}));if(r.length)s.rec["s"+u.n]=r}}
+ {const k=d.khatma;if(k&&CYD.includes(+k.days)){const p=x=>c(x,1,605,1);s.khatma={on:k.on!==false,days:+k.days,start:p(k.start),cur:p(k.cur??k.start),date:isDate(k.date)?k.date:todayStr(),lap:Math.max(0,Math.min(999,Math.round(+k.lap||0)))}}}
  return s}
 
 let S=clean(null),ready=false,docRef=null,dirtyWrite=false,writing=false,tab=null,filter="all",undo=null,toastT,find="",noteOpen=null,test=null,settingsOpen=false,draft={n1:17,a1:"",n2:18,a2:"",note:""},quiz=null,verseMsg="";
@@ -753,6 +768,13 @@ function plan(ptr,credit){const{q,z}=quotas(),B=Math.max(1,Math.round(S.settings
  const add=k=>{const u=peek(k);p.items[k].push({n:u.n,from:Math.floor(u.s),to:Math.ceil(u.e-1e-6)-1,size:u.size,pos:u.s,s:u.s,e:u.e,i:u.i,of:u.of});used+=u.size;count[k]++;p.next[k]=peek(k).s};
  p.credit.new=z.new?Math.min(200,Math.max(-200,(credit.new||0)+q.new)):0;
  while(count.new<list.new.length&&p.credit.new>.01){p.credit.new-=peek("new").size;add("new")}
+ if(cyOn()){const kh=S.khatma,cur=ptr.cyc==="end"?kh.start:(ptr.cyc??kh.cur),s=cyStat(cur),picked=new Set();let i=s.i,u=0;
+  while(i<s.l.length){const c=s.l[i];if(u>0&&u+c.size/2>s.por)break;p.items[trackOf(c)].push({n:c.n,from:Math.floor(c.s),to:Math.ceil(c.e-1e-6)-1,size:c.size,pos:c.s,s:c.s,e:c.e,i:c.i,of:c.of,cy:1});picked.add(ckey(c));u+=c.size;i++}
+  p.next.cyc=i>=s.l.length?"end":s.l[i].s;p.credit.need=p.credit.solid=0;
+  // تثبيت comes round more often: its own small daily share on top of the cycle portion
+  p.credit.hard=z.hard?Math.min(200,Math.max(-200,(credit.hard||0)+Math.min(z.hard,S.settings.hard))):0;
+  while(count.hard<list.hard.length&&p.credit.hard>.01){const c=peek("hard");if(picked.has(ckey(c))){count.hard++;p.next.hard=peek("hard").s;continue}p.credit.hard-=c.size;add("hard")}
+  return p}
  const rest=["hard","need","solid"];
  for(const k of rest)p.credit[k]=z[k]?Math.min(200,Math.max(-200,(credit[k]||0)+q[k])):0;
  for(let n=0;;n++){const c=rest.filter(k=>count[k]<list[k].length).sort((a,b)=>p.credit[b]-p.credit[a]);
@@ -879,37 +901,97 @@ function testHTML(){if(!test)return"";return`<section class="panel stack"><h2>${
 let previewWait=false;
 function preview(sb){if(!PAGES){if(QERR)return`<p class="small muted qerr">${L("The mushaf text couldn't load. Tap to try again.","تعذّر تحميل نص المصحف. اضغط لإعادة المحاولة.")}</p>`;if(!previewWait){previewWait=true;idle(()=>loadQ().then(()=>{if(tab==="today"&&!reader)render()}).catch(()=>{previewWait=false;if(tab==="today"&&!reader)render()}))}return""}const p=Math.floor(sb.from+1e-6),ls=PAGES[p];let k=ls.findIndex(l=>l==="H"+sb.n||(typeof l!=="string"&&l.some(r=>r[3]===sb.n)));if(k<0)k=0;
  return`<div class="lines">`+ls.slice(k,k+5).map(l=>typeof l==="string"?(l==="B"?`<div class="ln bsl">${esc(BASM)}</div>`:`<div class="ln frame">سُورَةُ ${arName(+l.slice(1))}</div>`):`<div class="ln">${l.map(r=>esc(r[1])+(r[2]?` <span class="an">۝${AD(r[4])}</span>`:"")).join(" ")}</div>`).join("")+`</div>`}
-// ---- first run: a three-step quick setup instead of the full list of 114 surahs ----
+// ---- khatmah cycle: every memorized page once in N days, from a chosen start, wrapping round ----
+const cyOn=()=>!!S.khatma?.on;
+const cyKey=(x,st)=>(x<st-1e-6?1000:0)+x;
+const cyIn=(l,x)=>(l.find(c=>x>=c.s-1e-6&&x<c.e-1e-6)?.s)??x;
+function cyList(){const all=SURAHS.filter(u=>mark(u.n)||S.parts["s"+u.n]).flatMap(chunks).filter(c=>{const t=trackOf(c);return t&&t!=="new"}),st=cyIn(all,S.khatma.start),l=all.sort((a,b)=>cyKey(a.s,st)-cyKey(b.s,st));l.st=st;return l}
+const dayDiff=(a,b)=>Math.round((new Date(b+"T12:00")-new Date(a+"T12:00"))/864e5);
+// a missed day doesn't pile up: what is left is spread over the days left, never more than 1.5 normal days at once (the cycle slides instead)
+function cyStat(cur){const k=S.khatma,l=cyList(),T=total(l),st=l.st,c0=cyIn(l,cur??k.cur);let i=l.findIndex(u=>cyKey(u.s,st)>=cyKey(c0,st)-1e-6);if(i<0)i=l.length;
+ const left=total(l.slice(i)),end=addDays(k.date,k.days),dl=Math.max(1,dayDiff(todayStr(),end)),base=T/k.days,por=Math.min(left/dl,base*1.5);
+ return{l,T,i,left,done:T-left,end,dl,base,por:Math.max(por,Math.min(left,base*.5)),day:Math.max(1,Math.min(k.days,dayDiff(k.date,todayStr())+1))}}
+const surAt=pos=>(SURAHS.find(u=>pos>=u.s-1e-6&&pos<u.e-1e-6)||SURAHS[113]).n;
+const posName=pos=>L(`${sname(surAt(pos))} · page ${Math.floor(pos)} · Juz ${juzAt(pos)}`,`سورة ${sname(surAt(pos))} · صفحة ${Math.floor(pos)} · الجزء ${juzAt(pos)}`);
+function cyBarHTML(){if(!cyOn())return"";const k=S.khatma,s=cyStat(),pct=s.T?Math.round(s.done/s.T*100):0,pg=Math.round(s.por);
+ return`<section class="panel cybar stack"><div class="row between"><h3>${L("Khatmah","الختمة")} · ${L(k.days+" days",cnt(k.days,DY))}</h3><button class="linkbtn" data-cy="open"${dis()}>${L("Change","تغيير")}</button></div><progress max="100" value="${pct}" aria-label="${L(pct+"% of this khatmah done","أُنجز "+pct+"% من الختمة")}"></progress><p class="small muted">${L(`Day ${s.day} of ${k.days} · ${pct}% done · about ${pg} pages today`,`اليوم ${s.day} من ${k.days} · أُنجز ${pct}% · نحو ${cnt(pg,PG)} اليوم`)}${k.lap?L(` · ${k.lap} completed`,` · ختمات مكتملة: ${k.lap}`):""}</p></section>`}
+// where revision starts: a juz, a surah or a page, with quick picks
+const spPos=o=>o.mode==="juz"?JPOS(o.j):o.mode==="surah"?byN(o.n).s:o.p;
+const spFrom=pos=>({mode:"juz",j:juzAt(pos),n:surAt(pos),p:Math.max(1,Math.min(604,Math.floor(pos)))});
+function spHTML(o,of){const q=[["juz",1,L("Juz 1 · Al-Fatihah","الجزء الأول · الفاتحة")],["juz",30,L("Juz Amma","جزء عمّ")]];
+ return`<div class="obopts">${q.map(([m,v,l])=>`<button class="obopt sm" data-sp="${of}:pick:${m}:${v}" aria-pressed="${o.mode===m&&o.j===v}"><b>${l}</b></button>`).join("")}</div>
+ <div class="seg3" role="group" aria-label="${L("Start by","ابدأ حسب")}">${[["juz",L("Juz","الجزء")],["surah",L("Surah","السورة")],["page",L("Page","الصفحة")]].map(([m,l])=>`<button data-sp="${of}:mode:${m}" aria-pressed="${o.mode===m}">${l}</button>`).join("")}</div>
+ ${o.mode==="juz"?`<label>${L("Juz","الجزء")} <select data-spf="${of}:j">${[...Array(30)].map((_,i)=>`<option value="${i+1}"${o.j===i+1?" selected":""}>${L("Juz ","الجزء ")+(i+1)}</option>`).join("")}</select></label>`:o.mode==="surah"?`<label>${L("Surah","السورة")} <select data-spf="${of}:n">${surahOpts(o.n)}</select></label>`:`<label>${L("Page (1–604)","الصفحة (1–604)")} <input type="number" inputmode="numeric" min="1" max="604" value="${o.p}" data-spf="${of}:p"></label>`}
+ <p class="obnow">${L("Revision starts at","تبدأ المراجعة من")} <b>${esc(posName(spPos(o)))}</b></p>`}
+const DAYSO=()=>[[7,L("7 days","7 أيام"),L("4–5 juz a day · Fami bi-shawq","4–5 أجزاء يوميًا · فمي بشوق")],[10,L("10 days","10 أيام"),L("3 juz a day","3 أجزاء يوميًا")],[15,L("15 days","15 يومًا"),L("2 juz a day","جزآن يوميًا")],[30,L("30 days","30 يومًا"),L("1 juz a day","جزء واحد يوميًا")]];
+const daysHTML=(cur,of)=>`<div class="obopts">${DAYSO().map(([v,t,d])=>`<button class="obopt" data-${of}="days:${v}" aria-pressed="${cur===v}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;
+// ---- first run: hifz strength, where revision starts, then a step or two for that level ----
 let ob=null,obForce=false;
 const OBP={amma:{back:114,fwd:78},tabarak:{back:77,fwd:67},baqarah:{back:2,fwd:2}};
-const obState=()=>ob||(ob={step:1,preset:"amma",dir:"back",n:114,juz:{},sabaq:S.settings.sabaq||1,pages:S.settings.pages||20});
+const obState=()=>ob||(ob={step:1,lvl:null,sp:{mode:"juz",j:1,n:1,p:1},days:10,by:"juz",surs:{},preset:"amma",dir:"back",n:114,juz:{},sabaq:S.settings.sabaq||1,pages:S.settings.pages||20});
+// a tap moves a juz or surah to the next state; hafiz flows include Needs revision, so one tap from it marks تثبيت
+const obCyc=o=>o.lvl==="mem"?["solid","new","hard"]:["solid","need","hard","new"];
+const obSur=(o,n)=>{const v=o.surs[n];return v==="none"?null:v||(o.lvl!=="mem"?o.juz[juzOf(byN(n).s)]:null)||null};
+const obTap=(o,m,k)=>{if(m[k]==="none")delete m[k];const c=obCyc(o),i=c.indexOf(m[k]);if(m[k]&&(i<0||i===c.length-1))delete m[k];else m[k]=c[m[k]?i+1:0]};
 const obStart=()=>{const o=obState();return o.preset==="other"?o.n:OBP[o.preset][o.dir]};
-function onboardHTML(){const o=obState(),n=obStart(),steps=[L("Where you are","موضعك"),L("What you know","محفوظك"),L("Your plan","خطتك")];
- const then=[1,2].map(k=>n+(o.dir==="back"?-k:k)).filter(x=>x>=1&&x<=114).map(x=>esc(sname(x)));
- let h=`<div class="masthead"><h2>${obForce?L("Quick setup","الإعداد السريع"):L("Welcome","أهلًا بك")}</h2><p class="muted small">${L("Three quick steps to your daily plan.","ثلاث خطوات سريعة إلى خطتك اليومية.")}</p></div>
+const obMark=()=>{S.settings.onboarded=true;try{localStorage.setItem("hasCompletedOnboarding","1")}catch{}};
+const obSteps=o=>{const a=L("Your level","مستوى حفظك"),k=L("What you know","محفوظك"),p=L("Your plan","خطتك");return o.lvl==="mem"?[a,L("Where you are","موضعك"),k,p]:[a,k,p]};
+// which step shows what: "lvl", "pos" (memorizing now), "know" (grid + start picker), "plan"
+const obWhat=o=>o.step===1?"lvl":o.lvl==="mem"?["","lvl","pos","know","plan"][o.step]:["","lvl","know","plan"][o.step];
+const LVL=()=>[["solid",L("Full hafiz · solid","حافظ متقن"),L("Every surah starts as Revised, with a fast khatmah cycle","تبدأ كل السور «مُراجَعة» مع دورة ختمة سريعة")],["cons",L("Full hafiz · needs consolidation","حافظ يحتاج تثبيت ومراجعة"),L("Every surah starts as Needs revision; you mark the weak parts for تثبيت","تبدأ كل السور «يحتاج مراجعة»، وتحدّد المواضع الضعيفة للتثبيت")],["mem",L("Currently memorizing","في مرحلة الحفظ"),L("Choose what you have memorized so far","اختر ما حفظته حتى الآن")]];
+function obGrid(o){const by=o.by;
+ const tg=`<div class="seg3 seg2" role="group" aria-label="${L("Choose by","اختر حسب")}"><button data-ob="by:juz" aria-pressed="${by==="juz"}">${L("By juz","حسب الجزء")}</button><button data-ob="by:surah" aria-pressed="${by==="surah"}">${L("By surah","حسب السورة")}</button></div>`;
+ const cell=(st,act,num,name)=>`<button class="jp${st?" c-"+st:""}" data-ob="${act}:${num}" aria-label="${esc(name)}: ${st?LABEL[st]:L("not memorized","غير محفوظ")}"${by==="surah"?` title="${esc(name)}"`:""}>${num}</button>`;
+ const cells=by==="juz"?[...Array(30)].map((_,i)=>cell(o.juz[i+1],"juz",i+1,L("Juz ","الجزء ")+(i+1))):SURAHS.map(u=>cell(obSur(o,u.n),"sur",u.n,sname(u.n)));
+ return tg+`<div class="jgrid${by==="surah"?" sg":""}" role="group" aria-label="${by==="juz"?L("Juz","الأجزاء"):L("Surahs","السور")}">${cells.join("")}</div>`}
+function onboardHTML(){const o=obState(),n=obStart(),steps=obSteps(o),last=!!o.lvl&&o.step===steps.length;
+ const go=`<button class="primary obgo" data-ob="go"${dis()}>${L("Generate my daily wird","أنشئ وردي اليومي")}</button>`;
+ let h=`<div class="masthead"><h2>${obForce?L("Quick setup","الإعداد السريع"):L("Welcome","أهلًا بك")}</h2><p class="muted small">${L("A few quick steps to your daily wird.","خطوات سريعة إلى وردك اليومي.")}</p></div>
  <ol class="obsteps">${steps.map((t,i)=>`<li class="${i+1===o.step?"on":i+1<o.step?"done":""}"${i+1===o.step?` aria-current="step"`:""}><span>${i+1}</span>${t}</li>`).join("")}</ol><section class="card stack ob">`;
- if(o.step===1){
+ const w=obWhat(o);
+ if(w==="lvl")h+=`<h3>${L("How strong is your current hifz overall?","ما مستوى تثبيت حفظك حالياً؟")}</h3><div class="obopts one">${LVL().map(([k,t,d])=>`<button class="obopt" data-ob="lvl:${k}" aria-pressed="${o.lvl===k}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>`;
+ else if(w==="pos"){const then=[1,2].map(k=>n+(o.dir==="back"?-k:k)).filter(x=>x>=1&&x<=114).map(x=>esc(sname(x)));
   h+=`<h3>${L("Where are you memorizing now?","أين تحفظ الآن؟")}</h3><div class="obopts">${[["amma",L("Juz Amma","جزء عمّ"),L("Juz 30 · An-Naba to An-Nas","الجزء 30 · النبأ إلى الناس")],["tabarak",L("Juz Tabarak","جزء تبارك"),L("Juz 29 · Al-Mulk to Al-Mursalat","الجزء 29 · الملك إلى المرسلات")],["baqarah",L("Al-Baqarah","البقرة"),L("Juz 1 to 3","الأجزاء 1 إلى 3")],["other",L("Another surah","سورة أخرى"),L("Pick any surah","اختر أي سورة")]].map(([k,t,d])=>`<button class="obopt" data-ob="preset:${k}" aria-pressed="${o.preset===k}"><b>${t}</b><span>${d}</span></button>`).join("")}</div>
   ${o.preset==="other"?`<label>${L("Surah","السورة")} <select id="ob-n">${surahOpts(o.n)}</select></label>`:""}
   <p class="small muted">${L("Direction","الاتجاه")}</p><div class="seg3 seg2" role="group" aria-label="${L("Direction","الاتجاه")}"><button data-ob="dir:back" aria-pressed="${o.dir==="back"}">${L("← Backward","تنازلي")}</button><button data-ob="dir:fwd" aria-pressed="${o.dir==="fwd"}">${L("Forward →","تصاعدي")}</button></div><p class="small muted">${o.dir==="back"?L("Backward goes toward Al-Fatihah, the usual way for children and new students.","التنازلي يتجه نحو الفاتحة، وهو المعتاد للصغار والمبتدئين."):L("Forward goes toward An-Nas, in mushaf order.","التصاعدي يتجه نحو الناس، بترتيب المصحف.")}</p>
   <p class="obnow">${L("You start with","تبدأ بـ")} <b class="q" lang="ar">سورة ${arName(n)}</b>${then.length?` <span class="small muted">· ${L("then","ثم")} ${then.join(comma())}</span>`:""}</p>`}
- else if(o.step===2){const cnts=Object.values(o.juz).reduce((a,v)=>(a[v]=(a[v]||0)+1,a),{});
-  h+=`<h3>${L("What have you already memorized?","ما الذي حفظته من قبل؟")}</h3><p class="small muted">${L("Tap a juz once for Revised, twice for Newly memorized, a third time to clear. Your current surah stays in progress.","اضغط على الجزء مرة لـ«مُراجَعة»، ومرتين لـ«حفظ جديد»، وثالثة للإلغاء. سورتك الحالية تبقى قيد الحفظ.")}</p>
-  <div class="obleg"><span>${dot("solid")}${L("Revised","مُراجَعة")}${cnts.solid?" · "+cnts.solid:""}</span><span>${dot("new")}${L("Newly memorized","حفظ جديد")}${cnts.new?" · "+cnts.new:""}</span></div>
-  <div class="jgrid" role="group" aria-label="${L("Juz","الأجزاء")}">${[...Array(30)].map((_,i)=>{const j=i+1,st=o.juz[j];return`<button class="jp${st?" c-"+st:""}" data-ob="juz:${j}" aria-label="${L("Juz ","الجزء ")+j}: ${st?LABEL[st]:L("not memorized","غير محفوظ")}">${j}</button>`}).join("")}</div>
-  <div class="row">${(o.dir==="back"?juzOf(byN(n).s)<30:juzOf(byN(n).s)>1)?`<button class="linkbtn" data-ob="before">${L("Mark every juz before mine on my path","حدّد كل الأجزاء التي قبل موضعي في المسار")}</button>`:""}${Object.keys(o.juz).length?`<button class="linkbtn" data-ob="clear">${L("Clear","امسح")}</button>`:""}</div>`}
- else{const js=Object.entries(o.juz),rv=js.filter(x=>x[1]==="solid").length,nw=js.length-rv;
-  h+=`<h3>${L("Your daily plan","خطتك اليومية")}</h3><ul class="obsum"><li>${L("New memorization:","الحفظ الجديد:")} <b>${esc(sname(n))}</b>, ${o.dir==="back"?L("going backward","تنازليًا"):L("going forward","تصاعديًا")}</li><li>${js.length?L(`Memorized: ${js.length} juz (${rv} revised, ${nw} new)`,`المحفوظ: ${cnt(js.length,["جزء واحد","جزآن","أجزاء","جزءًا"])} (${rv} مُراجَعة، ${nw} جديدة)`):L("No memorized juz yet: revision starts as you finish surahs.","لا أجزاء محفوظة بعد: تبدأ المراجعة كلما أتممت سورة.")}</li></ul>
+ else if(w==="know"){const all=[...Object.values(o.juz),...Object.values(o.surs)].filter(v=>v!=="none"),ct=k=>all.filter(v=>v===k).length,mem=o.lvl==="mem";
+  h+=`<h3>${L("What have you already memorized?","ما الذي حفظته من قبل؟")}</h3><p class="small muted">${mem?L("Tap once for Revised, again for Newly memorized, again for Needs تثبيت, and once more to clear. Your current surah stays in progress.","اضغط مرة لـ«مُراجَع»، ثم «حفظ جديد»، ثم «يحتاج تثبيت»، ثم للإلغاء. سورتك الحالية تبقى قيد الحفظ."):o.lvl==="cons"?L("Everything starts as Needs revision. Tap a weak juz once to mark it Needs تثبيت: it comes first in Today's wird.","يبدأ الكل «يحتاج مراجعة». اضغط على الجزء الضعيف مرة ليصير «يحتاج تثبيت» فيأتي أولًا في الورد."):L("Every juz starts as Revised. Tap to change one: Needs revision, Needs تثبيت, Newly memorized, or clear.","يبدأ كل جزء «مُراجَع». اضغط لتغييره: يحتاج مراجعة، يحتاج تثبيت، حفظ جديد، أو إلغاء.")}</p>
+  <div class="obleg">${obCyc(o).map(k=>`<span>${dot(k)}${LABEL[k]}${ct(k)?" · "+ct(k):""}</span>`).join("")}<span>${dot("none")}${L("Not memorized","غير محفوظ")}</span></div>${obGrid(o)}
+  <div class="row">${mem&&o.by==="juz"&&(o.dir==="back"?juzOf(byN(n).s)<30:juzOf(byN(n).s)>1)?`<button class="linkbtn" data-ob="before">${L("Mark every juz before mine on my path","حدّد كل الأجزاء التي قبل موضعي في المسار")}</button>`:""}<button class="linkbtn" data-ob="all">${L("Select all as Revised","تحديد الكل كمُراجَع")}</button>${all.length?`<button class="linkbtn" data-ob="clear">${L("Clear","امسح")}</button>`:""}</div>
+  <h3 class="obsub">${L("Where do you want to start your revision?","من أين تريد أن تبدأ مراجعتك؟")}</h3>${spHTML(o.sp,"ob")}`}
+ else if(o.lvl!=="mem"){const hd=Object.values(o.juz).filter(v=>v==="hard").length;
+  h+=`<h3>${L("How fast do you want to finish each khatmah?","في كم يومًا تريد أن تختم؟")}</h3>${daysHTML(o.days,"ob")}<ul class="obsum"><li>${L("Revision starts at","تبدأ المراجعة من")} ${esc(posName(spPos(o.sp)))}</li>${hd?`<li>${L(`${hd} juz marked Needs تثبيت come first each day`,`أجزاء «يحتاج تثبيت» تأتي أولًا كل يوم: ${hd}`)}</li>`:""}</ul>${go}`}
+ else{const all=[...Object.values(o.juz),...Object.values(o.surs)];
+  h+=`<h3>${L("Your daily plan","خطتك اليومية")}</h3><ul class="obsum"><li>${L("New memorization:","الحفظ الجديد:")} <b>${esc(sname(n))}</b>, ${o.dir==="back"?L("going backward","تنازليًا"):L("going forward","تصاعديًا")}</li><li>${L("Revision starts at","تبدأ المراجعة من")} ${esc(posName(spPos(o.sp)))}</li><li>${all.length?L(`Memorized: ${Object.keys(o.juz).length} juz and ${Object.keys(o.surs).length} surahs marked`,`المحفوظ: أجزاء ${Object.keys(o.juz).length} وسور ${Object.keys(o.surs).length}`):L("No memorized parts yet: revision starts as you finish surahs.","لا محفوظ بعد: تبدأ المراجعة كلما أتممت سورة.")}</li></ul>
   <p class="small muted">${L("New memorization a day","الحفظ الجديد يوميًا")}</p><div class="chips">${[[.5,L("½ page","نصف صفحة")],[1,L("1 page","صفحة")],[2,L("2 pages","صفحتان")]].map(([v,l])=>`<button data-ob="sabaq:${v}" class="${o.sabaq===v?"hot":""}" aria-pressed="${o.sabaq===v}">${l}</button>`).join("")}</div>
-  <p class="small muted">${L("Revision a day","المراجعة يوميًا")}</p><div class="chips">${[[10,L("½ juz","نصف جزء")],[20,L("1 juz","جزء")],[40,L("2 juz","جزآن")]].map(([v,l])=>`<button data-ob="pages:${v}" class="${o.pages===v?"hot":""}" aria-pressed="${o.pages===v}">${l}</button>`).join("")}</div>
-  <button class="primary obgo" data-ob="go"${dis()}>${L("Generate my daily plan","أنشئ خطتي اليومية")}</button>`}
- h+=`</section><div class="row between obnav">${o.step>1?`<button data-ob="back">${L("← Back","→ رجوع")}</button>`:`<button class="linkbtn" data-ob="skip">${obForce?L("Cancel","إلغاء"):L("I'll mark surahs myself","سأحدد السور بنفسي")}</button>`}${o.step<3?`<button class="primary" data-ob="next">${L("Next →","التالي ←")}</button>`:""}</div>`;
+  <p class="small muted">${L("Revision a day","المراجعة يوميًا")}</p><div class="chips">${[[10,L("½ juz","نصف جزء")],[20,L("1 juz","جزء")],[40,L("2 juz","جزآن")]].map(([v,l])=>`<button data-ob="pages:${v}" class="${o.pages===v?"hot":""}" aria-pressed="${o.pages===v}">${l}</button>`).join("")}</div>${go}`}
+ h+=`</section><div class="row between obnav">${o.step>1?`<button data-ob="back">${L("← Back","→ رجوع")}</button>`:`<button class="linkbtn" data-ob="skip">${obForce?L("Cancel","إلغاء"):L("I'll mark surahs myself","سأحدد السور بنفسي")}</button>`}${last?"":`<button class="primary" data-ob="next"${o.lvl?"":" disabled"}>${L("Next →","التالي ←")}</button>`}</div>`;
  return h}
-function applyOnboard(){const o=obState(),n=obStart();undo=JSON.stringify(S);
- for(const[j,st]of Object.entries(o.juz))setJuz(+j,st);
- setMark(n,null,true);
- S.path={dir:o.dir,start:n,order:[]};S.settings.sabaq=o.sabaq;S.settings.pages=o.pages;S.settings.onboarded=true;S.today=null;obForce=false;ob=null;
- save();tab="today";render();top0();toast(L("Your daily plan is ready","خطتك اليومية جاهزة"))}
+function applyOnboard(){const o=obState(),pos=spPos(o.sp);undo=JSON.stringify(S);
+ if(o.lvl==="solid"||o.lvl==="cons"){S.parts={};for(const u of SURAHS)setMark(u.n,o.lvl==="solid"?"solid":"need");
+  for(let j=1;j<=30;j++)setJuz(j,o.juz[j]||null);for(const[k,st]of Object.entries(o.surs))setMark(+k,st==="none"?null:st);
+  if(o.lvl==="cons"||Object.values(o.juz).includes("hard"))S.settings.hard=Math.max(S.settings.hard,4)
+  S.khatma={on:true,days:o.days,start:pos,cur:pos,date:todayStr(),lap:S.khatma?.lap||0}}
+ else{const n=obStart();for(const[j,st]of Object.entries(o.juz))setJuz(+j,st);for(const[k,st]of Object.entries(o.surs))setMark(+k,st==="none"?null:st);setMark(n,null,true);
+  S.path={dir:o.dir,start:n,order:[]};S.settings.sabaq=o.sabaq;S.settings.pages=o.pages;for(const k of ["hard","need","solid"]){S.ptr[k]=pos;S.credit[k]=0}if(S.khatma)S.khatma={...S.khatma,on:false}}
+ obMark();S.today=null;obForce=false;ob=null;
+ save();tab="today";render();top0();toast(L("Your daily wird is ready","وردك اليومي جاهز"))}
+// ---- one dialog for the khatmah cycle and for resetting progress ----
+let dlg=null;
+function dlgOpen(kind){const k=S.khatma;dlg={kind,days:k?.days||30,sp:spFrom(k?.start||1)};$("toast").hidden=true;dlgDraw()}
+function dlgClose(){const el=$("dlg");dlg=null;if(el.open)el.close()}
+function dlgHTML(){const x=dlg;
+ if(x.kind==="reset")return`<div class="dlgin"><h2 id="dlgt">${L("Reset all progress?","إعادة ضبط كل التقدم؟")}</h2><p>${L("This clears your memorization statuses, revision schedule and khatmah cycle, your streak and history, and your slip log. Bookmarks, notes, settings and saved audio stay.","يمسح هذا حالات الحفظ وجدول المراجعة ودورة الختمة والمداومة والسجل وسجل الأخطاء. وتبقى العلامات والملاحظات والإعدادات والصوت المحفوظ.")}</p><p class="small muted">${L("Then the setup starts again.","ثم يبدأ الإعداد من جديد.")}</p>${dl||!window.claude?.use?`<div><button data-act="export">${L("Export JSON backup first","صدّر نسخة احتياطية أولًا")}</button></div>`:""}${backupMsg?`<p class="small" role="status">${esc(backupMsg)}</p>`:""}<div class="dlgacts"><button data-cy="close">${L("Cancel","إلغاء")}</button><button class="danger" data-cy="wipe"${dis()}>${L("Reset and set up again","أعد الضبط والإعداد")}</button></div></div>`;
+ const rc=x.kind==="resetcy",on=cyOn();
+ return`<div class="dlgin"><h2 id="dlgt">${rc?L("Reset the current cycle","إعادة الدورة الحالية"):on?L("Change your khatmah cycle","غيّر دورة الختمة"):L("Start a khatmah cycle","ابدأ دورة ختمة")}</h2><p class="small muted">${rc?L("Cycle progress starts again. Your statuses and slip history stay as they are.","يبدأ تقدم الدورة من جديد، وتبقى حالات الحفظ وسجل الأخطاء كما هي."):L("Every memorized page once in the days you choose. Missed days spread over the rest instead of piling up.","كل محفوظك مرة في المدة التي تختارها. والأيام الفائتة تتوزع على ما بقي بدل أن تتراكم.")}</p><h3>${L("Length","المدة")}</h3>${daysHTML(x.days,"cy")}<h3>${L("Where do you want to start your revision?","من أين تريد أن تبدأ مراجعتك؟")}</h3>${spHTML(x.sp,"cy")}<div class="dlgacts">${on&&!rc?`<button class="linkbtn" data-cy="off">${L("Turn cycle off","أوقف الدورة")}</button>`:""}<button data-cy="close">${L("Cancel","إلغاء")}</button><button class="primary" data-cy="go"${dis()}>${rc?L("Restart cycle","أعد الدورة"):L("Start cycle","ابدأ الدورة")}</button></div></div>`}
+// redraw in place and keep focus on the same control
+function dlgDraw(){const el=$("dlg");if(!dlg)return;const a=document.activeElement,att=a&&el.contains(a)?["data-cy","data-sp","data-spf","data-act"].find(k=>a.hasAttribute(k)):null,sel=att?`[${att}="${a.getAttribute(att)}"]`:null;
+ el.innerHTML=dlgHTML();if(!el.open)el.showModal();(sel&&el.querySelector(sel)||el.querySelector(".primary,.danger"))?.focus()}
+function wipeAll(){undo=JSON.stringify(S);const o=S;S=clean({settings:{...o.settings,onboarded:false,hasCompletedOnboarding:false},bookmarks:o.bookmarks,notes:o.notes,verses:o.verses});S.settings.onboarded=false;
+ try{localStorage.removeItem("hasCompletedOnboarding")}catch{}ob=null;obForce=false;backupMsg="";save();dlgClose();tab="today";render();top0();toast(L("Progress reset. Set up your hifz again.","أُعيد ضبط التقدم. أعد إعداد حفظك."))}
+function cyPanelHTML(){const k=S.khatma,on=cyOn();return`<section class="panel stack" id="khatma"><h2>${L("Khatmah cycle","دورة الختمة")}</h2><p class="small muted">${on?L(`Every memorized page once in ${k.days} days, starting at ${esc(posName(k.start))}.`,`كل محفوظك مرة كل ${cnt(k.days,DY)}، بدءًا من ${esc(posName(k.start))}.`):L("Off: revision follows your pages a day.","متوقفة: المراجعة حسب صفحاتك اليومية.")}</p><div class="row"><button data-cy="open"${dis()}>${on?L("Change cycle","غيّر الدورة"):L("Start a cycle","ابدأ دورة")}</button></div></section>`}
+function resetHTML(){return`<section class="panel stack" id="reset"><h2>${L("Reset progress","إعادة ضبط التقدم")}</h2><p class="small muted">${L("Restart only the current khatmah cycle, or start over from the setup.","أعد دورة الختمة الحالية فقط، أو ابدأ من جديد من الإعداد.")}</p><div class="row"><button data-cy="resetcy"${dis()}>${L("Reset cycle only","أعد الدورة فقط")}</button><button class="dangerline" data-cy="reset"${dis()}>${L("Reset everything","أعد ضبط كل شيء")}</button></div></section>`}
 
 // ---- the next thing to recite today: new hifz first, then تثبيت, then regular revision ----
 function nextItem(){const t=S.today;if(!t||t.done)return null;
@@ -930,7 +1012,7 @@ function todayView(){
  const un=outside().length;if(un)h+=`<p class="small muted">${L(`${un} surah${un>1?"s":""} outside your memorization path ${un>1?"are":"is"} not marked yet, so ${un>1?"they are":"it is"} left out of revision.`,`سور خارج مسار حفظك لم تُحدَّد بعد، فهي خارج المراجعة: ${un}`)} <button class="linkbtn" data-tab="mushaf">${L("Mark them","حدّدها")}</button></p>`;
  const old=SURAHS.filter(u=>S.marks["s"+u.n]?.st==="new"&&(Date.now()-new Date(S.marks["s"+u.n].since))/864e5>=30);
  if(old.length)h+=`<div class="warn row between"><p>${L(`${old.length} surah${old.length>1?"s have":" has"} been newly memorized for 30 days:`,"مضى 30 يومًا على حفظ هذه السور:")} ${old.map(u=>esc(sname(u.n))).join(comma())}.</p><button data-act="grad"${dis()}>${L("Move to Revised","انقلها إلى المُراجَع")}</button></div>`;
- if(z.solid&&Math.ceil(z.solid/q.solid)>30)h+=`<div class="warn"><p>${L(`Your revised pages only come round every ${Math.ceil(z.solid/q.solid)} days. Raise pages a day if you can, so they don't slip.`,`صفحاتك المُراجَعة لا تعود إليك إلا كل ${cnt(Math.ceil(z.solid/q.solid),DY)}. زد صفحات المراجعة إن استطعت حتى لا تتفلّت.`)}</p></div>`;
+ if(!cyOn()&&z.solid&&Math.ceil(z.solid/q.solid)>30)h+=`<div class="warn"><p>${L(`Your revised pages only come round every ${Math.ceil(z.solid/q.solid)} days. Raise pages a day if you can, so they don't slip.`,`صفحاتك المُراجَعة لا تعود إليك إلا كل ${cnt(Math.ceil(z.solid/q.solid),DY)}. زد صفحات المراجعة إن استطعت حتى لا تتفلّت.`)}</p></div>`;
  const cur=current();
  if(t.done){const n=plan(S.ptr,S.credit),nx=todaysSabaq();
   return h+`<div class="stack"><h2>${L("Next time","المرة القادمة")}</h2>${nx?`<p>${dot("new")}${L("Memorize","حفظ")} ${esc(sname(nx.n))}${comma()}${sabaqText(nx)}</p>`:""}<p>${KEYS.map(k=>n.items[k].length?dot(k)+esc(n.items[k].map(i=>sname(i.n)).join(comma())):"").filter(Boolean).join("<br>")||L("Nothing scheduled","لا شيء مجدول")}</p><div class="row"><button class="primary" data-act="again"${dis()}>${L("Do another session today","جلسة أخرى اليوم")}</button><button data-act="undo"${dis()}>${L("Undo finish","تراجع عن الإنهاء")}</button></div></div>${cur?`<section class="panel stack"><h2>${L("Memorization goal","هدف الحفظ")}</h2>${goalHTML(cur)}</section>`:""}`}
@@ -946,6 +1028,7 @@ function todayView(){
    +`<div class="gl ${today?"ok":str?"due":"off"} gl-static" role="group"><span class="gl-t"><span class="gl-n">🔥</span>${L("Streak","المداومة")}</span><b>${L(str+" day"+(str===1?"":"s"),cnt(str,DY))}</b><span class="gl-s">${today?"✓ "+L("Kept today","حُفظت اليوم"):str?L("Finish today to keep it","أتمّ اليوم لتحافظ عليها"):L("Start one today","ابدأ اليوم")}</span></div></div>`
    +(nx?`<button class="primary startcta" data-act="startsess"${dis()}><span>${ticked?L("Continue today's session","تابع ورد اليوم"):L("Start today's session","ابدأ ورد اليوم")}</span><small>${L("Next","التالي")}: ${esc(nx.label)}</small></button>`:"");
   h=h.slice(0,mastEnd)+gl+h.slice(mastEnd)}
+ h+=cyBarHTML();
  if(sb){const u=byN(sb.n),on=t.checked.includes("sabaq"),had=sb.from>u.s+.05,done=Math.round((sb.from-u.s)/u.size*100);
   h+=`<section class="card session hifz newmem${on?" done":""}" id="sess-hifz"><div class="shead"><span class="snum">1</span><div><h3>${L("New hifz","الحفظ الجديد")}</h3><p class="small muted">${esc(sname(u.n))} · ${sabaqText(sb)}</p></div><span class="pill ${on?"ok":"prog"}">${on?L("Done","تم"):L("In progress","قيد الحفظ")}</span></div><button class="pagecard" data-recite="sabaq"><div class="ph-head" dir="rtl"><span>الجزء ${AD(juzOf(sb.from))}</span><span>سورة ${u.ar}</span></div><div class="mini" lang="ar" dir="rtl">${preview(sb)}</div><div class="over"><small>${L("New","حفظ جديد")} · ${sabaqText(sb)}${sb.to>=u.e?L(" · finishes the surah"," · تُتمّ السورة"):""}</small><b>${L("Continue "+esc(u.en),"أكمل سورة "+u.ar)}</b><span>${L("Open today's page →","افتح صفحة اليوم ←")}</span></div></button><div class="sabaq-acts">${chunkStrip(u)}<progress max="100" value="${done}" aria-label="${L(done+"% of the surah done","أُنجز "+done+"% من السورة")}"></progress><label class="tick" for="c-sabaq"><input type="checkbox" id="c-sabaq" data-check="sabaq"${on?" checked":""}${dis()}><span>${L("I can recite it without looking","أقرؤه غيبًا دون نظر")}</span></label>${noteHTML(sb.n)}<div class="links">${noteBtn(sb.n)}</div></div></section>`}
  {const m=paceMode(),gap=missed();h+=`<div class="seg3 pace" role="group" aria-label="${L("Today's pace","وتيرة اليوم")}">${[["normal",L("Normal","عادي")],["light",L("Light day","يوم خفيف")],["catch",L("Catch up","تعويض")]].map(([v,l])=>`<button data-pace="${v}" aria-pressed="${m===v}"${dis()}>${l}</button>`).join("")}</div>`;
@@ -1070,7 +1153,7 @@ function weekView(){
 
 function meView(){
  return`<div class="masthead"><h2>${L("Me","حسابي")}</h2></div>`+progressView()+`<details class="panel" id="d-week"><summary>${L("Next 7 days","الأيام السبعة القادمة")}</summary><div class="stack" style="margin-top:10px">${weekOpen?weekView():""}</div></details>`
- +offlineHTML()+`<h2 class="sec">${L("Settings","الإعدادات")}</h2>`+settingsHTML()+`<div><button class="linkbtn" data-ob="redo">${L("Run the quick setup again","أعد الإعداد السريع")}</button></div>`+prefsHTML()+`<details class="panel" id="d-audio"><summary>${L("Recitation audio","صوت التلاوة")}</summary>${audioHTML()}</details>${backupHTML()}`}
+ +offlineHTML()+`<h2 class="sec">${L("Settings","الإعدادات")}</h2>`+settingsHTML()+cyPanelHTML()+`<div><button class="linkbtn" data-ob="redo">${L("Run the quick setup again","أعد الإعداد السريع")}</button></div>`+prefsHTML()+`<details class="panel" id="d-audio"><summary>${L("Recitation audio","صوت التلاوة")}</summary>${audioHTML()}</details>${backupHTML()}${resetHTML()}`}
 function prefsHTML(){const st=S.settings,sel=(id,opts)=>`<select data-pref="${id}" id="p-${id}"${dis()}>${opts.map(([v,l])=>`<option value="${v}"${String(st[id])===String(v)?" selected":""}>${l}</option>`).join("")}</select>`,tog=(id,l)=>`<label class="tick"><input type="checkbox" data-pref="${id}" id="p-${id}"${st[id]?" checked":""}${dis()}><span>${l}</span></label>`;
  return`<details class="panel" id="d-look"><summary>${L("Look","المظهر")}</summary><div class="stack" style="margin-top:12px">
  <div><p class="small muted">${L("Colour","اللون")}</p><div class="swatches">${Object.entries(ACCENTS).map(([k,c])=>`<button class="sw" data-accent="${k}" style="background:${c}" aria-label="${k}" aria-pressed="${st.accent===k}"></button>`).join("")}</div></div>
@@ -1184,14 +1267,28 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(d.gowatch){tab="review";revTab="watch";render();top0();return}
  if(d.qretry){QERR=false;render();loadQ().then(()=>render()).catch(()=>render());return}
  if(d.unbm&&ready){const p=+d.unbm;S.bookmarks=S.bookmarks.filter(b=>b.p!==p);save();render();return}
+ if(d.sp){const[of,k,m,v]=d.sp.split(":"),o=of==="ob"?obState().sp:dlg?.sp;if(!o)return;if(k==="mode")o.mode=m;else{o.mode=m;o.j=+v}of==="ob"?render():dlgDraw();return}
+ if(d.cy){const[k,v]=d.cy.split(":");
+  if(k==="open"||k==="resetcy"||k==="reset"){dlgOpen(k==="open"?"cycle":k);return}
+  if(k==="close"){dlgClose();return}
+  if(k==="days"){if(dlg){dlg.days=+v;dlgDraw()}return}
+  if(!ready)return;
+  if(k==="wipe"){wipeAll();return}
+  if(k==="go"&&dlg){const pos=spPos(dlg.sp),rc=dlg.kind==="resetcy";undo=JSON.stringify(S);S.khatma={on:true,days:dlg.days,start:pos,cur:pos,date:todayStr(),lap:S.khatma?.lap||0};S.today=null;dlgClose();save();render();
+   toast(rc?L("Cycle restarted from "+posName(pos),"أُعيدت الدورة من "+posName(pos)):L(`Khatmah cycle: ${S.khatma.days} days from ${posName(pos)}`,`دورة الختمة: ${cnt(S.khatma.days,DY)} من ${posName(pos)}`));return}
+  if(k==="off"&&S.khatma){undo=JSON.stringify(S);S.khatma={...S.khatma,on:false};S.today=null;dlgClose();save();render();toast(L("Khatmah cycle turned off","أُوقفت دورة الختمة"));return}
+  return}
  if(d.ob){const o=obState(),[k,v]=d.ob.split(":");
   if(k==="redo"){obForce=true;ob=null;tab="today";render();top0();return}
-  if(k==="skip"){if(obForce){obForce=false;ob=null;render();return}if(!ready)return;S.settings.onboarded=true;ob=null;save();tab="mushaf";render();top0();return}
+  if(k==="skip"){if(obForce){obForce=false;ob=null;render();return}if(!ready)return;obMark();ob=null;save();tab="mushaf";render();top0();return}
   if(k==="go"){if(ready)applyOnboard();return}
-  if(k==="preset")o.preset=v;else if(k==="dir")o.dir=v;else if(k==="next")o.step=Math.min(3,o.step+1);else if(k==="back")o.step=Math.max(1,o.step-1);
-  else if(k==="juz"){const j=+v,c=o.juz[j];if(!c)o.juz[j]="solid";else if(c==="solid")o.juz[j]="new";else delete o.juz[j]}
+  if(k==="preset")o.preset=v;else if(k==="dir")o.dir=v;else if(k==="next")o.step=Math.min(obSteps(o).length,o.step+1);else if(k==="back")o.step=Math.max(1,o.step-1);
+  else if(k==="juz")obTap(o,o.juz,+v);
   else if(k==="before"){const j0=juzOf(byN(obStart()).s);for(let j=1;j<=30;j++)if(o.dir==="back"?j>j0:j<j0)o.juz[j]="solid"}
-  else if(k==="clear")o.juz={};else if(k==="sabaq")o.sabaq=+v;else if(k==="pages")o.pages=+v;
+  else if(k==="lvl"){if(o.lvl!==v){o.lvl=v;o.days=v==="solid"?10:30;o.by="juz";o.juz={};o.surs={};if(v!=="mem")for(let j=1;j<=30;j++)o.juz[j]=v==="solid"?"solid":"need";o.sp=v==="mem"?{mode:"juz",j:30,n:78,p:582}:{mode:"juz",j:1,n:1,p:1}}}else if(k==="days")o.days=+v;else if(k==="by")o.by=v==="surah"?"surah":"juz";
+  else if(k==="sur"){const m={x:obSur(o,+v)||undefined};obTap(o,m,"x");o.surs[v]=m.x||"none"}
+  else if(k==="all"){if(o.by==="surah")for(const u of SURAHS)o.surs[u.n]="solid";else{for(let j=1;j<=30;j++)o.juz[j]="solid";o.surs={}}}
+  else if(k==="clear"){o.juz={};o.surs={}}else if(k==="sabaq")o.sabaq=+v;else if(k==="pages")o.pages=+v;
   render();if(k==="next"||k==="back")top0();return}
  if(d.pace&&ready){S.pace=d.pace==="normal"?null:{d:todayStr(),m:d.pace};changed();save();render();return}
  if(d.bound&&ready){S.settings.bound=d.bound;save();render();return}
@@ -1223,8 +1320,10 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   const sb=t.sabaq;if(sb&&t.checked.includes("sabaq")&&!mark(sb.n)){setHifz(sb.n,sb.to);if(sb.to>=byN(sb.n).e-1e-6){setMark(sb.n,"new",true);t.prev.learned=sb.n}}S.credit={...S.credit,...t.nextCredit};
   for(const k of KEYS){const list=t.items[k];if(!list.length)continue;const m=list.findIndex(i=>!t.checked.includes(key(k,i)));S.ptr[k]=m<0?t.next[k]:list[m].pos;
    if(m>=0)S.credit[k]+=list.slice(m).reduce((a,i)=>a+i.size,0)}
+  if(cyOn()){const kh=S.khatma;t.prev.khatma={...kh};S.credit.need=S.credit.solid=0;const cy=KEYS.flatMap(k=>t.items[k].filter(i=>i.cy).map(i=>[k,i])).sort((a,b)=>{const st=cyList().st;return cyKey(a[1].s,st)-cyKey(b[1].s,st)}),m=cy.find(([k,i])=>!t.checked.includes(key(k,i)));
+   if(m)S.khatma={...kh,cur:m[1].s};else if(t.next.cyc==="end"){S.khatma={...kh,cur:kh.start,date:addDays(todayStr(),1),lap:kh.lap+1};setTimeout(()=>toast(L("Khatmah complete. The next cycle starts tomorrow.","تمّت الختمة. تبدأ الدورة التالية غدًا."),true),80)}else if(t.next.cyc!=null)S.khatma={...kh,cur:t.next.cyc}}
   t.done=true}
- else if(d.act==="undo"){const t=S.today;if(t.prev){S.ptr=t.prev.ptr;S.credit=t.prev.credit||S.credit;if(t.prev.hifz)S.hifz=t.prev.hifz;if(t.prev.learned)setMark(t.prev.learned,null);unlogDay(t.prev)}t.done=false}
+ else if(d.act==="undo"){const t=S.today;if(t.prev){S.ptr=t.prev.ptr;S.credit=t.prev.credit||S.credit;if(t.prev.hifz)S.hifz=t.prev.hifz;if(t.prev.learned)setMark(t.prev.learned,null);unlogDay(t.prev);if(t.prev.khatma)S.khatma=t.prev.khatma}t.done=false}
  else if(d.pages){S.settings.pages=+d.pages;changed()}
  else if(d.act==="more"){const t=S.today,x=extra(t);if(!x)return;const{k,u}=x;t.items[k].push({n:u.n,from:Math.floor(u.s),to:Math.ceil(u.e-1e-6)-1,size:u.size,pos:u.s,s:u.s,e:u.e,i:u.i,of:u.of});t.next[k]=x.after;t.nextCredit[k]=x.cr-u.size}
  else if(d.act==="again"){S.today=null;ensureToday()}
@@ -1244,6 +1343,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 document.addEventListener("change",e=>{const el=e.target,d=el.dataset;
  if(el.id==="filter"){filter=el.value;render();return}
  if(el.id==="ob-n"){obState().n=+el.value;render();return}
+ if(d.spf){const[of,f]=d.spf.split(":"),o=of==="ob"?obState().sp:dlg?.sp;if(!o)return;const mx={j:30,n:114,p:604}[f];o[f]=Math.max(1,Math.min(mx,Math.round(+el.value)||1));of==="ob"?render():dlgDraw();return}
  if(el.id==="keepaudio"){S.settings.keepAudio=el.checked;if(ready)save();return}
  if(el.id==="mp-rec"){if(RECITERS[el.value]){S.settings.reciter=el.value;if(ready)save();if(player.list)playAt(player.i)}return}
  if(el.id==="find"||d.draft)return;
@@ -1643,6 +1743,8 @@ document.addEventListener("change",e=>{const el=e.target;if(el.dataset.simmem){S
 document.addEventListener("change",e=>{if(e.target.id!=="import")return;const f=e.target.files[0];if(!f)return;const rd=new FileReader();
  rd.onload=()=>{try{const d=JSON.parse(rd.result),c=clean(d);if(!Object.keys(c.marks).length)throw 0;pendingImport=c;backupMsg=""}catch{pendingImport=null;backupMsg=L("That file isn't a planner backup.","هذا الملف ليس نسخة من المخطط.")}render()};rd.readAsText(f)});
 document.addEventListener("click",e=>{const r=e.target.closest("[data-sheet]");if(!r||reader)return;if(e.target.closest("input,select,a")&&!r.matches("button"))return;sheetN=+r.dataset.sheet;sheetCtx=r.dataset.ctx||null;noteOpen=null;render()});
+$("dlg").addEventListener("close",()=>{dlg=null});
+$("dlg").addEventListener("click",e=>{if(e.target===e.currentTarget)dlgClose();if(e.target.closest?.("[data-act=export]"))setTimeout(()=>dlg&&dlgDraw(),500)});
 document.addEventListener("keydown",e=>{if(!reader&&sheetN&&e.key==="Escape"){sheetN=null;render();return}if(!reader&&(e.key==="Enter"||e.key===" ")&&e.target.matches?.(".srow[data-sheet]")){e.preventDefault();e.target.click()}});
 document.addEventListener("keydown",e=>{if(!reader)return;if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!e.target.closest?.("input,select,textarea")&&reader.list){e.preventDefault();goPage(reader.pg+(e.key==="ArrowLeft"?1:-1));return}if(e.key==="Escape"){if(reader.sel!=null){reader.sel=null;reader.sim=null;drawReader()}else{keepSlips();closeReader()}return}
  if((e.key==="Enter"||e.key===" ")&&e.target.dataset?.aya!==undefined){e.preventDefault();ayaTap(e.target)}});

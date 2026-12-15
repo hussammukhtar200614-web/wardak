@@ -1,0 +1,58 @@
+# Wardak retention suite: progress log
+
+Last published: see Done log. Live at https://hussammukhtar200614-web.github.io/wardak/
+
+## Rules that always apply
+- Keep every storage key: localStorage `hifz-planner-v1`, `ward-noaudio`, `ward-audiosrc`; IndexedDB `hifz-audio`, `ward-cache`; Cache Storage `hifz-audio`, `ward-shell-*`. Add new data only as new fields inside `S`. `clean()` must accept old backups.
+- Bump `VERSION` in sw.js and add a README section with each release.
+- One patch script per phase, kept in the scratchpad (patch_vNN.py), plus an e2e test (e2eNN.js, puppeteer-core, `python -m http.server 8765`, use http://localhost:8765).
+- Commit as hussammukhtar200614-web with the noreply email, then push. Pages deploys from main.
+- UI rules from the v28 spec: buttons stay on one line, tinted shadows, svh, focus ring visible, no sideways scroll at 320px, en and ar.
+
+## What already exists (audit)
+- **Statuses:** `S.marks` and `S.parts` (page ranges), `setMark` / `setPart` / `setJuz`, `LABEL`, `picker()`, `statSheetHTML`. Each mark is `{st, since, at}`.
+- **Slips:** `S.slips[id] = {c, d, iv, due, p, k:{f,m,t}}`. KINDS: f = Forgot, m = Mixed up, t = Haraka. Healed by STEPS spacing in `keepSlips()`. `S.rec["sN"]` holds the last 8 sessions per surah: `{d, p, f, m, t}`.
+- **Reader:**
+  - `openReader(o)`, with `reader = {list, shown, slips, recited, peek, cue, sim, mark, check, tath, cont, read, mushaf}`.
+  - `summaryHTML()` and `suggestion()` (the existing end-of-recital card) appear when `left == 0`.
+  - `reveal` setting: "word" or ayah. `cueText()` shows first letters.
+- **Mutashabihat:** there is no stored dataset. `similar(n, a)` computes them live from the word index (`buildIndex`, `IX`) as longest shared runs. `TWIN` / `queueTwins` / `runTwins` give the twin flag per ayah. `similarHTML` / `diffIdx` / `hiWords` render word differences.
+- **Boundaries:**
+  - `RUB[240]` is `[surah, ayah, pos]`. `JPOS` / `JEND` / `juzAt`.
+  - `SEGS` / `SEGP` are surah-per-page segments. `pagesOf(r)` and `goPage(k)` handle reader pages.
+  - mushaf.json has 604 pages and lines.
+- **Scheduler:**
+  - `quotas()` and `plan(ptr, credit)` handle the new/hard/need/solid tracks on a daily page budget (`settings.pages`).
+  - `nextItem()` / `startSession()` / `reciteItem()`.
+  - `contTest()` / `pickTest()` already do a weighted random "continue from here" test.
+- **Audio:**
+  - `player` and the mini player: `playList` / `playAt` / `audioFail`.
+  - `SPEEDS = [.75, 1, 1.25]`, using `playbackRate = settings.speed`. `REPS = [1, 3, 5, 0]`. A–B loop. `mediaSync()` for Media Session.
+
+## Phases
+- [ ] **Phase 1 (v30): check-in prompt and slip log.**
+  - End-of-surah/juz detection in the reader and Mushaf, and in Wird items.
+  - A sheet with 3 one-line buttons, a pre-suggestion, and Skip remembered per session.
+  - Open it from the header chip and the index rows.
+  - `lastReviewedAt`.
+  - Add hesitation kind `h` (تردد). Labels: خطأ = f/t, تردد = h, متشابه = m.
+  - Heatmap of juz, surah and page slips in the Me/Progress tab.
+- [~] **Phase 2: khatmah cycle.** The core cycle shipped in v30 (`S.khatma`, `cyStat`/`cyList`, a تثبيت share on top). Still to do: the page-edge and rub' transition drill.
+  - 7/10/15/30-day cycle in `settings.cycle`; `S.khatma = {start, done:[pages]}`.
+  - Today's portion = remaining pages / remaining days, with no overdue pile-up.
+  - تثبيت items added on top.
+  - Page-edge and rub' transition drill.
+- [ ] **Phase 3 (v32): mutashabihat.**
+  - Flash drill: show a stem, pick the surah, then see the word differences.
+  - Danger-zone margin dots in the reader/Mushaf (TWIN), opening a side-by-side sheet that keeps the page position.
+- [ ] **Phase 4 (v33): salah tools.**
+  - Salah-set builder (`S.salah` sets of rak'ah pairs, estimated time, rehearse in order).
+  - Ikhtibar random jump (scope: all / juz range / surah range / تثبيت only), reciting until the next rub' or page.
+  - First-word scaffold mode (`reveal: "first"`).
+- [ ] **Phase 5 (v34): audio.**
+  - Echo mode (a pause after each ayah, proportional to its duration × factor).
+  - Speeds 1–2× with `preservesPitch`, and Media Session seek/skip.
+
+## Done log
+(append: phase, version, commit, test result)
+- **v30:** strength setup (3 levels; juz/surah grid with 4 states), start-point picker, khatmah cycle core, reset dialog (full and cycle only). Tests: e2e8 all pass; e2e7 and e2e5 pass. The next phases are renumbered: Phase 1 (check-in prompt and slip log) becomes v31, and so on.

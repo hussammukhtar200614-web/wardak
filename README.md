@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v29)
+# وردك (Wardak): installable offline hifz planner (v30)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -36,6 +36,27 @@ tools/                 build_audio.py, build_pwa.py, rub-al-hizb.json
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v30
+- **Hifz strength setup.** On first use the app asks how strong your hifz is: *Full hafiz, solid* (حافظ متقن), *Full hafiz, needs consolidation* (حافظ يحتاج تثبيت ومراجعة) or *Currently memorizing* (في مرحلة الحفظ).
+  - **Solid:** every juz starts as Revised.
+  - **Needs consolidation:** every juz starts as Needs revision.
+  - **Currently memorizing:** keeps the old "where are you memorizing" step.
+  - In all three, the juz grid (or a 114-surah grid) cycles through Revised, Needs revision, Needs تثبيت, Newly memorized and clear.
+  - The grid has a **Select all as Revised** shortcut.
+  - Finishing the setup saves `hasCompletedOnboarding`.
+- **"Where do you want to start your revision?"** appears under the grid. Pick a juz, a surah or a mushaf page, or tap Juz 1 or Juz Amma. Today's wird and the khatmah cycle start from there.
+- **Khatmah cycle** (7, 10, 15 or 30 days):
+  - Every memorized page comes round once per cycle, starting from the chosen spot and wrapping round.
+  - Each day gets the pages left divided by the days left, but never more than 1.5 normal days, so missed days stretch the cycle instead of piling up.
+  - تثبيت pages are added on top of each day's portion.
+  - A progress bar on Today shows the current day, the percentage done and today's pages.
+  - Change the cycle or turn it off from Me → Khatmah cycle.
+  - Undo of a finished day also moves the cycle back.
+  - The cycle is kept in backups (`khatma`).
+- **Reset progress** (إعادة ضبط التقدم), in Me:
+  - *Reset cycle only* restarts the khatmah from a new start point and keeps statuses and the slip log.
+  - *Reset everything* clears statuses, the schedule, streak, history and the slip log, then reruns the setup. Its dialog offers **Export JSON backup first**, and the toast offers Undo. Bookmarks, notes, settings and saved audio stay.
 
 ## What's new in v29
 - **Audio on networks where the CDN is half-broken:** everyayah.com and its quranicaudio mirror share one CDN (BunnyCDN), and some of its edge servers (for example `169.150.247.34`) don't answer on some networks. Which one a browser gets depends on its DNS, so audio could work on a phone and fail in desktop Chrome on the same connection. Each reciter now also has sources on other networks: `verses.quran.com` and `cdn.islamic.network`.
