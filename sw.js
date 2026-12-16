@@ -1,13 +1,13 @@
 /* وردك (Wardak) service worker. The app shell, mushaf data and fonts are precached and served cache-first (bump VERSION to ship
    a release, which also shows the "Update" banner); recitation audio is cached as it plays, or all at once from Me → Offline. */
-const VERSION = "ward-v34";
+const VERSION = "ward-v35";
 const SHELL = "ward-shell-" + VERSION;
 const AUDIO = "hifz-audio"; // name kept from the Hifz planner so audio that is already downloaded survives the rename
 // the app can't open without these; everything else (mushaf text, Quran font, icons, fonts) is cached when it can be,
 // so one missing or slow file no longer stops the app from installing. The page says what is missing.
 const CORE = ["./", "index.html", "manifest.webmanifest"];
 const FILES = [
-  "mushaf.json", "hafs.ttf",
+  "mushaf.json", "mutashabihat.json", "hafs.ttf",
   "assets/icons/icon-192.png", "assets/icons/icon-512.png", "assets/icons/maskable-512.png", "assets/icons/apple-touch-icon.png",
   ...["inter-400","inter-500","inter-600","inter-700","naskh-400","naskh-600","naskh-700","garamond-400","garamond-500","garamond-600","garamond-400i","amiri-400","amiri-700","amiri-quran-400"].map(f => `assets/fonts/${f}.woff2`)
 ];

@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v34)
+# وردك (Wardak): installable offline hifz planner (v35)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -9,12 +9,13 @@ Upload this folder to any HTTPS static host (GitHub Pages, Netlify or Cloudflare
 index.html             whole app (HTML, CSS, JS in one file)
 sw.js                  service worker: shell cache-first (bump VERSION each release → "Update" banner)
 manifest.webmanifest   install metadata, standalone, theme #1f5d4c
+mutashabihat.json      look-alike ayat: pairs with pages, category and word diff (tools/build_mutashabihat.mjs)
 mushaf.json            15-line Madinah pages, line by line (quran-text by quran.ws, KFGQPC Hafs v3.0, CC BY 4.0)
 hafs.ttf               KFGQPC Uthmanic Hafs font (© King Fahd Complex, unmodified)
 assets/fonts/          Amiri Quran, Amiri, Noto Naskh Arabic, EB Garamond, Inter (SIL OFL), all local
 assets/icons/          192, 512, maskable and Apple touch icons
 audio/                 (not included) 001–114.mp3 + index.json from tools/build_audio.py
-tools/                 build_audio.py, build_pwa.py, rub-al-hizb.json
+tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub-al-hizb.json
 ```
 
 ## Features
@@ -36,6 +37,17 @@ tools/                 build_audio.py, build_pwa.py, rub-al-hizb.json
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v35
+- **Mutashabihat in their own colour.** Ayat that have a look-alike elsewhere get a soft indigo tint on the mushaf page. Indigo is kept apart from the rust underline of weak ayat, the rose of stumbles and the gold ornaments, and it has a lighter shade in the night themes. The ≈ button in the reader's top bar shows or hides the colours (Me → Look has the same switch).
+- **Comparison view.** Tap a coloured ayah to see each look-alike with its surah, ayah and page:
+  - The differing words are highlighted in indigo on both sides, and a dashed mark shows where the other ayah has extra words.
+  - The two ayat sit side by side on a wide screen and stacked on a phone.
+  - Each pair has a category badge: **قاعدة ضبط · Rule** (one or two small edits), **بداية ونهاية · Opening & ending**, or **السياق والمعنى · Context & meaning**. Below it is a note that names the exact differing words; identical ayat are told apart by the ayah that follows each.
+  - **My way to tell them apart** is a personal note per pair. It is saved on the device and included in backups.
+  - **Go to page** jumps to the other ayah and highlights it.
+- **`mutashabihat.json`:** 3,264 pairs covering 2,114 ayat, generated from `mushaf.json` by `tools/build_mutashabihat.mjs`. A pair is included when the ayat share a run of 5 words, or 60% of the ayah, or (new) most of their words in the same order with gaps. The new test catches reordered wording such as al-Baqarah 58 and al-A'raf 161. The file is cached for offline use. If it can't load, the app falls back to the on-device lookup.
+- **Wird reader matches the mushaf.** Daily portions now use the same page size, two-page spread, side arrows and bottom bar as the Mushaf tab. The bar has Letters, previous page, the page number (with "1 of 3"), next page and Similar. Below it are Word, All, Next ayah and Hear, or the confidence buttons and Finish. Tips above the page are measured, so the page still fits the screen.
 
 ## What's new in v34
 - **Pages fit the screen.** The Mushaf sizes its pages from the screen height, so a whole page (or a whole two-page spread) sits between the top bar and the bottom controls with nothing cut off: two pages side by side from 1024 px wide (or a sideways tablet or phone), one page on narrower screens. The column is rounded to whole pixels, so the open spread no longer drifts a few pixels sideways deep into the mushaf. Small phones (under about 700 px tall) keep a readable page width and scroll a little.
