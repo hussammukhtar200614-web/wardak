@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v33)
+# وردك (Wardak): installable offline hifz planner (v34)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -36,6 +36,12 @@ tools/                 build_audio.py, build_pwa.py, rub-al-hizb.json
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v34
+- **Pages fit the screen.** The Mushaf sizes its pages from the screen height, so a whole page (or a whole two-page spread) sits between the top bar and the bottom controls with nothing cut off: two pages side by side from 1024 px wide (or a sideways tablet or phone), one page on narrower screens. The column is rounded to whole pixels, so the open spread no longer drifts a few pixels sideways deep into the mushaf. Small phones (under about 700 px tall) keep a readable page width and scroll a little.
+- **Previous / next page.** A bottom bar holds ‹ previous · page number · next ›, laid out right-to-left like a printed mushaf (previous on the right) in Arabic and English. On wide screens there are also large arrows beside the pages. One step is one page, or two in the spread; the buttons switch off at pages 1 and 604. Arrow keys and swipes work as before (→ previous, ← next).
+- **Contents (الفهرس).** From the bottom bar or the Mushaf tab: all 114 surahs (number, name, ayah count, juz, starting page) and all 30 juz (starting surah and ayah, page range), with a search box (name or number; Enter opens the first match). The surah or juz you are reading is highlighted; a tap opens the mushaf at its first page and lights up its first ayah. Starting pages come from `mushaf.json` and were checked for all 114 surahs and 30 juz.
+- Today's review moved into the same bottom bar (with its count), freeing the row above the page.
 
 ## What's new in v33
 - **The whole mushaf in one reader.** The Mushaf opens on all 604 pages, so page turns run from page 1 to page 604 without stopping at the end of a juz. Tap the page title to jump by page number, juz or surah (searchable).
