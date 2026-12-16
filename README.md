@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v35)
+# وردك (Wardak): installable offline hifz planner (v36)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -22,7 +22,7 @@ tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub
 - **Typography:** the KFGQPC Uthmanic Hafs font keeps the printed 15-line page layout, waqf signs and ۝ ayah-end markers with Arabic-Indic numbers. The script setting offers Uthmani, Simplified (Quranic annotation signs removed, Amiri Quran) and No diacritics (for self-testing).
 - **Arabic and English UI:** full RTL mirroring through `dir="rtl"`. The bottom navigation, cards, progress bars and confidence edges flip; mushaf pages swipe in reading direction.
 - **Daily session:** three cards. **New hifz**, **Recent review (sabqi)** (recent pages plus newly memorized surahs) and **Older revision (manzil)**, grouped as Hardcore, Needs revision and Revised.
-- **Confidence tags:** mark any part **Solid**, **Shaky** or **Needs review**, from the bar at the end of a recitation or from a part's panel. Needs review moves the part into the hardcore queue, Shaky into the needs-revision queue, and Solid into the spaced revised queue.
+- **Strength levels:** rate any part **Strong (متقن)**, **Medium (متوسط)**, **Weak (ضعيف)** or **Really weak (ضعيف جدًا)**, from the bar at the end of a recitation or from a part's panel. Strong moves the part into the spaced revised queue, Medium into needs revision, and Weak into تثبيت. Really weak also goes into تثبيت, but it comes round every day, first (see v36).
 - **Pace:** Normal, **Light day** (half the revision and half the new pages) or **Catch up** (+15% per missed day, up to 3 days). Missed days never pile up: the plan carries on from where you stopped.
 - **Boundaries:** part cards show mushaf pages, Rub' al-Hizb (۞ H30·2), or both.
 - **Similar verses:** fully local lookup that highlights whole words only, so letters stay connected. Context of ±1–2 ayat, an "only surahs I've memorized" filter, and a watchlist (Review → Watchlist) with both ayat side by side.
@@ -37,6 +37,19 @@ tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v36
+- **Really weak (ضعيف جدًا), a fourth strength level** below Weak, shown in plum. Plum is kept apart from the rust of weak ayat, the rose of stumbles and the indigo of mutashabihat, and it has a softer shade at night.
+  - A really weak part comes round **every day, first** in today's تثبيت, on top of the normal share. The cap is max(2, تثبيت pages) a day; the least recently recited parts go first, and a part never appears twice, including in a khatmah cycle.
+  - It has its own section at the top of **Today's review**. It shows as a plum badge and edge on Today, on the surah's part grid, and as a small badge in the mushaf page header.
+  - **Review → Weak** now has filters: All, Really weak, Weak ayat and Mutashabihat. The last shows weak ayat that have a look-alike or were marked as a mix-up.
+  - The level and its last-recited date are saved with your data and included in backup and restore. Stored values: `solid` / `shaky` / `review` / `vweak` in `S.conf`, plus `r`, the last-recited date.
+- **Strength toggle fixes:**
+  - The reader's level buttons now start on the level you saved. They used to start blank.
+  - A tap saves at once, so closing with ✕ no longer loses it.
+  - Tapping the selected level clears it. Before, the old level stayed saved.
+  - The part panel keeps its buttons when a new level moves the part to another queue.
+  - The labels are now one set everywhere: متقن / متوسط / ضعيف / ضعيف جدًا. "Needs review / يحتاج مراجعة" used to send a part to تثبيت while sharing a name with the Needs revision status.
 
 ## What's new in v35
 - **Mutashabihat in their own colour.** Ayat that have a look-alike elsewhere get a soft indigo tint on the mushaf page. Indigo is kept apart from the rust underline of weak ayat, the rose of stumbles and the gold ornaments, and it has a lighter shade in the night themes. The ≈ button in the reader's top bar shows or hides the colours (Me → Look has the same switch).

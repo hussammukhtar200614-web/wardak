@@ -658,6 +658,22 @@ mark.df{background:color-mix(in srgb,var(--mut-soft) 80%,transparent);color:var(
 @media (min-width:1024px){.rfoot.wird .racts{flex-wrap:nowrap}.rfoot.wird .racts .seg3.conf{flex:0 1 auto;order:0}}
 @media (max-width:400px){.rfoot.wird .racts .lbl{display:none}}
 @media (max-width:360px){#rtop{gap:4px;padding-inline:8px}#rtop .row{gap:4px}#rtop .round{width:40px;height:40px}}
+/* v36: really weak (ضعيف جدًا): plum, kept apart from weak ayat (rust), stumbles (rose) and mutashabihat (indigo) */
+:root{--vw:#8b2c5c;--vw-soft:#f6e2ec}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-mode="light"]):not([data-mode="sepia"]){--vw:#e2a6c4;--vw-soft:rgba(214,120,166,.17)}}
+:root[data-theme="dark"]:not([data-mode="light"]),:root[data-mode="dark"]{--vw:#e2a6c4;--vw-soft:rgba(214,120,166,.17)}
+.vwb{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;line-height:1.6;color:var(--vw);background:var(--vw-soft);white-space:nowrap;font-family:var(--ar,inherit)}
+.ph-head .vwb{font-size:11px;padding:0 8px}
+.item.cf-vweak{box-shadow:inset 4px 0 0 var(--vw)}:root[dir=rtl] .item.cf-vweak{box-shadow:inset -4px 0 0 var(--vw)}
+.item .vwb{margin-inline-start:6px;vertical-align:middle}
+.ck.cf-vweak{border-bottom:3px solid var(--vw);background:color-mix(in srgb,var(--vw-soft) 70%,var(--surface))}
+.seg3.conf{grid-template-columns:repeat(4,minmax(0,1fr))}
+.seg3.conf button{white-space:nowrap}
+.seg3.conf button[data-v="vweak"][aria-pressed=true],.seg3.conf button[data-conf="vweak"][aria-pressed=true]{background:var(--vw-soft);color:var(--vw);outline:1.5px solid var(--vw)}
+@media (max-width:370px){.seg3.conf button{font-size:12px;padding-inline:1px}}
+.chips.wkf{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.chips.wkf button{white-space:nowrap}
+.chips.wkf button[aria-pressed=true]{background:var(--fill);color:var(--on)}
 </style>
 <main>
  <header class="brand">
@@ -828,7 +844,7 @@ function clean(d){const s=blank();if(!d||typeof d!=="object")d={};
  const c=(v,a,b,def)=>Number.isFinite(+v)?Math.min(b,Math.max(a,+v)):def;
  s.settings={pages:c(d.settings?.pages,2,200,20),hard:c(d.settings?.hard,1,40,2),sabaq:c(d.settings?.sabaq,0,20,1),every:Math.round(c(d.settings?.every,1,7,3)),font:c(d.settings?.font,20,48,29),lang:d.settings?.lang==="ar"?"ar":"en",theme:["light","dark","sepia","night"].includes(d.settings?.theme)?d.settings.theme:"auto",reciter:RECITERS[d.settings?.reciter]?d.settings.reciter:"afasy",auto:d.settings?.auto!==false,half:d.settings?.half!==false,rep:[0,1,3,5,10].includes(+d.settings?.rep)?+d.settings.rep:1,accent:ACCENTS[d.settings?.accent]?d.settings.accent:"emerald",paper:["white","cream","sepia"].includes(d.settings?.paper)?d.settings.paper:"cream",hide:d.settings?.hide==="hide"?"hide":"blur",twins:d.settings?.twins!==false,weakline:d.settings?.weakline!==false,cont:d.settings?.cont!==false,start:d.settings?.start==="mushaf"?"mushaf":"today",lastPage:Math.round(c(d.settings?.lastPage,1,604,1)),showTests:d.settings?.showTests!==false,chunk:["rub","page","off"].includes(d.settings?.chunk)?d.settings.chunk:"rub",chunkMax:Math.round(c(d.settings?.chunkMax,3,20,5)),spread:["auto","one","two"].includes(d.settings?.spread)?d.settings.spread:"auto",dv:2,script:["uthmani","simple","bare"].includes(d.settings?.script)?d.settings.script:"uthmani",bound:["page","rub","both"].includes(d.settings?.bound)?d.settings.bound:"both",simMem:d.settings?.simMem===true,focus:d.settings?.focus===true,speed:[.75,1,1.25].includes(+d.settings?.speed)?+d.settings.speed:1,reveal:d.settings?.reveal==="word"?"word":"ayah",onboarded:d.settings?.onboarded===true||d.settings?.hasCompletedOnboarding===true,keepAudio:d.settings?.keepAudio!==false};
  s.bookmarks=Array.isArray(d.bookmarks)?d.bookmarks.filter(b=>b&&+b.p>=1&&+b.p<=604).slice(0,200).map(b=>({p:Math.round(+b.p),d:/^\d{4}-\d\d-\d\d$/.test(b.d)?b.d:todayStr()})):[];
- for(const[k,v]of Object.entries(d.conf||{}))if(/^\d{1,3}:\d{1,6}$/.test(k)&&["solid","shaky","review"].includes(v?.c))s.conf[k]={c:v.c,d:isDate(v.d)?v.d:todayStr()};
+ for(const[k,v]of Object.entries(d.conf||{}))if(/^\d{1,3}:\d{1,6}$/.test(k)&&["solid","shaky","review","vweak"].includes(v?.c)){s.conf[k]={c:v.c,d:isDate(v.d)?v.d:todayStr()};if(isDate(v.r))s.conf[k].r=v.r}
  if(d.pace&&isDate(d.pace.d)&&["light","catch"].includes(d.pace.m))s.pace={d:d.pace.d,m:d.pace.m};
  if(!(d.settings?.dv>=2)){s.settings.accent="emerald";s.settings.paper="cream"}
  {const p=d.path||{},ord=Array.isArray(p.order)?[...new Set(p.order.map(Number).filter(n=>n>=1&&n<=114&&Number.isInteger(n)))]:[];s.path={dir:["back","fwd","custom"].includes(p.dir)?p.dir:"back",start:Math.round(c(p.start,1,114,16)),order:ord};if(s.path.dir==="custom"&&!ord.length)s.path.dir="back"}
@@ -911,12 +927,17 @@ function quotas(){const B=Math.max(1,Math.round(S.settings.pages*paceFactor())),
 // surahs are never split: each track saves up its daily share and spends it on whole surahs
 function plan(ptr,credit){const{q,z}=quotas(),B=Math.max(1,Math.round(S.settings.pages*paceFactor())),p={items:{},next:{...ptr},credit:{...credit}},list={},first={},count={};let used=0;
  for(const k of KEYS){list[k]=units(k);first[k]=Math.max(0,list[k].findIndex(u=>u.s>=ptr[k]-1e-6));count[k]=0;p.items[k]=[]}
+ // really weak: taken out of the تثبيت rotation and given every day, first, oldest-recited first, up to max(2, تثبيت pages)
+ const vwK=new Set(),vwAll=list.hard.filter(isVW);
+ if(vwAll.length){list.hard=list.hard.filter(c=>!isVW(c));first.hard=Math.max(0,list.hard.findIndex(u=>u.s>=ptr.hard-1e-6));
+  const rd=c=>S.conf[ckey(c)]?.r||"",cap=Math.max(2,S.settings.hard);let u=0;
+  for(const c of[...vwAll].sort((a,b)=>rd(a).localeCompare(rd(b))||a.n-b.n||a.s-b.s)){if(u>0&&u+c.size>cap+.01)break;p.items.hard.push({n:c.n,from:Math.floor(c.s),to:Math.ceil(c.e-1e-6)-1,size:c.size,pos:c.s,s:c.s,e:c.e,i:c.i,of:c.of,vw:1});vwK.add(ckey(c));u+=c.size}}
  const at=(k,i)=>list[k][(first[k]+i)%list[k].length],peek=k=>at(k,count[k]);
  const add=k=>{const u=peek(k);p.items[k].push({n:u.n,from:Math.floor(u.s),to:Math.ceil(u.e-1e-6)-1,size:u.size,pos:u.s,s:u.s,e:u.e,i:u.i,of:u.of});used+=u.size;count[k]++;p.next[k]=peek(k).s};
  p.credit.new=z.new?Math.min(200,Math.max(-200,(credit.new||0)+q.new)):0;
  while(count.new<list.new.length&&p.credit.new>.01){p.credit.new-=peek("new").size;add("new")}
  if(cyOn()){const kh=S.khatma,cur=ptr.cyc==="end"?kh.start:(ptr.cyc??kh.cur),s=cyStat(cur),picked=new Set();let i=s.i,u=0;
-  while(i<s.l.length){const c=s.l[i];if(u>0&&u+c.size/2>s.por)break;p.items[trackOf(c)].push({n:c.n,from:Math.floor(c.s),to:Math.ceil(c.e-1e-6)-1,size:c.size,pos:c.s,s:c.s,e:c.e,i:c.i,of:c.of,cy:1});picked.add(ckey(c));u+=c.size;i++}
+  while(i<s.l.length){const c=s.l[i];if(u>0&&u+c.size/2>s.por)break;if(!vwK.has(ckey(c)))p.items[trackOf(c)].push({n:c.n,from:Math.floor(c.s),to:Math.ceil(c.e-1e-6)-1,size:c.size,pos:c.s,s:c.s,e:c.e,i:c.i,of:c.of,cy:1});picked.add(ckey(c));u+=c.size;i++}
   p.next.cyc=i>=s.l.length?"end":s.l[i].s;p.credit.need=p.credit.solid=0;
   // تثبيت comes round more often: its own small daily share on top of the cycle portion
   p.credit.hard=z.hard?Math.min(200,Math.max(-200,(credit.hard||0)+Math.min(z.hard,S.settings.hard))):0;
@@ -948,10 +969,23 @@ function chunkSpan(n,s,e,m,mx){let cuts=[];
  return res}
 const ckey=c=>c.n+":"+Math.round(c.s*100),confOf=c=>S.conf[ckey(c)]?.c||null;
 // Needs review → hardcore queue, Shaky → needs-revision queue, Solid → spaced-out revised queue
-const trackOf=c=>{const m=markAt(c.n,(c.s+c.e)/2),cf=confOf(c);if(!m||!cf)return m;if(cf==="review")return"hard";if(m==="new")return"new";return cf==="shaky"?"need":"solid"};
+const trackOf=c=>{const m=markAt(c.n,(c.s+c.e)/2),cf=confOf(c);if(!m||!cf)return m;if(cf==="review"||cf==="vweak")return"hard";if(m==="new")return"new";return cf==="shaky"?"need":"solid"};
 const units=k=>SURAHS.filter(u=>mark(u.n)||S.parts["s"+u.n]).flatMap(chunks).filter(c=>trackOf(c)===k);
-const CONF=()=>[["solid",L("Solid","متقن")],["shaky",L("Shaky","متردد")],["review",L("Needs review","يحتاج مراجعة")]];
-function setConf(list,c){const d=todayStr(),cf={...S.conf};for(const x of list)cf[ckey(x)]={c,d};S.conf=cf;changed();save()}
+// how well a part is held: strong → the spaced revised track, medium → needs revision, weak → تثبيت,
+// really weak → تثبيت too, but every day and first (see plan). Stored as solid / shaky / review / vweak.
+const CONF=()=>[["solid",L("Strong","متقن")],["shaky",L("Medium","متوسط")],["review",L("Weak","ضعيف")],["vweak",L("Really weak","ضعيف جدًا")]];
+const CONFL=c=>(CONF().find(x=>x[0]===c)||[])[1]||"";
+// c = null clears the level. The date it was set is kept while the level stays the same; r = last recited (really weak rotation)
+function setConf(list,c){const d=todayStr(),cf={...S.conf};for(const x of list){const k=ckey(x),o=cf[k];if(c)cf[k]={c,d:o&&o.c===c?o.d:d,...(o?.r?{r:o.r}:{})};else delete cf[k]}S.conf=cf;changed();save();
+ if(c==="vweak"&&list.length)toast(L("Really weak: it comes round every day, first in today's review","ضعيف جدًا: يعود إليك كل يوم في أول مراجعة اليوم"),true)}
+const isVW=c=>confOf(c)==="vweak";
+// a really weak part was recited today
+function vwSeen(list){const d=todayStr(),cf={...S.conf};let n=0;for(const c of list){const k=ckey(c);if(cf[k]?.c==="vweak"){cf[k]={...cf[k],r:d};n++}}if(n){S.conf=cf;save()}}
+const VWB=()=>`<span class="vwb">◆ ${L("Really weak","ضعيف جدًا")}</span>`;
+// every really weak part, least recently recited first
+function vwParts(){const out=[];for(const[k,v]of Object.entries(S.conf)){if(v.c!=="vweak")continue;const n=+k.split(":")[0],u=byN(n);if(!u)continue;const c=chunks(u).find(x=>ckey(x)===k);if(c)out.push({c,v})}return out.sort((a,b)=>(a.v.r||"").localeCompare(b.v.r||"")||a.c.n-b.c.n||a.c.s-b.c.s)}
+// is any really weak part on this mushaf page?
+const vwOnPage=p=>{if(!Object.values(S.conf).some(v=>v.c==="vweak"))return false;for(const g of SEGP[p]||[])for(const c of chunks(byN(g.n)))if(c.s<p+1-1e-6&&c.e>p+1e-6&&isVW(c))return true;return false};
 const rubOf=pos=>{let i=0;while(i<RUB.length-1&&RUB[i+1][2]<=pos+1e-3)i++;return i};
 const partLabel=c=>c.of>1?(S.settings.chunk==="rub"?L(`Part ${c.i} of ${c.of} · Rub' ${rubOf(c.s)%4+1} of Hizb ${Math.floor(rubOf(c.s)/4)+1}`,`القسم ${c.i} من ${c.of} · الربع ${rubOf(c.s)%4+1} من الحزب ${Math.floor(rubOf(c.s)/4)+1}`):L(`Part ${c.i} of ${c.of}`,`القسم ${c.i} من ${c.of}`)):"";
 function portion(u,pos,amt){let end=Math.floor(pos*2+1e-6)/2+amt;if(end-pos<Math.min(amt,1)/2)end+=.5;end=Math.min(end,u.e);if(u.e-end<.35)end=u.e;{const b=chunks(u).map(c=>c.e).find(b=>b>pos+.25&&Math.abs(b-end)<=.4);if(b)end=b}return{n:u.n,from:pos,to:end}}
@@ -1022,7 +1056,7 @@ function goalHTML(u){if(!u)return"";let pos=hifzPos(u),days=0;const pace=S.setti
  return h}
 const surahOpts=cur=>SURAHS.map(u=>`<option value="${u.n}"${u.n===cur?" selected":""}>${isAr()?`\u2066${u.n}\u2069 - ${esc(sname(u.n))}`:`${u.n}. ${esc(sname(u.n))}`}</option>`).join("");
 const ayahLink=(n,a)=>`<a href="https://quran.com/${n}/${a}" target="_blank" rel="noopener">${esc(sname(n))} ${a}</a>`;
-let revTab="tests",weekOpen=false;
+let revTab="tests",weekOpen=false,ctxPart=null;
 function reviewView(){const due=dueSlips();
  let h=`<div class="masthead"><h2>${L("Review","التثبيت")}</h2><p class="muted small">${L("Test yourself, fix weak ayat and similar verses.","اختبر نفسك وثبّت الآيات الضعيفة والمتشابهات.")}</p></div>`;
  if(due.length)h+=`<button class="duebar" data-weakdue="1"><b>${due.length}</b> ${L("weak ayat due today · recite them","آيات ضعيفة حان موعدها · سمّعها")}</button>`;
@@ -1213,7 +1247,7 @@ function todayView(){
   if(g==="sabqi"&&recentTxt)h+=`<div class="item recentrow"><span class="badge">↺</span><button class="what" data-recite="recent"><span class="nm ar" lang="ar" dir="rtl">سورة ${byN(sb.n).ar}</span><span class="small muted">${L("Recent pages","الصفحات القريبة")}: ${recentTxt}</span></button><span></span><span class="go">${L("Recite","سمّع")}</span></div>`;
   let lastK=null;for(const[k,it]of all){const id=key(k,it),on=t.checked.includes(id),u=byN(it.n);
    if(g==="manzil"&&k!==lastK){h+=`<p class="sublabel">${dot(k)}${tracks().find(x=>x[0]===k)[1]}</p>`;lastK=k}
-   h+=`<div class="item${on?" on":""}${it.of>1||it.s!==undefined?(()=>{const cf=confOf({n:it.n,s:it.s??it.pos});return cf?" cf-"+cf:""})():""}"><span class="badge">${AD(u.n)}</span><button class="what" data-sheet="${it.n}" data-ctx="${id}"><span class="nm ar" lang="ar" dir="rtl">سورة ${u.ar}</span>${it.of>1?`<span class="part">${partLabel(it)}</span>`:""}<span class="small muted">${isAr()?"":esc(u.en)+" · "}${where(it)}${S.last["s"+it.n]?" · "+ago(S.last["s"+it.n]):""}</span></button><span class="dot c-${k}"></span><label class="hit" for="c-${id}"><input type="checkbox" id="c-${id}" data-check="${id}" aria-label="${esc(sname(u.n))} ${L("recited","قُرئت")}"${on?" checked":""}${dis()}></label></div>`}
+   h+=`<div class="item${on?" on":""}${it.of>1||it.s!==undefined?(()=>{const cf=confOf({n:it.n,s:it.s??it.pos});return cf?" cf-"+cf:""})():""}"><span class="badge">${AD(u.n)}</span><button class="what" data-sheet="${it.n}" data-ctx="${id}"><span class="nm ar" lang="ar" dir="rtl">سورة ${u.ar}</span>${it.vw||((it.of>1||it.s!==undefined)&&isVW({n:it.n,s:it.s??it.pos}))?VWB():""}${it.of>1?`<span class="part">${partLabel(it)}</span>`:""}<span class="small muted">${isAr()?"":esc(u.en)+" · "}${where(it)}${S.last["s"+it.n]?" · "+ago(S.last["s"+it.n]):""}</span></button><span class="dot c-${k}"></span><label class="hit" for="c-${id}"><input type="checkbox" id="c-${id}" data-check="${id}" aria-label="${esc(sname(u.n))} ${L("recited","قُرئت")}"${on?" checked":""}${dis()}></label></div>`}
   h+="</section>"}}
  if(!count)h+=`<p>${L("Nothing scheduled.","لا شيء مجدول.")}</p>`;
  else h+=`<button data-act="more"${ready&&extra(t)?"":" disabled"}>${L("+ Add another surah to today","+ أضف سورة أخرى لليوم")}</button><button class="primary" data-act="finish"${ticked&&ready?"":" disabled"}>${L("Finish today","أنهِ ورد اليوم")} (${ticked}/${count})</button><div class="row between"><button class="linkbtn" data-act="all"${dis()}>${L("Tick all","حدّد الكل")}</button></div>`;
@@ -1237,8 +1271,10 @@ function surahSheetHTML(){if(sheetN==="jump")return jumpHTML();const n=sheetN,u=
  <p class="small muted">${L("How well do you know it?","ما مستوى حفظك لها؟")}${S.marks["s"+n]?.at?" · "+L("set ","حُدّدت ")+nice(new Date(S.marks["s"+n].at)):""}</p>${picker("set",n,S.parts["s"+n]?surahStat(u).st:m)}
  ${(()=>{const js=[];for(let j=1;j<=30;j++)if(inJuz(u,j))js.push(j);if(js.length<2)return"";
   return`<details class="psec"${S.parts["s"+n]?" open":""}><summary>${L("By juz","حسب الجزء")}${S.parts["s"+n]?` · ${stbar(surahStat(u).m)}`:""}</summary><div class="stack">${js.map(j=>{const a=Math.max(u.s,JPOS(j)),b=Math.min(u.e,JEND(j)),st=statOf(pieces(u,a,b));return`<div class="stack tight"><span class="small"><b>${L("Juz","الجزء")} ${j}</b> · ${pagesTxt(a,b)}</span>${picker("setpart",n+":"+j,st.st)}</div>`}).join("")}</div></details>`})()}
- ${(()=>{const it=sheetCtx&&S.today?KEYS.flatMap(k=>S.today.items[k].map(i=>[k,i])).find(([k,i])=>key(k,i)===sheetCtx):null;if(!it||!mark(n))return"";const c={n,s:it[1].s??it[1].pos,e:it[1].e??byN(n).e},cf=confOf(c);
-   return`<p class="small muted">${it[1].of>1?partLabel(it[1])+" · ":""}${L("How solid is it?","ما مدى إتقانه؟")}</p><div class="seg3 conf">${CONF().map(([v,l])=>`<button data-conf="${v}" data-cs="${c.s}" data-ce="${c.e}" data-cn="${n}" aria-pressed="${cf===v}"${dis()}>${l}</button>`).join("")}</div>`})()}
+ ${(()=>{const it=sheetCtx&&S.today?KEYS.flatMap(k=>S.today.items[k].map(i=>[k,i])).find(([k,i])=>key(k,i)===sheetCtx):null;
+   // a new level can move the part to another track (today's plan is rebuilt), so the panel keeps the part it was opened for
+   if(it)ctxPart={ctx:sheetCtx,it:it[1]};const pi=it?it[1]:ctxPart&&sheetCtx&&ctxPart.ctx===sheetCtx?ctxPart.it:null;if(!pi||!mark(n))return"";const c={n,s:pi.s??pi.pos,e:pi.e??byN(n).e},cf=confOf(c);
+   return`<p class="small muted">${pi.of>1?partLabel(pi)+" · ":""}${L("How solid is it?","ما مدى إتقانه؟")}</p><div class="seg3 conf">${CONF().map(([v,l])=>`<button data-conf="${v}" data-cs="${c.s}" data-ce="${c.e}" data-cn="${n}" aria-pressed="${cf===v}"${dis()}>${l}</button>`).join("")}</div>`})()}
  ${chunks(u).length>1?`<p class="small muted">${L("Parts","الأقسام")} · ${L("tap one to open it","اضغط على قسم لفتحه")}</p>${chunkStrip(u)}`:""}
  ${noteHTML(n)}<div>${noteBtn(n)}</div></div>`}
 const SVG=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
@@ -1436,6 +1472,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(d.closesheet){sheetN=null;noteOpen=null;render();return}
  if(d.jump){sheetN="jump";render();setTimeout(()=>$("jumpq")?.focus(),30);return}
  if(d.revtab){revTab=d.revtab;render();return}
+ if(d.wkf){wkF=d.wkf;render();return}
  if(d.mtab){mtab=d.mtab;render();return}
  if(d.saveaudio){const[w,x]=d.saveaudio.split(":");if(w==="s"){saveAyat(audioList(+x),d.saveaudio);return}loadQ().then(()=>saveAyat(juzAyat(+x),d.saveaudio)).catch(()=>toast(L("The mushaf text couldn't load","تعذّر تحميل نص المصحف"),true));return}
  if(d.act==="startsess"){startSession();return}
@@ -1470,7 +1507,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   render();if(k==="next"||k==="back"||k==="lvl")top0();return}
  if(d.pace&&ready){S.pace=d.pace==="normal"?null:{d:todayStr(),m:d.pace};changed();save();render();return}
  if(d.bound&&ready){S.settings.bound=d.bound;save();render();return}
- if(d.conf&&d.cn&&ready){const c={n:+d.cn,s:+d.cs,e:+d.ce};const cur=confOf(c);setConf([c],cur===d.conf?null:d.conf);if(cur===d.conf){const cf={...S.conf};delete cf[ckey(c)];S.conf=cf;save()}render();return}
+ if(d.conf&&d.cn&&ready){const c={n:+d.cn,s:+d.cs,e:+d.ce};setConf([c],confOf(c)===d.conf?null:d.conf);render();return}
  if(d.simctx){const k=d.simctx;simCtx.set(k,((simCtx.get(k)||0)+1)%3);reader?drawReader():render();return}
  if(d.pathdir&&ready){const p=S.path;if(d.pathdir==="custom"&&!p.order.length)p.order=seq().slice();p.dir=d.pathdir;changed();save();render();return}
  if(d.chunk&&ready){S.settings.chunk=d.chunk;CH.clear();changed();save();render();return}
@@ -1530,7 +1567,7 @@ document.addEventListener("change",e=>{const el=e.target,d=el.dataset;
  if(d.note){const k="s"+d.note,v=el.value.trim().slice(0,200);if(v)S.notes[k]=v;else delete S.notes[k];save();return}
  if(el.id==="rest"){if(el.value)bulk(outside(),el.value);return}
  if(d.juz){if(el.value)bulk(SURAHS.filter(u=>juzOf(u.s)===+d.juz&&(filter==="all"||(mark(u.n)||"none")===filter)),el.value);return}
- if(d.check){const c=S.today.checked.filter(x=>x!==d.check);if(el.checked)c.push(d.check);S.today.checked=c}
+ if(d.check){const c=S.today.checked.filter(x=>x!==d.check);if(el.checked){c.push(d.check);const f=KEYS.flatMap(k=>S.today.items[k].map(i=>[k,i])).find(([k,i])=>key(k,i)===d.check);if(f&&f[1].vw)vwSeen([f[1]])}S.today.checked=c}
  else if(d.mark){setMark(+d.mark,el.value||null);if(d.from!=="today")changed()}
  else if(el.id==="sabaq"){const v=Math.round(+el.value*2)/2;if(el.value!==""&&v>=0)S.settings.sabaq=Math.min(20,v);changed()}
  else if(el.id==="hpage"){const u=current(),v=Math.floor(+el.value);if(u&&v)setHifz(u.n,Math.min(Math.ceil(u.e)-1,Math.max(u.s,v)));changed()}
@@ -1649,7 +1686,7 @@ function similarHTML(n,a){if(MUT&&Q)return mutHTML(n,a);let list=similar(n,a);if
 
 let RUID=0;
 function openReader(o){const tath=String(o.check||"").startsWith("hard:")||(o.mark&&mark(o.mark)==="hard");reader={...o,tath,uid:++RUID,list:null,shown:0,hint:false,sel:null,pg:0,slips:new Map(),recited:new Set(),cue:false,peek:new Set(),sim:null,err:false,result:null,mask:false,mv:new Map(),flash:o.flash||null,fk:0};document.documentElement.classList.add("reading");document.querySelector("main").inert=$("tabs").inert=true;drawReader();$("reader").scrollTop=0;$("rclose")?.focus();
- const mine=reader;setTimeout(()=>{if(reader===mine&&!mine.list&&!mine.err){mine.slow=true;drawReader()}},5000);loadQ().then(()=>{if(reader!==mine)return;reader.list=o.build();if(S.settings.twins||reader.tath)queueTwins(reader,o.mushaf?[]:null);reader.idx=new Map(reader.list.map((x,i)=>[x.n+":"+x.a,i]));if(o.read)reader.shown=reader.list.length;if(o.startPage)reader.pg=Math.max(0,pagesOf(reader).indexOf(o.startPage));else if(o.start)reader.shown=Math.min(o.start,reader.list.length);if(!o.read&&reader.list.length)reader.pg=pagesOf(reader).indexOf(reader.list[Math.max(0,reader.shown-1)].p);drawReader();const el=$("reader"),t=reader.shown&&!o.read?el.querySelector(`[data-aya="${reader.shown-1}"]`):el.querySelector(".aya.in");if(t&&!o.mushaf){const pb=el.querySelector(".pbar").offsetHeight,b=t.getBoundingClientRect();if(b.bottom>innerHeight-110)el.scrollTop+=b.top-pb-innerHeight*.25}}).catch(()=>{if(reader===mine){reader.err=true;drawReader()}})}
+ const mine=reader;setTimeout(()=>{if(reader===mine&&!mine.list&&!mine.err){mine.slow=true;drawReader()}},5000);loadQ().then(()=>{if(reader!==mine)return;reader.list=o.build();if(S.settings.twins||reader.tath)queueTwins(reader,o.mushaf?[]:null);reader.idx=new Map(reader.list.map((x,i)=>[x.n+":"+x.a,i]));{const cs=new Set(sessParts(reader).map(confOf));reader.conf=cs.size===1?[...cs][0]:null}if(o.read)reader.shown=reader.list.length;if(o.startPage)reader.pg=Math.max(0,pagesOf(reader).indexOf(o.startPage));else if(o.start)reader.shown=Math.min(o.start,reader.list.length);if(!o.read&&reader.list.length)reader.pg=pagesOf(reader).indexOf(reader.list[Math.max(0,reader.shown-1)].p);drawReader();const el=$("reader"),t=reader.shown&&!o.read?el.querySelector(`[data-aya="${reader.shown-1}"]`):el.querySelector(".aya.in");if(t&&!o.mushaf){const pb=el.querySelector(".pbar").offsetHeight,b=t.getBoundingClientRect();if(b.bottom>innerHeight-110)el.scrollTop+=b.top-pb-innerHeight*.25}}).catch(()=>{if(reader===mine){reader.err=true;drawReader()}})}
 // ---- audio: one player for the whole app. It plays a list of ayat and shows as a mini player above the nav bar ----
 const SPEEDS=[.75,1,1.25],REPS=[1,3,5,0];
 const player={a:null,url:null,list:null,i:-1,tok:0,next:null,warm:null,played:0,err:null,loading:false,cont:true,to:null,unlocked:false,tries:0,save:null,ab:null};
@@ -1765,7 +1802,7 @@ const arName=n=>n===1?"الفاتحة":byN(n).ar;
 // one printed page, line for line; ayat outside this session are dimmed, unrevealed ones blurred in place
 // script display: Uthmani as printed, Simplified (Quranic annotation signs removed), or no diacritics for self-testing
 function scriptText(t){const m=S.settings.script;if(m==="uthmani")return t;let x=t.normalize("NFC").replace(/[\u06D6-\u06ED]/g,"").replace(/\u0671/g,"ا");if(m==="bare")x=x.replace(/\p{M}/gu,"").replace(/\u0640/g,"");return x.replace(/\s+/g," ").trim()}
-function pageHTML(r,p){const idx=r.idx,pid=playingId(),wc=new Map(),word=S.settings.reveal==="word";let vis=0;let h=`<div class="ph-head" dir="rtl"><span>الجزء ${AD(juzOf(p))} · الحزب ${AD(hizbOf(p))}</span><span>${(()=>{for(const l of PAGES[p])if(typeof l!=="string")return"سورة "+arName(l[0][3]);return""})()}</span></div><div class="lines${p<=2?" c":""}${S.settings.font>29||S.settings.script!=="uthmani"?" flow":""}${S.settings.script!=="uthmani"?" alt":""}" lang="ar" style="--z:${S.settings.font/29}${pairFit(p)<1?";--fit:"+pairFit(p):""}">`;
+function pageHTML(r,p){const idx=r.idx,pid=playingId(),wc=new Map(),word=S.settings.reveal==="word";let vis=0;let h=`<div class="ph-head" dir="rtl"><span>الجزء ${AD(juzOf(p))} · الحزب ${AD(hizbOf(p))}</span>${vwOnPage(p)?'<span class="vwb" title="ضعيف جدًا">◆ ضعيف جدًا</span>':""}<span>${(()=>{for(const l of PAGES[p])if(typeof l!=="string")return"سورة "+arName(l[0][3]);return""})()}</span></div><div class="lines${p<=2?" c":""}${S.settings.font>29||S.settings.script!=="uthmani"?" flow":""}${S.settings.script!=="uthmani"?" alt":""}" lang="ar" style="--z:${S.settings.font/29}${pairFit(p)<1?";--fit:"+pairFit(p):""}">`;
  const seen=new Set();
  for(const l of PAGES[p]){
   if(typeof l==="string"){const hc=S.settings.half&&p>2?(PAGES[p].indexOf(l)<8?" h1":" h2"):"";if(l==="B")h+=`<div class="ln bsl${hc}">${esc(BASM)}</div>`;else h+=`<div class="ln frame${hc}">سُورَةُ ${arName(+l.slice(1))}</div>`;continue}
@@ -1831,7 +1868,9 @@ function queueHTML(){const d=todayStr(),all=Object.entries(S.slips).sort((a,b)=>
  const t=S.today,its=t&&!t.done?KEYS.flatMap(k=>t.items[k].filter(it=>!t.checked.includes(key(k,it))).map(it=>[k,it])):[],sb=t&&!t.done&&t.sabaq&&!t.checked.includes("sabaq")?t.sabaq:null;
  const row=([id,v])=>{const[n,a]=id.split(":").map(Number);return`<div class="qrow"><div><b>${esc(sname(n))} ${a}</b><span class="small muted"> · ${L("p. ","ص ")}${v.p||"–"}${v.r?" · "+esc(WHYL(v.r)):""}</span>${v.note?`<p class="small muted">${esc(v.note)}</p>`:""}</div><div class="qacts"><button class="linkbtn" data-qgo="${id}">${L("Open","افتح")}</button>${v.due<=d?`<button class="linkbtn" data-wdone="${id}" aria-label="${L("Reviewed it cleanly","راجعتها دون خطأ")}"${dis()}>✓</button>`:""}</div></div>`};
  const prow=(k,name,sub,p)=>`<div class="qrow"><div>${dot(k)}<b>${name}</b><span class="small muted"> · ${sub}</span></div><div class="qacts"><button class="linkbtn" data-qpage="${p}">${L("Open","افتح")}</button></div></div>`;
+ const vws=vwParts(),vrow=({c,v})=>{const p=Math.floor(c.s+1e-6);return`<div class="qrow"><div><b>${esc(sname(c.n))}</b><span class="small muted"> · ${c.of>1?esc(partLabel(c))+" · ":""}${L("p. ","ص ")}${p}${v.r?" · "+(v.r===d?L("recited today","قُرئ اليوم"):L("last recited ","آخر تسميع ")+nice(new Date(v.r+"T12:00"))):""}</span></div><div class="qacts"><button class="linkbtn" data-qpage="${p}">${L("Open","افتح")}</button></div></div>`};
  return`<div class="dlgin"><h2 id="dlgt">${L("Today's review","مراجعة اليوم")}</h2>
+ ${vws.length?`<h3>${VWB()} <span class="small muted">${vws.length}</span></h3>${vws.map(vrow).join("")}`:""}
  <h3>${dot("hard")}${L("Weak ayat due","آيات ضعيفة حان موعدها")} <span class="small muted">${due.length}</span></h3>${due.length?due.map(row).join(""):`<p class="small muted">${L("None due today.","لا شيء مستحق اليوم.")}</p>`}
  ${its.length||sb?`<h3>${L("Today's wird","ورد اليوم")}</h3>${sb?prow("new",esc(sname(sb.n)),L("new hifz","حفظ جديد")+" · "+pageText(sb.from,sb.to),Math.floor(sb.from+1e-6)):""}${its.map(([k,it])=>{const p=Math.floor((it.of>1?it.s:byN(it.n).s)+1e-6);return prow(k,esc(sname(it.n)),(it.of>1?esc(partLabel(it))+" · ":"")+L("p. ","ص ")+p,p)}).join("")}`:""}
  ${later.length?`<h3>${L("Coming up","القادمة")}</h3>${later.map(row).join("")}`:""}
@@ -1982,8 +2021,14 @@ function reciteItem(id){const t=S.today;if(id==="sabaq"){const sb=t.sabaq,u=byN(
  if(id==="recent"){const sb=t.sabaq,u=byN(sb.n),from=Math.max(u.s,sb.from-5),a=Math.floor(from+1e-6),b=Math.ceil(sb.from-1e-6)-1;openReader({title:sname(u.n)+L(" · recent pages"," · الصفحات القريبة"),build:()=>ayat(sb.n,a,b)});return}
  const [k,n,fr]=id.split(":"),it=t.items[k].find(i=>i.n===+n&&String(i.from)===fr)||t.items[k].find(i=>i.n===+n);if(it)openReader({title:sname(it.n)+(it.of>1?" · "+partLabel(it):""),mark:it.of>1?null:it.n,check:id,build:()=>it.of>1?ayatIn(it.n,it.s,it.e):ayat(it.n)});else if(+n>=1)openReader({title:sname(+n),mark:+n,build:()=>ayat(+n)})}
 
-function weakHTML(){const list=Object.entries(S.slips).sort((a,b)=>a[1].due.localeCompare(b[1].due)||b[1].c-a[1].c).slice(0,20);
- return`<section class="panel"><h2>${L("Weak ayat","الآيات الضعيفة")} (${Object.keys(S.slips).length})</h2><p class="small muted">${L("Ayat you mark while reciting come back after 1, 3, 7 and 14 days. Recite one cleanly with “Show ayah” when it is due to move it on; after 14 days it leaves the list.","تعود إليك الآيات التي تحددها أثناء التسميع بعد يوم، ثم 3، ثم 7، ثم 14 يومًا. سمّعها دون خطأ بزر «أظهر الآية» حين يحين موعدها لتنتقل للمرحلة التالية، وبعد 14 يومًا تخرج من القائمة.")}</p>${list.map(([id,v])=>{const[n,a]=id.split(":").map(Number);return`<div class="srow"><div class="row between"><b>${esc(sname(n))} ${a}</b><span class="small muted">${L(v.c+" stumble"+(v.c>1?"s":""),cnt(v.c,ST_))} · ${v.due<=todayStr()?`<b>${L("due today","مستحقة اليوم")}</b>`:L("next "+nice(new Date(v.due+"T12:00")),"القادمة "+nice(new Date(v.due+"T12:00")))}</span></div>${v.r||v.note?`<p class="small muted">${v.r?esc(WHYL(v.r)):""}${v.r&&v.note?" · ":""}${v.note?esc(v.note):""}</p>`:""}<div class="links"><button class="linkbtn" data-practise="${id}">${L("Recite it","سمّعها")}</button><button class="linkbtn" data-qgo="${id}">${L("In the mushaf","في المصحف")}</button><button class="linkbtn" data-weaksim="${id}">${weakOpen===id?L("Hide similar","أخفِ المتشابه"):L("Similar ayat","المتشابه")}</button></div>${weakOpen===id?(Q?similarHTML(n,a):`<p class="small muted">${L("Loading…","جارٍ التحميل…")}</p>`):""}</div>`}).join("")||`<p class="muted small">${L("Nothing here yet.","لا شيء بعد.")}</p>`}</section>`}
+let wkF="all";
+function wkOK(id,v){if(wkF!=="mut")return true;if(v.r==="m"||v.k?.m>0)return true;if(!MUT&&Q)loadMut().then(()=>{if(tab==="review")render()}).catch(()=>{});return!!TWIN.get(id)}
+function weakHTML(){const vws=vwParts(),F=[["all",L("All","الكل")],["vweak",L("Really weak","ضعيف جدًا")+(vws.length?` (${vws.length})`:"")],["ayat",L("Weak ayat","آيات ضعيفة")],["mut",L("Mutashabihat","المتشابهات")]];
+ const chips=`<div class="chips wkf" role="group" aria-label="${L("Show","عرض")}">${F.map(([v,l])=>`<button data-wkf="${v}" aria-pressed="${wkF===v}">${l}</button>`).join("")}</div>`;
+ const vw=wkF==="all"||wkF==="vweak"?(vws.length?`<section class="panel"><h2>${VWB()} <span class="small muted">${vws.length}</span></h2><p class="small muted">${L("Parts you rated Really weak come round every day, first. Rate one higher after a clean recitation.","الأجزاء التي قيّمتها «ضعيف جدًا» تعود إليك كل يوم أولًا. ارفع تقييمها بعد تسميع متقن.")}</p>${vws.map(({c,v})=>{const p=Math.floor(c.s+1e-6);return`<div class="srow"><div class="row between"><b>${esc(sname(c.n))}</b><span class="small muted">${c.of>1?esc(partLabel(c))+" · ":""}${L("p. ","ص ")}${p}</span></div><p class="small muted">${v.r?L("last recited ","آخر تسميع ")+nice(new Date(v.r+"T12:00")):L("not recited since rating","لم يُسمَّع منذ التقييم")}</p><div class="links"><button class="linkbtn" data-qpage="${p}">${L("In the mushaf","في المصحف")}</button><button class="linkbtn" data-chunkopen="${c.n}:${c.i}">${L("Recite and re-rate","سمّعه وأعد التقييم")}</button></div></div>`}).join("")}</section>`:wkF==="vweak"?`<p class="small muted">${L("Nothing rated Really weak. Rate a part at the end of a recitation, or from a surah's panel.","لا شيء مقيّم «ضعيف جدًا». قيّم الجزء في آخر التسميع أو من لوحة السورة.")}</p>`:""):"";
+ return chips+vw+(wkF==="vweak"?"":weakAyatHTML())}
+function weakAyatHTML(){const all=Object.entries(S.slips).filter(([id,v])=>wkOK(id,v)),list=all.sort((a,b)=>a[1].due.localeCompare(b[1].due)||b[1].c-a[1].c).slice(0,20);
+ return`<section class="panel"><h2>${wkF==="mut"?L("Weak mutashabihat","المتشابهات الضعيفة"):L("Weak ayat","الآيات الضعيفة")} (${all.length})</h2><p class="small muted">${L("Ayat you mark while reciting come back after 1, 3, 7 and 14 days. Recite one cleanly with “Show ayah” when it is due to move it on; after 14 days it leaves the list.","تعود إليك الآيات التي تحددها أثناء التسميع بعد يوم، ثم 3، ثم 7، ثم 14 يومًا. سمّعها دون خطأ بزر «أظهر الآية» حين يحين موعدها لتنتقل للمرحلة التالية، وبعد 14 يومًا تخرج من القائمة.")}</p>${list.map(([id,v])=>{const[n,a]=id.split(":").map(Number);return`<div class="srow"><div class="row between"><b>${esc(sname(n))} ${a}</b><span class="small muted">${L(v.c+" stumble"+(v.c>1?"s":""),cnt(v.c,ST_))} · ${v.due<=todayStr()?`<b>${L("due today","مستحقة اليوم")}</b>`:L("next "+nice(new Date(v.due+"T12:00")),"القادمة "+nice(new Date(v.due+"T12:00")))}</span></div>${v.r||v.note?`<p class="small muted">${v.r?esc(WHYL(v.r)):""}${v.r&&v.note?" · ":""}${v.note?esc(v.note):""}</p>`:""}<div class="links"><button class="linkbtn" data-practise="${id}">${L("Recite it","سمّعها")}</button><button class="linkbtn" data-qgo="${id}">${L("In the mushaf","في المصحف")}</button><button class="linkbtn" data-weaksim="${id}">${weakOpen===id?L("Hide similar","أخفِ المتشابه"):L("Similar ayat","المتشابه")}</button></div>${weakOpen===id?(Q?similarHTML(n,a):`<p class="small muted">${L("Loading…","جارٍ التحميل…")}</p>`):""}</div>`}).join("")||`<p class="muted small">${L("Nothing here yet.","لا شيء بعد.")}</p>`}</section>`}
 function weekHTML(){const from=back(6),prev=back(13),sum=(a,b)=>{let p=0,st=0,f=0,m=0,t=0;for(const l of Object.values(S.rec))for(const x of l)if(x.d>=a&&x.d<=b){p+=x.p;st+=x.f+x.m+x.t;f+=x.f;m+=x.m;t+=x.t}return{p,st,f,m,t}};
  const w=sum(from,todayStr()),pw=sum(prev,back(7)),pages=[...Array(7)].reduce((a,_,i)=>a+(S.history[back(i)]?.p||0),0),target=S.settings.pages*7;
  const weak=SURAHS.map(u=>({u,v:rateOf(S.rec["s"+u.n])})).filter(x=>x.v!==null&&x.v>0).sort((a,b)=>b.v-a.v).slice(0,3);
@@ -2061,13 +2106,13 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(a==="gopg"){const v=+($("rgo")?.value||0);if(v>=1&&v<=604)openPage(v);else $("rgo")?.focus();return}
   if(a==="focus"){S.settings.focus=!S.settings.focus;if(ready)save();drawReader();return}
   if(a==="simlast"){if(!r.shown)return;const x=r.list[r.shown-1];r.sel=r.shown-1;r.sim=x.n+":"+x.a;drawReader();return}
-  if(a==="conf"){r.conf=r.conf===d.v?null:d.v;drawReader();return}
+  if(a==="conf"){r.conf=r.conf===d.v?null:d.v;if(ready){const ps=sessParts(r);if(ps.length)setConf(ps,r.conf)}drawReader();return}
   if(a==="unsel"){r.sel=null;r.sim=null;drawReader();return}
   if(a==="prevpg"||a==="nextpg"){goPage(pgStep(r,a==="nextpg"?1:-1));return}
   if(a==="cue"||a==="full"){r.cue=a==="cue";r.peek=new Set()}
   else if(a==="hint"){r.hint=true}else if(a==="next"){r.recited.add(r.shown);r.shown++;r.hint=false;r.words=0;r.sel=null;r.sim=null;r.pg=pagesOf(r).indexOf(r.list[r.shown-1].p)}else if(a==="all"){r.shown=r.list.length;r.words=0}
   else if(a==="apply"){setMark(r.mark,suggestion());save();drawReader();return}
-  else if(a==="finish"){if(r.conf)setConf(sessParts(r),r.conf);keepSlips();if(r.check&&S.today&&!S.today.done&&!S.today.checked.includes(r.check)){S.today.checked=[...S.today.checked,r.check];save()}closeReader();return}
+  else if(a==="finish"){vwSeen(sessParts(r));keepSlips();if(r.check&&S.today&&!S.today.done&&!S.today.checked.includes(r.check)){S.today.checked=[...S.today.checked,r.check];save()}closeReader();return}
   drawReader();if(a==="next"){const t=$("reader").querySelector(`.page:not(.ph) [data-aya="${reader.shown-1}"]`);if(t)revealAya(t,true);($("rnext")||$("rdone"))?.focus({preventScroll:true})}return}
  if(d.act==="export"&&!dl){try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([backupJSON()],{type:"application/json"}));a.download="wardak-backup-"+todayStr()+".json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);backupMsg=L("Backup saved.","حُفظت النسخة.")}catch{backupMsg=L("Couldn't save the file here.","تعذّر حفظ الملف هنا.")}render();return}
  if(d.act==="export"){dl.save({filename:"wardak-backup-"+todayStr()+".json",data:backupJSON()}).then(()=>{backupMsg=L("Backup saved.","حُفظت النسخة.");render()}).catch(err=>{backupMsg=err?.code==="declined"?L("Backup not saved.","لم تُحفظ النسخة."):L("Couldn't save the file here. Try from a computer.","تعذّر حفظ الملف هنا. جرّب من الحاسوب.");render()});return}
