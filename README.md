@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v32)
+# وردك (Wardak): installable offline hifz planner (v33)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -25,7 +25,7 @@ tools/                 build_audio.py, build_pwa.py, rub-al-hizb.json
 - **Pace:** Normal, **Light day** (half the revision and half the new pages) or **Catch up** (+15% per missed day, up to 3 days). Missed days never pile up: the plan carries on from where you stopped.
 - **Boundaries:** part cards show mushaf pages, Rub' al-Hizb (۞ H30·2), or both.
 - **Similar verses:** fully local lookup that highlights whole words only, so letters stay connected. Context of ±1–2 ayat, an "only surahs I've memorized" filter, and a watchlist (Review → Watchlist) with both ayat side by side.
-- **Themes:** Light (parchment), **Sepia** (warm paper) and Night. The ☀/◑/☾ button cycles through them; Me → Look has them too.
+- **Themes:** Light (parchment), **Sepia** (warm paper), **Warm night** (low-light amber on deep brown) and Night. The ☀/◑/☽/☾ button cycles through them; Me → Look has them too.
 - **Mushaf page turns:** drag or flick pages (right-to-left), use the ‹ › buttons, or the arrow keys. Only the open page and its neighbours are drawn.
 - **Navigation:** the ⌕ quick jump finds a surah by number or name (Arabic or English, with or without diacritics, hamza or alef forms), "juz 5" / "جزء ٥", or a page number. **Focus mode** (◎ in the reader) hides everything except the page and controls. JSON export and import are under Me → Backup.
 
@@ -36,6 +36,17 @@ tools/                 build_audio.py, build_pwa.py, rub-al-hizb.json
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v33
+- **The whole mushaf in one reader.** The Mushaf opens on all 604 pages, so page turns run from page 1 to page 604 without stopping at the end of a juz. Tap the page title to jump by page number, juz or surah (searchable).
+- **Single page or two-page spread, your choice.** On screens 700 px and wider, the book icon in the reader's top bar switches between one page and the two-page spread; the choice is remembered. Phones held upright always show one page. Facing pages now share one type size, so they are the same height as in print.
+- **Page furniture.** The page header shows the juz and hizb (الجزء ٣ · الحزب ٥), and the ۞ rub' and ۩ sajdah signs are printed in gold.
+- **Weak ayat from the mushaf.** Tap an ayah → **Mark as weak**. It is saved at once and comes back after 1, 3, 7 and 14 days. Pick a reason (متشابهات, البداية والخاتمة, الوقف, التجويد) and add a short note; jump to its similar ayat or to pinned pairs. Weak ayat carry a light dotted underline.
+- **Hide mode (إخفاء).** Every word on the page is blurred in place (the page keeps its exact shape). Tap a word to show it and the words before it in its ayah, or use **Word**, **Ayah**, **Page** and **↺ Hide again**. With "Hidden: hide" in settings, words become blank bars instead of blur.
+- **Today's review (مراجعة اليوم).** From the Mushaf tab, the reader, or the weak-ayat card on Today: weak ayat due today, today's portions, and what is coming up. **Open** turns the mushaf to the page and lights up the ayah; **✓** records a clean review and moves it to its next interval.
+- **Warm night theme** for reading in low light.
+- **Install:** the manifest now says `dir: rtl`, `lang: ar` and any orientation (a sideways tablet opens the spread).
+- **Data:** weak-ayah reasons, notes and last-review dates are new optional fields on the existing `slips` entries in `hifz-planner-v1`, so older backups load unchanged and JSON export/import carries them.
 
 ## What's new in v32
 - **Two-page mushaf spread:** on wide screens (900 px or more, or a landscape screen 700 px or more) the reader shows two pages side by side, like a printed mushaf.
