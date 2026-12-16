@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v36)
+# وردك (Wardak): installable offline hifz planner (v37)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -37,6 +37,12 @@ tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v37
+- **Reciters:** added **الشيخ أبو بكر الشاطري (Abu Bakr Al-Shatri)**. Its audio comes from everyayah.com, with quran.com, islamic.network and the quranicaudio mirror as fallbacks, tried in that order.
+- **Murattal named explicitly:** Al-Husary and Al-Minshawi now appear as **الشيخ محمود خليل الحصري (مرتّل)** and **الشيخ محمد صديق المنشاوي (مرتّل)**, so they can't be mistaken for Al-Minshawi (مجوّد) or Al-Husary (المعلّم). Buttons and the mini player use the short names, such as «الحصري (مرتّل)».
+- Al-Minshawi murattal also gained islamic.network as a fourth fallback.
+- The new reciter works with everything else the player does: next ayah, repeat and A–B loop, speed, Save audio for offline, and the "couldn't play" message with Try again and a reciter picker. Your choice is kept in your saved settings.
 
 ## What's new in v36
 - **Really weak (ضعيف جدًا), a fourth strength level** below Weak, shown in plum. Plum is kept apart from the rust of weak ayat, the rose of stumbles and the indigo of mutashabihat, and it has a softer shade at night.
