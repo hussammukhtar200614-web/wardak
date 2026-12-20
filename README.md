@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v38)
+# وردك (Wardak): installable offline hifz planner (v39)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -37,6 +37,13 @@ tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v39
+- **Turning pages in the wird.** The wird is no longer stuck on its own pages. Previous and Next stay enabled at its edges, and so do the side arrows, the ←/→ keys, a swipe, Contents (now in the wird bar too) and Go to page. Going past the wird opens the whole mushaf at the next page, or the next printed spread on wide screens. The wird session waits untouched: what you revealed, your stumbles and hide mode all stay. The «↩ ورد اليوم: ٢٦٤–٢٦٧» pill, or ↩ at the top, brings you back, and the wird's pages carry a «ورد اليوم» badge while you browse. Pages 1 and 604 are the only hard ends.
+- **The page map shows surahs.** Every juz row lists its surahs, for example «الحجر، النحل» or «النبأ … الناس، ٣٧ سورة». A notch on a square marks where a surah starts. A new «حسب الجزء / حسب السورة» switch adds a view with all 114 surahs as status bars. Tapping a square, or hovering one with a mouse, shows the juz, page and each surah on it with its status (مُراجَع / يحتاج مراجعة / يحتاج تثبيت / ضعيف جدًا / حفظ جديد / غير محدد), plus «انتقل إلى الصفحة». A tapped popover stays put while the mouse moves to its button. Really weak pages have their own colour on the map.
+- **Mutashabihat one ayah at a time.** Pages are no longer coloured by default. ≈, at the top and in the wird bar, now switches mutashabihat mode on and off. In that mode the look-alike ayat get a soft tint, and tapping an ayah opens a compact drawer for exactly that ayah. The drawer shows its counterparts, the letter-level marks, the rule note, your personal note and Go to page, or «لا توجد متشابهات مسجلة لهذه الآية» when it has none. With the mode off, an ayah's sheet still has its ≈ button. The old `twins` setting is kept in storage, and the new setting is `mutHL`, which is off by default.
+- **Reciter picker in the player.** The picker used to appear only inside the player's error message, so normally you couldn't see it. It now sits in the player itself, right above play/pause. It lists الحصري (مرتّل), المنشاوي (مرتّل), أبو بكر الشاطري and the other reciters, and switching saves at once and restarts the current ayah with the new voice.
+- **Player overlap fix.** The mini player covered the top row of the reader's two-row bar, because it never received the bar's height. It now sits right above the bar.
 
 ## What's new in v38
 - **One status picker everywhere.** The surah sheet, each juz of a surah, the juz list and the reader's status sheet all share it. It offers five levels in two rows: مُراجَع (Revised), جديد (New), مراجعة (Needs revision), تثبيت (Needs تثبيت) and **ضعيف جدًا (Really weak)**. One tap sets the level, saves it and redraws at once.
