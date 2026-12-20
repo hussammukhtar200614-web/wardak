@@ -299,7 +299,7 @@ nav{border-top:1px solid var(--line)}nav button{min-height:60px}
 .seg3.conf button[aria-pressed=true]{color:var(--on);background:var(--fill)}
 .rfoot{flex-wrap:wrap}.rfoot .seg3.conf{flex:1 1 100%;max-width:640px}
 .pace{margin-top:-6px}
-mark.df{background:color-mix(in srgb,var(--need) 22%,transparent);color:inherit;border-radius:4px;padding:0 2px;border-bottom:2px solid var(--need)}
+
 .sim .ayt{font-family:"KFGQPC Hafs","Amiri Quran",serif;line-height:2.1}.ayt.ctx{opacity:.6}.ayt.mine{font-size:18px;opacity:.85}
 .wl .ayt{font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:22px;line-height:2.1;margin:0}
 .lines.alt{font-family:"Amiri Quran","KFGQPC Hafs",serif}.lines.alt .ln{line-height:2.2}
@@ -630,11 +630,11 @@ details.jz[open] .jzh::before{transform:rotate(90deg)}:root[dir=rtl] details.jz[
 .rbody.notwin .aya.twin:not(.sel):not(.slip):not(.flash):not(.playing){background-color:transparent}
 .round.mtog{font-size:20px;font-weight:600}
 .round.mtog[aria-pressed="true"]{color:var(--mut);background:var(--mut-soft);outline:1.5px solid color-mix(in srgb,var(--mut) 40%,transparent)}
-mark.df{background:color-mix(in srgb,var(--mut-soft) 80%,transparent);color:var(--mut);border-bottom:2px solid var(--mut);border-radius:4px;padding:0 2px}
-mark.df.pt{color:inherit;background:color-mix(in srgb,var(--mut-soft) 45%,transparent);border-bottom-style:dotted}
-mark.df .dl{color:var(--mut);background:var(--mut-soft);box-shadow:inset 0 -2px 0 var(--mut);border-radius:3px}
-.mtag{display:inline-block;margin-inline-start:6px;padding:0 8px;border-radius:99px;font-size:11.5px;line-height:1.7;background:var(--mut-soft);color:var(--mut);white-space:nowrap;vertical-align:1px}
-.mgap{display:inline-block;width:0;height:1.05em;border-inline-start:2px dashed var(--mut);margin-inline:3px;vertical-align:-.15em}
+
+
+
+
+
 .sheet{container:sheet/inline-size}
 .sheet:has(.mcard){max-width:920px}
 .sheet .row button.mbtn{color:var(--mut);background:var(--mut-soft);border-color:color-mix(in srgb,var(--mut) 30%,transparent);white-space:nowrap}
@@ -643,16 +643,16 @@ mark.df .dl{color:var(--mut);background:var(--mut-soft);box-shadow:inset 0 -2px 
 .mtitle{color:var(--mut)}
 .mcard{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--mut) 20%,var(--line));border-inline-start:3px solid var(--mut);border-radius:12px;background:var(--bg)}
 .mhead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
-.mbadge{display:inline-flex;align-items:center;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--mut);background:var(--mut-soft);border:1px solid color-mix(in srgb,var(--mut) 28%,transparent)}
-.mbadge[data-c="r"]::before{content:"§";margin-inline-end:5px}.mbadge[data-c="e"]::before{content:"⇆";margin-inline-end:5px}.mbadge[data-c="c"]::before{content:"◈";margin-inline-end:5px}
-.mrule{font-size:14px}.mrule p{margin:0}
-.mdiff{margin:4px 0 0;padding-inline-start:18px;display:flex;flex-direction:column;gap:2px}
-.mx{font-family:var(--q);font-size:1.2em;color:var(--mut)}
-.mcmp{display:grid;gap:8px}
-@container sheet (min-width:600px){.mcmp{grid-template-columns:1fr 1fr}}
-.mside{display:flex;flex-direction:column;gap:2px;background:var(--surface);border-radius:10px;padding:6px 10px}
-.mside.me{outline:1px dashed color-mix(in srgb,var(--mut) 38%,transparent)}
-.mnote{display:flex;flex-direction:column;gap:4px}.mnote textarea{resize:vertical;font:inherit}
+
+
+
+
+
+
+@container sheet (min-width:600px){}
+
+
+.mnote{display:flex;flex-direction:column;gap:4px}
 .linkbtn.mgo{color:var(--mut);font-weight:600}
 /* v35: the Wird reader uses the mushaf's bottom bar (letters · previous · page · next · similar ayat) */
 .rnb.hide{display:none}
@@ -713,6 +713,17 @@ mark.df .dl{color:var(--mut);background:var(--mut-soft);box-shadow:inset 0 -2px 
 .mp-rec{position:relative;display:inline-flex;flex:none;max-width:68%}
 .mp .mp-rec select{appearance:none;-webkit-appearance:none;min-height:34px;height:34px;padding:0 10px;padding-inline-end:24px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--fill) 8%,var(--surface));color:var(--accent);font:inherit;font-size:12.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;box-shadow:none}
 .mp-rec::after{content:"▾";position:absolute;inset-inline-end:9px;top:50%;translate:0 -50%;font-size:11px;color:var(--accent);pointer-events:none}
+:root{--df-bg:#fef3c7;--df-ul:#b45309}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-mode="light"]):not([data-mode="sepia"]){--df-bg:rgba(245,166,35,.16);--df-ul:#e3a857}}
+:root[data-theme="dark"]:not([data-mode="light"]),:root[data-mode="dark"]{--df-bg:rgba(245,166,35,.16);--df-ul:#e3a857}
+mark.df{background:var(--df-bg);color:inherit;border:0;border-radius:3px;padding:0 1px;box-shadow:inset 0 -1.5px 0 var(--df-ul);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sim.mut{display:flex;flex-direction:column;gap:8px}
+.sim.mut .mcard{display:flex;flex-direction:column;gap:4px;padding:8px 12px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.mref{align-self:flex-start;min-height:36px;padding:2px 10px;border:0;background:transparent;box-shadow:none;color:var(--accent);font-weight:700;font-size:14px;white-space:nowrap;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);text-underline-offset:4px}
+.sim.mut .ayt{margin:0;font-size:21px;line-height:2.15}
+.mwhy{margin:0;font-size:13.5px;color:var(--muted)}.mwhy .q{font-family:var(--q);color:var(--fg);font-size:1.12em}
+input.mnote{display:block;width:100%;min-height:40px;font-size:14px;border-radius:10px;margin-top:2px}
+.msheet .mtitle{font-weight:700}
 .vwb{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;line-height:1.6;color:var(--vw);background:var(--vw-soft);white-space:nowrap;font-family:var(--ar,inherit)}
 .ph-head .vwb{font-size:11px;padding:0 8px}
 .item.cf-vweak{box-shadow:inset 4px 0 0 var(--vw)}:root[dir=rtl] .item.cf-vweak{box-shadow:inset -4px 0 0 var(--vw)}
@@ -1615,7 +1626,6 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(d.pace&&ready){S.pace=d.pace==="normal"?null:{d:todayStr(),m:d.pace};changed();save();render();return}
  if(d.bound&&ready){S.settings.bound=d.bound;save();render();return}
  if(d.conf&&d.cn&&ready){const c={n:+d.cn,s:+d.cs,e:+d.ce};setConf([c],confOf(c)===d.conf?null:d.conf);render();return}
- if(d.simctx){const k=d.simctx;simCtx.set(k,((simCtx.get(k)||0)+1)%3);reader?drawReader():render();return}
  if(d.pathdir&&ready){const p=S.path;if(d.pathdir==="custom"&&!p.order.length)p.order=seq().slice();p.dir=d.pathdir;changed();save();render();return}
  if(d.chunk&&ready){S.settings.chunk=d.chunk;CH.clear();changed();save();render();return}
  if(d.chunkopen){const[n,i]=d.chunkopen.split(":").map(Number),u=byN(n),c=chunks(u)[i-1];if(!c)return;sheetN=null;render();const memo=!!mark(n)||(current()?.n===n&&hifzPos(u)>=c.e-.01);openReader({title:sname(n)+" · "+partLabel(c),read:!memo,mark:null,build:()=>ayatIn(n,c.s,c.e)});return}
@@ -1744,14 +1754,11 @@ function diffIdx(aw,bw){const m=aw.length,n=bw.length,T=[...Array(m+1)].map(()=>
  return[new Set([...Array(m).keys()].filter(x=>!keepA.has(x))),new Set([...Array(n).keys()].filter(x=>!keepB.has(x)))]}
 // highlight whole words only, so connected letters are never split
 function hiWords(t,set){let i=-1;return t.split(/\s+/).map(w=>{if(!bare(w).length)return esc(w);i++;return set.has(i)?`<mark class="df">${esc(w)}</mark>`:esc(w)}).join(" ")}
-const simCtx=new Map();
-function ctxHTML(n,a,dir){const lv=simCtx.get(n+":"+a)||0;if(!lv)return"";const out=[];for(let k=1;k<=lv;k++){const b=dir<0?a-k:a+k;if(b>=1&&b<=Q[n-1].length)out.push(`<p class="ayt ctx" lang="ar" dir="rtl">${esc(Q[n-1][b-1][0])} <span class="an">\u06DD${AD(b)}</span></p>`)}return(dir<0?out.reverse():out).join("")}
 // ---- mutashabihat (v35): mutashabihat.json lists every pair of look-alike ayat with page, category and the exact
 // differing words (built from mushaf.json by tools/build_mutashabihat.mjs). Until it loads, or if it can't,
 // the older on-the-fly similar() lookup is used ----
 let MUT=null,mutP=null,simAll=null;
 const num=x=>isAr()?AD(x):String(x);
-const MCAT=()=>({c:L("Context & meaning","السياق والمعنى"),r:L("Rule","قاعدة ضبط"),e:L("Opening & ending","بداية ونهاية")});
 function loadMut(){return mutP||(mutP=fetch("mutashabihat.json").then(r=>{if(!r.ok)throw new Error("mutashabihat.json "+r.status);return r.json()}).then(j=>{if(!j||!Array.isArray(j.pairs))throw new Error("mutashabihat.json is incomplete");
  const m=new Map(),add=(k,v)=>{const l=m.get(k);l?l.push(v):m.set(k,[v])};
  for(const x of j.pairs){if(!Array.isArray(x)||x.length<10)continue;const[n1,a1,p1,n2,a2,p2,cat,kind,run,h,mk=3]=x,hs=Array.isArray(h)?h.filter(y=>Array.isArray(y)&&y.length===4):[];
@@ -1763,57 +1770,37 @@ const pairKey=(n,a,m,b)=>n<m||(n===m&&a<b)?`${n}:${a}|${m}:${b}`:`${m}:${b}|${n}
 const wordsT=(n,a)=>ayaText(n,a).split(/\s+/).filter(w=>bare(w).length);
 // closest look-alikes first: the share of the longer ayah that the two have in common
 function mutList(n,a){const l=MUT?.get(n+":"+a);if(!l)return[];if(!l.sorted){const me=wordsT(n,a).length;for(const o of l){const ot=wordsT(o.n,o.a).length;o.sim=(me-o.h.reduce((t,x)=>t+x[1],0))/Math.max(me,ot,1)}l.sort((x,y)=>y.sim-x.sim||x.n-y.n||x.a-y.a);l.sorted=1}return l}
-// the differing words in the mutashabihat colour; a thin mark where the other ayah has words this one lacks
-const MGAP=()=>`<span class="mgap" role="img" aria-label="${L("words the other ayah has here","هنا كلمات في الآية الأخرى")}"></span>`;
-// a word's letters with their marks attached, each keyed by its bare letter
-const glyphs=w=>{const g=[];for(const ch of w){const k=bare(ch).join("");if(g.length&&!k)g[g.length-1].t+=ch;else g.push({t:ch,k})}return g};
-// how many letters two words share at the start (p) and the end (s)
-function wsim(a,b){let p=0,s=0;while(p<a.length&&p<b.length&&a[p].k===b[p].k)p++;while(s<a.length-p&&s<b.length-p&&a[a.length-1-s].k===b[b.length-1-s].k)s++;return{p,s,ok:p+s>=Math.max(a.length,b.length)/2&&p+s>0}}
-// inside one differing stretch, which word here goes with which word there: in order, each to the first that mostly shares its letters
-function hpairs([st,ln,t,u],A,B){const out=[];if(!ln||!u||ln>4||u>4)return out;if(ln===u){for(let i=0;i<ln;i++)out.push([st+i,t+i]);return out}
- let j=0;for(let i=0;i<ln;i++){const a=glyphs(A[st+i]);for(let k=j;k<u;k++)if(wsim(a,glyphs(B[t+k])).ok){out.push([st+i,t+k]);j=k+1;break}}return out}
-// two words in the same slot: when most letters agree, only the differing ones are marked strongly (و / ف, an ending, a letter more)
-function wdiff(w,o){const a=glyphs(w),b=glyphs(o),{p,s,ok}=wsim(a,b);
- const j=x=>esc(x.map(y=>y.t).join("")),mid=a.slice(p,a.length-s);if(!ok)return`<mark class="df">${esc(w)}</mark>`;
- return mid.length?`<mark class="df pt">${j(a.slice(0,p))}<span class="dl">${j(mid)}</span>${j(a.slice(a.length-s))}</mark>`:`<mark class="df pt">${esc(w)}</mark>`}
-function diffHTML(t,h,me,ow){const set=new Set(),gap=new Set(),pr=new Map(),tw=ow&&t.split(/\s+/).filter(w=>bare(w).length);for(const x of h){const st=me?x[0]:x[2],ln=me?x[1]:x[3];if(ln)for(let i=st;i<st+ln;i++)set.add(i);else gap.add(st);
-  if(ow)for(const[i,k]of hpairs(me?x:[x[2],x[3],x[0],x[1]],tw,ow))pr.set(i,ow[k])}
- let i=-1;const out=[];for(const w of t.split(/\s+/)){if(!bare(w).length){out.push(orn(esc(w)));continue}i++;if(gap.has(i)){out.push(MGAP());gap.delete(i)}out.push(set.has(i)?pr.get(i)?wdiff(w,pr.get(i)):`<mark class="df">${esc(w)}</mark>`:esc(w))}
- if(gap.size)out.push(MGAP());return out.join(" ")}
-// a plain-language note on how the two differ, worked out from the diff (so it is always exact)
-function mutNote(n,a,o){const A=wordsT(n,a),B=wordsT(o.n,o.a),q=ws=>`<span class="mx" lang="ar" dir="rtl">${esc(ws.length>6?ws.slice(0,6).join(" ")+" …":ws.join(" "))}</span>`,there=`${esc(sname(o.n))} ${num(o.a)}`;
- const item=([st,ln,t,u])=>ln&&u?`${q(A.slice(st,st+ln))} ${L("here","هنا")} · ${q(B.slice(t,t+u))} ${L("in","في")} ${there}`:ln?`${q(A.slice(st,st+ln))} ${L("only here","هنا فقط")}`:`${q(B.slice(t,t+u))} ${L("only in ","في ")}${there}${isAr()?" فقط":""}`;
- // what kind of difference, worked out from the letters (only claims that are always true)
- const J="وفبلك",tag=t=>`<span class="mtag">${t}</span>`,tags=([st,ln,t,u])=>{const out=[];
-  const stem=z=>z.replace(/^(و|ف)?(ب|ل|ك)?(ال)?/,"").replace(/(ون|ين|ات|وا|ت|ة|ه|ا)$/,"");
-  for(const[i,k]of hpairs([st,ln,t,u],A,B)){const x=bare(A[i]).join(""),y=bare(B[k]).join("");let g="";
-   if(x.length>1&&y.length>1&&x.slice(1)===y.slice(1)&&J.includes(x[0])&&J.includes(y[0]))g=`${x[0]} ↔ ${y[0]}`;
-   else if(x===y.slice(1)&&J.includes(y[0])||y===x.slice(1)&&J.includes(x[0]))g=L("one letter added","زيادة حرف");
-   else if(stem(x).length>1&&stem(x)===stem(y))g=L("same word, another form","الكلمة نفسها بصيغة أخرى");
-   if(g&&!out.includes(tag(g)))out.push(tag(g))}
-  if(st+ln===A.length&&t+u===B.length&&(ln||u))out.push(tag(L("verse ending","خاتمة الآية")));else if(!st&&!t&&(ln||u))out.push(tag(L("opening","بداية الآية")));
-  return out.join("")};
- const list=hs=>`<ul class="mdiff">${hs.slice(0,3).map(x=>`<li>${item(x)}${tags(x)}</li>`).join("")}${hs.length>3?`<li class="muted">${L(`and ${hs.length-3} more (highlighted below)`,`ومواضع أخرى: ${AD(hs.length-3)} (ملوّنة في الأسفل)`)}</li>`:""}</ul>`;
- const head=t=>`<p>${t}</p>`;
+// ---- the mutashabihat drawer (v40): calm and scoped to the tapped ayah. Only ayat listed in mutashabihat.json open it.
+// Each counterpart shows its reference (one tap goes there), its text with the differing words tinted, one short
+// reason when there is a simple one, and one personal note. No word boxes, no letter pieces, no placeholders ----
+// the differing words of one side as flowing text: neighbouring differing words share one tint
+function diffHTML(t,h,me){const set=new Set();for(const x of h){const st=me?x[0]:x[2],ln=me?x[1]:x[3];for(let i=st;i<st+ln;i++)set.add(i)}
+ let i=-1,open=false;const out=[],close=()=>{if(open){out[out.length-1]+="</mark>";open=false}};
+ for(const w of t.split(/\s+/)){if(!bare(w).length){close();out.push(orn(esc(w)));continue}i++;
+  if(!set.has(i)){close();out.push(esc(w))}else if(open)out[out.length-1]+=" "+esc(w);else{out.push(`<mark class="df">${esc(w)}`);open=true}}
+ close();return out.join(" ")}
+// one short line on how the two differ, only when there is a simple, exact thing to say
+function mutWhy(n,a,o){const A=wordsT(n,a),B=wordsT(o.n,o.a),q=ws=>`<span class="q" lang="ar" dir="rtl">${esc(ws.join(" "))}</span>`;
+ // a differing stretch that opens with the same word but for its first letter (وكلا / فكلا): [this letter, that letter]
+ const first1=()=>{for(const h of o.h){if(!h[1]||!h[3])continue;const x=bare(A[h[0]]||"").join(""),y=bare(B[h[2]]||"").join("");if(x.length>1&&x.slice(1)===y.slice(1)&&x[0]!==y[0])return[x[0],y[0]]}return null};
  switch(o.kind){
-  case"same":{const nx=(m,b)=>b<AYC[m-1]?q(wordsT(m,b+1).slice(0,4)):`<span class="muted">${L("end of the surah","نهاية السورة")}</span>`;
-   return head(L("Identical wording. Tell them apart by what comes next:","اللفظ نفسه. فرّق بينهما بما يليهما:"))+`<ul class="mdiff"><li>${L("here","هنا")} ${L("→","←")} ${nx(n,a)}</li><li>${there} ${L("→","←")} ${nx(o.n,o.a)}</li></ul>`}
-  case"order":return head(L("Same words in a different order (highlighted below).","الكلمات نفسها بترتيب مختلف (ملوّنة في الأسفل)."));
-  case"prefix":return head(L("Only a joining letter differs:","الفرق في حرف واحد أول الكلمة (و، ف، ب، ل، ك):"))+list(o.h);
-  case"swap":return head(L("One or two words differ:","الفرق في كلمة أو كلمتين:"))+list(o.h);
-  case"extra":return head(L("One has words the other doesn't:","في إحداهما زيادة ليست في الأخرى:"))+list(o.h);
-  case"edge":{const nA=A.length,nB=B.length,st=o.h.every(x=>x[0]===0&&x[2]===0),en=o.h.every(x=>x[0]+x[1]===nA&&x[2]+x[3]===nB);
-   return head(st?L("Same ending, different opening:","الخاتمة واحدة والبداية مختلفة:"):en?L("Same opening, different ending:","البداية واحدة والخاتمة مختلفة:"):L("Same middle, different opening and ending:","الوسط واحد والبداية والخاتمة مختلفتان:"))+list(o.h)}
-  default:return head(L("They differ in several places: tie each ayah to its own passage.","تختلفان في عدة مواضع: اربط كل آية بسياقها وقصتها."))+list(o.h)}}
-function mutHTML(n,a){const id=n+":"+a;let list=mutList(n,a);if(S.settings.simMem){const c=current();list=list.filter(o=>mark(o.n)||c?.n===o.n)}
- const total=list.length,more=simAll!==id&&total>4,go=!reader||reader.mushaf||isWird(reader),CAT=MCAT();if(more)list=list.slice(0,4);
- return`<div class="sim mut"><div class="row between"><span class="small"><b class="mtitle">≈ ${L("Mutashabihat","المتشابهات")}</b>${total?` <span class="muted">· ${L(total+" look-alike"+(total>1?"s":""),"العدد: "+AD(total))}</span>`:""}</span><label class="tick small"><input type="checkbox" data-simmem="1"${S.settings.simMem?" checked":""}><span>${L("Only surahs I've memorized","من محفوظي فقط")}</span></label></div>${total?list.map(o=>{const lv=simCtx.get(o.n+":"+o.a)||0,saved=S.verses.some(v=>v.n1===n&&v.a1===a&&v.n2===o.n&&v.a2===o.a),k=pairKey(n,a,o.n,o.a),note=S.mnotes[k]||"";
-  return`<div class="mcard"><div class="mhead"><span class="mbadge" data-c="${o.cat}">${CAT[o.cat]||CAT.c}</span><b>${esc(sname(o.n))} ${num(o.a)}</b><span class="small muted">${L("page ","صفحة ")}${num(o.p)}</span></div><div class="mrule">${mutNote(n,a,o)}</div><div class="mcmp"><div class="mside me"><span class="small muted">${L("This ayah","هذه الآية")} · ${esc(sname(n))} ${num(a)}</span><p class="ayt" lang="ar" dir="rtl">${diffHTML(ayaText(n,a),o.h,true,wordsT(o.n,o.a))} <span class="an">\u06DD${AD(a)}</span></p></div><div class="mside"><span class="small muted">${esc(sname(o.n))} ${num(o.a)} · ${L("page ","صفحة ")}${num(o.p)}</span>${ctxHTML(o.n,o.a,-1)}<p class="ayt" lang="ar" dir="rtl">${diffHTML(ayaText(o.n,o.a),o.h,false,wordsT(n,a))} <span class="an">\u06DD${AD(o.a)}</span></p>${ctxHTML(o.n,o.a,1)}</div></div><label class="mnote"><span class="small muted">${L("My way to tell them apart","طريقتي للتفريق بينهما")}</span><textarea class="wnote" data-mnote="${k}" maxlength="200" rows="2" placeholder="${L("Your own cue: a word, the story, a rule…","علامتك الخاصة: كلمة، القصة، قاعدة…")}"${dis()}>${esc(note)}</textarea></label><div class="links">${go?`<button class="linkbtn mgo" data-qgo="${o.n}:${o.a}">${L("Go to page ","اذهب إلى صفحة ")}${num(o.p)}</button>`:""}<button class="linkbtn" data-simctx="${o.n}:${o.a}">${lv<2?L(lv?"More context":"Show context","أظهر السياق"+(lv?" أكثر":"")):L("Hide context","أخفِ السياق")}</button>${n>1&&o.n>1?`<button class="linkbtn" data-savesim="${n}:${a}:${o.n}:${o.a}"${saved||!ready?" disabled":""}>${saved?L("📌 On your watchlist","📌 في قائمة المتابعة"):L("📌 Pin to watchlist","📌 ثبّت في قائمة المتابعة")}</button>`:""}</div></div>`}).join("")+(more?`<button class="linkbtn" data-simall="${id}">${L("Show all "+total,"أظهر الكل ("+AD(total)+")")}</button>`:""):`<p class="small muted mempty">${L("No mutashabihat recorded for this ayah.","لا توجد متشابهات مسجلة لهذه الآية")}</p>`}</div>`}
-// the sheet's button: says how many look-alikes the ayah has, in the mutashabihat colour
-const mutBtn=(id,r)=>{const k=MUT?.get(id)?.length||0;return`<button data-sim="${id}"${k?' class="mbtn"':""}>${r.sim===id?L("Hide similar","أخفِ المتشابه"):k?`≈ ${L("Mutashabihat","المتشابهات")} <span class="qn">${num(k)}</span>`:L("Similar ayat","المتشابه")}</button>`};
-function similarHTML(n,a){if(MUT&&Q)return mutHTML(n,a);let list=similar(n,a);if(S.settings.simMem){const c=current();list=list.filter(o=>mark(o.n)||c?.n===o.n)}list=list.slice(0,4);
- const mine=wordsOf(n,a);
- return`<div class="sim"><div class="row between"><label class="tick small"><input type="checkbox" data-simmem="1"${S.settings.simMem?" checked":""}><span>${L("Only surahs I've memorized","من محفوظي فقط")}</span></label></div>${list.length?list.map(o=>{const[dA,dB]=diffIdx(mine,wordsOf(o.n,o.a)),lv=simCtx.get(o.n+":"+o.a)||0;const saved=S.verses.some(v=>v.n1===n&&v.a1===a&&v.n2===o.n&&v.a2===o.a);return`<div><p class="small muted">${esc(sname(o.n))} ${o.a} · ${L(dB.size?dB.size+" different word"+(dB.size>1?"s":"")+" highlighted":"same wording",dB.size?"الكلمات المختلفة ملوّنة: "+dB.size:"اللفظ نفسه")}</p>${ctxHTML(o.n,o.a,-1)}<p class="ayt" lang="ar" dir="rtl">${hiWords(ayaText(o.n,o.a),dB)} <span class="an">\u06DD${AD(o.a)}</span></p>${ctxHTML(o.n,o.a,1)}<p class="ayt mine" lang="ar" dir="rtl"><span class="small muted">${L("This ayah","هذه الآية")}:</span> ${hiWords(ayaText(n,a),dA)}</p><div class="links">${!reader||reader.mushaf?`<button class="linkbtn" data-qgo="${o.n}:${o.a}">${L("Go to it","انتقل إليها")}</button>`:""}<button class="linkbtn" data-simctx="${o.n}:${o.a}">${lv<2?L(lv?"More context":"Show context","أظهر السياق"+(lv?" أكثر":"")):L("Hide context","أخفِ السياق")}</button>${n>1&&o.n>1?`<button class="linkbtn" data-savesim="${n}:${a}:${o.n}:${o.a}"${saved||!ready?" disabled":""}>${saved?L("📌 On your watchlist","📌 في قائمة المتابعة"):L("📌 Pin to watchlist","📌 ثبّت في قائمة المتابعة")}</button>`:""}</div></div>`}).join(""):`<p class="small muted mempty">${L("No mutashabihat recorded for this ayah.","لا توجد متشابهات مسجلة لهذه الآية")}</p>`}</div>`}
+  case"same":{const nx=(m,b)=>b<AYC[m-1]?q(wordsT(m,b+1).slice(0,3)):L("the surah ends","تنتهي السورة");return L(`Same wording. Next comes ${nx(n,a)} here and ${nx(o.n,o.a)} there.`,`اللفظ نفسه؛ يليها هنا ${nx(n,a)} وهناك ${nx(o.n,o.a)}`)}
+  case"order":return L("Same words in a different order","الكلمات نفسها بترتيب مختلف");
+  case"prefix":{const f=first1();return f?L(`Only the first letter differs: ${f[0]} here, ${f[1]} there`,`الفرق في أول الكلمة: «${f[0]}» هنا و«${f[1]}» هناك`):L("Only a joining letter differs","الفرق في حرف أول الكلمة")}
+  case"edge":{const st=o.h.every(x=>x[0]===0&&x[2]===0),en=o.h.every(x=>x[0]+x[1]===A.length&&x[2]+x[3]===B.length);
+   return st?L("Same ending, different opening","الخاتمة واحدة والبداية مختلفة"):en?L("Same opening, different ending","البداية واحدة والخاتمة مختلفة"):L("Same middle, different opening and ending","الوسط واحد والطرفان مختلفان")}
+  case"swap":{const f=first1();return f?L(`One or two words differ, among them ${f[0]} here and ${f[1]} there`,`الفرق في كلمة أو كلمتين، منها «${f[0]}» هنا و«${f[1]}» هناك`):L("One or two words differ","الفرق في كلمة أو كلمتين")}
+  case"extra":return L("One of them has extra words","في إحداهما زيادة");
+  default:return""}}
+function mutHTML(n,a){const id=n+":"+a,all=mutList(n,a);if(!all.length)return"";const more=simAll!==id&&all.length>4,list=more?all.slice(0,4):all;
+ return`<div class="sim mut">${list.map(o=>{const k=pairKey(n,a,o.n,o.a),why=mutWhy(n,a,o),ref=`${esc(sname(o.n))} ${num(o.a)}${L(" · p. ","، ص ")}${num(o.p)}`;
+  return`<div class="mcard"><button class="mref" data-qgo="${o.n}:${o.a}" aria-label="${L("Go to ","انتقل إلى ")}${ref}">${ref}</button><p class="ayt" lang="ar" dir="rtl">${diffHTML(ayaText(o.n,o.a),o.h,false)}&nbsp;<span class="an">\u06DD${AD(o.a)}</span></p>${why?`<p class="mwhy">${why}</p>`:""}<input type="text" class="mnote" data-mnote="${k}" value="${esc(S.mnotes[k]||"")}" maxlength="200" placeholder="${L("My way to tell them apart","طريقتي للتفريق بينهما")}" aria-label="${L("My way to tell them apart","طريقتي للتفريق بينهما")}" autocomplete="off" enterkeyhint="done"></div>`}).join("")}${more?`<button class="linkbtn" data-simall="${id}">${L("Show all "+all.length,"أظهر الكل ("+AD(all.length)+")")}</button>`:""}</div>`}
+// does this ayah have entries? (nothing is shown for one that doesn't)
+const hasMut=id=>!!MUT?.get(id)?.length;
+// the sheet's button, only on ayat that have look-alikes
+const mutBtn=(id,r)=>hasMut(id)?`<button data-sim="${id}" class="mbtn">${r.sim===id?L("Hide similar","أخفِ المتشابه"):`≈ ${L("Mutashabihat","المتشابهات")} <span class="qn">${num(MUT.get(id).length)}</span>`}</button>`:"";
+// only the dataset is used (no on-the-fly guesses while it loads)
+function similarHTML(n,a){if(!MUT){loadMut().then(()=>reader?drawReader():render()).catch(()=>{});return`<p class="small muted">${L("Loading…","جارٍ التحميل…")}</p>`}return mutHTML(n,a)}
 
 let RUID=0;
 function openReader(o){const tath=String(o.check||"").startsWith("hard:")||(o.mark&&mark(o.mark)==="hard");reader={...o,tath,uid:++RUID,list:null,shown:0,hint:false,sel:null,pg:0,slips:new Map(),recited:new Set(),cue:false,peek:new Set(),sim:null,err:false,result:null,mask:false,mv:new Map(),flash:o.flash||null,fk:0};document.documentElement.classList.add("reading");document.querySelector("main").inert=$("tabs").inert=true;drawReader();$("reader").scrollTop=0;$("rclose")?.focus();
@@ -2028,7 +2015,7 @@ function statSheetHTML(r,p){const ns=[...new Set((SEGP[p]||[]).map(g=>g.n))],j=j
  <div class="stack tight"><span class="small"><b>${L("Juz","الجزء")} ${j}</b> · ${pagesTxt(JPOS(j),JEND(j))}</span>${picker("rs","j:"+j,vwJ(js.st,j))}</div></div>`}
 function sheetHTML(r){const x=r.list[r.sel];if(!x)return"";const id=x.n+":"+x.a,past=S.slips[id],keep=r.read&&!r.partnerView;
  // mutashabihat mode: a compact drawer for exactly this ayah
- if(r.mm&&r.sim===id)return`<div class="sheet msheet" id="rsheet" role="group" aria-label="${L("Mutashabihat of","متشابهات")} ${esc(sname(x.n))} ${x.a}"><div class="row between"><b>≈ ${esc(sname(x.n))} ${num(x.a)} <span class="small muted">· ${L("page ","صفحة ")}${num(x.p)}</span></b><button class="round" data-r="unsel" aria-label="${L("Close","إغلاق")}">✕</button></div>${similarHTML(x.n,x.a)}</div>`;
+ if(r.mm&&r.sim===id)return`<div class="sheet msheet" id="rsheet" role="group" aria-label="${L("Mutashabihat of","متشابهات")} ${esc(sname(x.n))} ${x.a}"><div class="row between"><b class="mtitle">≈ ${L("Mutashabihat of ","متشابهات ")}${esc(sname(x.n))} ${num(x.a)} <span class="small muted">(${num(MUT?.get(id)?.length||0)})</span></b><button class="round" data-r="unsel" aria-label="${L("Close","إغلاق")}">✕</button></div>${similarHTML(x.n,x.a)}</div>`;
  if(keep){const pins=r.mushaf?S.verses.filter(v=>(v.n1===x.n&&v.a1===x.a)||(v.n2===x.n&&v.a2===x.a)):[];
   return`<div class="sheet" id="rsheet" role="group" aria-label="${L("This ayah","هذه الآية")}"><div class="row between"><b>${esc(sname(x.n))} ${x.a} <span class="small muted">· ${L("page ","صفحة ")}${x.p}</span></b><button class="round" data-r="unsel" aria-label="${L("Close","إغلاق")}">✕</button></div><div class="row"><button class="weakbtn" data-weak="${id}" aria-pressed="${!!past}"${dis()}>${past?L("✓ Weak ayah","✓ آية ضعيفة"):L("Mark as weak","علّمها ضعيفة")}</button>${listenLink(x.n,x.a)}${mutBtn(id,r)}${r.cue?`<button data-peek="${id}">${r.peek.has(id)?L("Letters only","الأوائل فقط"):L("Show in full","أظهرها كاملة")}</button>`:""}</div>${past?weakEditHTML(id,past):""}${pins.length?`<div class="links">${pins.map(v=>{const o=v.n1===x.n&&v.a1===x.a?[v.n2,v.a2]:[v.n1,v.a1];return`<button class="linkbtn" data-qgo="${o[0]}:${o[1]}">≈ ${esc(sname(o[0]))} ${o[1]}</button>`}).join("")}</div>`:""}${r.sim===id?similarHTML(x.n,x.a):""}</div>`}
  return`<div class="sheet" id="rsheet" role="group" aria-label="${L("This ayah","هذه الآية")}"><div class="row between"><b>${esc(sname(x.n))} ${x.a}</b><button class="round" data-r="unsel" aria-label="${L("Close","إغلاق")}">✕</button></div>${past?`<p class="small muted">${L(`Stumbled ${past.c} time${past.c>1?"s":""} before`,"تعثرت فيها "+cnt(past.c,TM)+" من قبل")}</p>`:""}<div class="row"><button data-slip="${id}" aria-pressed="${r.slips.has(id)}">${r.slips.has(id)?L("Unmark stumble","ألغِ التعثّر"):L("I stumbled here","تعثّرت هنا")}</button>${listenLink(x.n,x.a)}${mutBtn(id,r)}${r.cue?`<button data-peek="${id}">${r.peek.has(id)?L("Letters only","الأوائل فقط"):L("Show in full","أظهرها كاملة")}</button>`:""}</div>${r.slips.has(id)?`<div class="kinds" role="group" aria-label="${L("What happened","نوع الخطأ")}">${KINDS().map(([k,l])=>`<button data-kind="${k}" data-id="${id}" aria-pressed="${r.slips.get(id)===k}">${l}</button>`).join("")}</div>`:""}${past?weakEditHTML(id,past):""}${r.sim===id?similarHTML(x.n,x.a):""}</div>`}
@@ -2177,7 +2164,7 @@ function weakHTML(){const vws=vwParts(),F=[["all",L("All","الكل")],["vweak",
  const vw=wkF==="all"||wkF==="vweak"?(vws.length?`<section class="panel"><h2>${VWB()} <span class="small muted">${vws.length}</span></h2><p class="small muted">${L("Parts you rated Really weak come round every day, first. Rate one higher after a clean recitation.","الأجزاء التي قيّمتها «ضعيف جدًا» تعود إليك كل يوم أولًا. ارفع تقييمها بعد تسميع متقن.")}</p>${vws.map(({c,v})=>{const p=Math.floor(c.s+1e-6);return`<div class="srow"><div class="row between"><b>${esc(sname(c.n))}</b><span class="small muted">${c.of>1?esc(partLabel(c))+" · ":""}${L("p. ","ص ")}${p}</span></div><p class="small muted">${v.r?L("last recited ","آخر تسميع ")+nice(new Date(v.r+"T12:00")):L("not recited since rating","لم يُسمَّع منذ التقييم")}</p><div class="links"><button class="linkbtn" data-qpage="${p}">${L("In the mushaf","في المصحف")}</button><button class="linkbtn" data-chunkopen="${c.n}:${c.i}">${L("Recite and re-rate","سمّعه وأعد التقييم")}</button></div></div>`}).join("")}</section>`:wkF==="vweak"?`<p class="small muted">${L("Nothing rated Really weak. Rate a part at the end of a recitation, or from a surah's panel.","لا شيء مقيّم «ضعيف جدًا». قيّم الجزء في آخر التسميع أو من لوحة السورة.")}</p>`:""):"";
  return chips+vw+(wkF==="vweak"?"":weakAyatHTML())}
 function weakAyatHTML(){const all=Object.entries(S.slips).filter(([id,v])=>wkOK(id,v)),list=all.sort((a,b)=>a[1].due.localeCompare(b[1].due)||b[1].c-a[1].c).slice(0,20);
- return`<section class="panel"><h2>${wkF==="mut"?L("Weak mutashabihat","المتشابهات الضعيفة"):L("Weak ayat","الآيات الضعيفة")} (${all.length})</h2><p class="small muted">${L("Ayat you mark while reciting come back after 1, 3, 7 and 14 days. Recite one cleanly with “Show ayah” when it is due to move it on; after 14 days it leaves the list.","تعود إليك الآيات التي تحددها أثناء التسميع بعد يوم، ثم 3، ثم 7، ثم 14 يومًا. سمّعها دون خطأ بزر «أظهر الآية» حين يحين موعدها لتنتقل للمرحلة التالية، وبعد 14 يومًا تخرج من القائمة.")}</p>${list.map(([id,v])=>{const[n,a]=id.split(":").map(Number);return`<div class="srow"><div class="row between"><b>${esc(sname(n))} ${a}</b><span class="small muted">${L(v.c+" stumble"+(v.c>1?"s":""),cnt(v.c,ST_))} · ${v.due<=todayStr()?`<b>${L("due today","مستحقة اليوم")}</b>`:L("next "+nice(new Date(v.due+"T12:00")),"القادمة "+nice(new Date(v.due+"T12:00")))}</span></div>${v.r||v.note?`<p class="small muted">${v.r?esc(WHYL(v.r)):""}${v.r&&v.note?" · ":""}${v.note?esc(v.note):""}</p>`:""}<div class="links"><button class="linkbtn" data-practise="${id}">${L("Recite it","سمّعها")}</button><button class="linkbtn" data-qgo="${id}">${L("In the mushaf","في المصحف")}</button><button class="linkbtn" data-weaksim="${id}">${weakOpen===id?L("Hide similar","أخفِ المتشابه"):L("Similar ayat","المتشابه")}</button></div>${weakOpen===id?(Q?similarHTML(n,a):`<p class="small muted">${L("Loading…","جارٍ التحميل…")}</p>`):""}</div>`}).join("")||`<p class="muted small">${L("Nothing here yet.","لا شيء بعد.")}</p>`}</section>`}
+ return`<section class="panel"><h2>${wkF==="mut"?L("Weak mutashabihat","المتشابهات الضعيفة"):L("Weak ayat","الآيات الضعيفة")} (${all.length})</h2><p class="small muted">${L("Ayat you mark while reciting come back after 1, 3, 7 and 14 days. Recite one cleanly with “Show ayah” when it is due to move it on; after 14 days it leaves the list.","تعود إليك الآيات التي تحددها أثناء التسميع بعد يوم، ثم 3، ثم 7، ثم 14 يومًا. سمّعها دون خطأ بزر «أظهر الآية» حين يحين موعدها لتنتقل للمرحلة التالية، وبعد 14 يومًا تخرج من القائمة.")}</p>${list.map(([id,v])=>{const[n,a]=id.split(":").map(Number);return`<div class="srow"><div class="row between"><b>${esc(sname(n))} ${a}</b><span class="small muted">${L(v.c+" stumble"+(v.c>1?"s":""),cnt(v.c,ST_))} · ${v.due<=todayStr()?`<b>${L("due today","مستحقة اليوم")}</b>`:L("next "+nice(new Date(v.due+"T12:00")),"القادمة "+nice(new Date(v.due+"T12:00")))}</span></div>${v.r||v.note?`<p class="small muted">${v.r?esc(WHYL(v.r)):""}${v.r&&v.note?" · ":""}${v.note?esc(v.note):""}</p>`:""}<div class="links"><button class="linkbtn" data-practise="${id}">${L("Recite it","سمّعها")}</button><button class="linkbtn" data-qgo="${id}">${L("In the mushaf","في المصحف")}</button>${hasMut(id)?`<button class="linkbtn" data-weaksim="${id}">${weakOpen===id?L("Hide similar","أخفِ المتشابه"):L("Mutashabihat","المتشابهات")}</button>`:""}</div>${weakOpen===id?(Q?similarHTML(n,a):`<p class="small muted">${L("Loading…","جارٍ التحميل…")}</p>`):""}</div>`}).join("")||`<p class="muted small">${L("Nothing here yet.","لا شيء بعد.")}</p>`}</section>`}
 function weekHTML(){const from=back(6),prev=back(13),sum=(a,b)=>{let p=0,st=0,f=0,m=0,t=0;for(const l of Object.values(S.rec))for(const x of l)if(x.d>=a&&x.d<=b){p+=x.p;st+=x.f+x.m+x.t;f+=x.f;m+=x.m;t+=x.t}return{p,st,f,m,t}};
  const w=sum(from,todayStr()),pw=sum(prev,back(7)),pages=[...Array(7)].reduce((a,_,i)=>a+(S.history[back(i)]?.p||0),0),target=S.settings.pages*7;
  const weak=SURAHS.map(u=>({u,v:rateOf(S.rec["s"+u.n])})).filter(x=>x.v!==null&&x.v>0).sort((a,b)=>b.v-a.v).slice(0,3);
@@ -2273,7 +2260,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 document.addEventListener("input",e=>{if(e.target.id==="jumpq"){jumpQ=e.target.value;$("jumpres").innerHTML=jumpResults(jumpQ)}});
 document.addEventListener("change",e=>{const el=e.target;if(el.dataset.mnote&&ready){const k=el.dataset.mnote,v=el.value.trim().slice(0,200),o={...S.mnotes};if(v)o[k]=v;else delete o[k];S.mnotes=o;save();toast(L("Note saved","حُفظت الملاحظة"),true);return}if(el.dataset.wnote&&ready){const id=el.dataset.wnote,o=S.slips[id];if(o){const v=el.value.trim().slice(0,140),z={...o};if(v)z.note=v;else delete z.note;S.slips={...S.slips,[id]:z};save()}return}
  if(el.id==="rjuz"&&el.value&&reader){openPage(Math.floor(JPOS(+el.value)+1e-6));return}
- if(el.dataset.simmem){S.settings.simMem=el.checked;if(ready)save();reader?drawReader():render();return}if(ready&&el.id==="pathstart"){S.path.start=+el.value;changed();save();render();return}if(ready&&el.id==="pathorder"){const o=parseOrder(el.value);if(o.length){S.path.order=o;S.path.dir="custom"}changed();save();render();return}if(ready&&el.id==="chunkmax"){S.settings.chunkMax=+el.value;CH.clear();changed();save();render();return}if(el.dataset.pref){CH.clear();const k=el.dataset.pref;let v=el.type==="checkbox"?el.checked:el.value;if(k==="font"||k==="rep")v=+v;S.settings[k]=v;if(ready)save();render();return}if(el.id==="audioin"&&el.files.length){const fs=[...el.files];importAudio(fs,S.settings.reciter,$("aonly")?.checked!==false);return}
+ if(ready&&el.id==="pathstart"){S.path.start=+el.value;changed();save();render();return}if(ready&&el.id==="pathorder"){const o=parseOrder(el.value);if(o.length){S.path.order=o;S.path.dir="custom"}changed();save();render();return}if(ready&&el.id==="chunkmax"){S.settings.chunkMax=+el.value;CH.clear();changed();save();render();return}if(el.dataset.pref){CH.clear();const k=el.dataset.pref;let v=el.type==="checkbox"?el.checked:el.value;if(k==="font"||k==="rep")v=+v;S.settings[k]=v;if(ready)save();render();return}if(el.id==="audioin"&&el.files.length){const fs=[...el.files];importAudio(fs,S.settings.reciter,$("aonly")?.checked!==false);return}
  if(el.id==="reciter2"&&RECITERS[el.value]){S.settings.reciter=el.value;if(ready)save();audioMsg="";render()}});
 document.addEventListener("change",e=>{if(e.target.id!=="import")return;const f=e.target.files[0];if(!f)return;const rd=new FileReader();
  rd.onload=()=>{try{const d=JSON.parse(rd.result),c=clean(d);if(!Object.keys(c.marks).length)throw 0;pendingImport=c;backupMsg=""}catch{pendingImport=null;backupMsg=L("That file isn't a planner backup.","هذا الملف ليس نسخة من المخطط.")}render()};rd.readAsText(f)});
@@ -2307,7 +2294,7 @@ document.addEventListener("keydown",e=>{if(!reader&&sheetN&&e.key==="Escape"){sh
 document.addEventListener("keydown",e=>{if(!reader||$("dlg").open)return;if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!e.target.closest?.("input,select,textarea")&&reader.list){e.preventDefault();goPage(pgStep(reader,e.key==="ArrowLeft"?1:-1));return}if(e.key==="Escape"){if(reader.sel!=null){reader.sel=null;reader.sim=null;drawReader()}else{keepSlips();closeReader()}return}
  if((e.key==="Enter"||e.key===" ")&&e.target.dataset?.aya!==undefined){e.preventDefault();ayaTap(e.target)}});
 // tap a revealed ayah to act on it; tap the next hidden one for its first word
-function ayaTap(el){const r=reader,i=+el.dataset.aya;r.stat=false;if(i<r.shown){r.sel=r.sel===i?null:i;const x=r.list[i],xid=x&&x.n+":"+x.a;r.sim=r.sel!=null&&S.settings.mutHL?xid:null;r.mm=!!r.sim;simAll=null;if(r.sim&&!MUT&&Q)loadMut().then(()=>reader===r&&drawReader()).catch(()=>{});drawReader()}else if(i===r.shown){if(S.settings.reveal==="word")nextWord();else if(!r.hint){r.hint=true;drawReader()}}}
+function ayaTap(el){const r=reader,i=+el.dataset.aya;r.stat=false;if(i<r.shown){r.sel=r.sel===i?null:i;const x=r.list[i],xid=x&&x.n+":"+x.a;r.sim=r.sel!=null&&S.settings.mutHL&&hasMut(xid)?xid:null;r.mm=!!r.sim;simAll=null;if(r.sim&&!MUT&&Q)loadMut().then(()=>reader===r&&drawReader()).catch(()=>{});drawReader()}else if(i===r.shown){if(S.settings.reveal==="word")nextWord();else if(!r.hint){r.hint=true;drawReader()}}}
 // word-by-word self-test: each tap shows one more word; the last word completes the ayah
 const wordsIn=x=>x.t.split(" ").length;
 function nextWord(){const r=reader;if(!r||!r.list||r.shown>=r.list.length)return;r.words=(r.words||0)+1;

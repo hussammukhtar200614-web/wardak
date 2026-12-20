@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v39)
+# وردك (Wardak): installable offline hifz planner (v40)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -38,6 +38,18 @@ tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
 
+## What's new in v40
+- **A calmer mutashabihat drawer.** It now opens only for ayat that have entries in `mutashabihat.json`. Tapping any other ayah in mutashabihat mode opens its normal sheet. The drawer no longer has empty-state cards, made-up comparisons or forced placeholders. The ≈ button on an ayah's sheet, and the link in Review → Weak, appear only when that ayah has look-alikes.
+- **One clean card per counterpart.** Each card has:
+  - the reference as a one-tap jump, for example «الأعراف ١٩، ص ١٥٢»;
+  - the verse as one flowing Uthmanic line;
+  - one short reason line when there is something to say, for example «الفرق في كلمة أو كلمتين، منها «و» هنا و«ف» هناك» or «اللفظ نفسه؛ يليها هنا … وهناك …»;
+  - one optional note, «طريقتي للتفريق بينهما».
+
+  The note is saved locally in the same `mnotes` store as before, so existing notes still show.
+- **Plainer highlights.** Only the words that differ are marked, always as whole words, and neighbouring differing words merge into a single mark. The mark is a soft amber tint (`#fef3c7` with a `#b45309` underline; a dimmer amber at night) instead of the indigo boxes.
+- **Removed:** the word-box and sub-row UI, the letter-level pieces, the category badges and rule tags, the side-by-side columns and the "show context" control.
+
 ## What's new in v39
 - **Turning pages in the wird.** The wird is no longer stuck on its own pages. Previous and Next stay enabled at its edges, and so do the side arrows, the ←/→ keys, a swipe, Contents (now in the wird bar too) and Go to page. Going past the wird opens the whole mushaf at the next page, or the next printed spread on wide screens. The wird session waits untouched: what you revealed, your stumbles and hide mode all stay. The «↩ ورد اليوم: ٢٦٤–٢٦٧» pill, or ↩ at the top, brings you back, and the wird's pages carry a «ورد اليوم» badge while you browse. Pages 1 and 604 are the only hard ends.
 - **The page map shows surahs.** Every juz row lists its surahs, for example «الحجر، النحل» or «النبأ … الناس، ٣٧ سورة». A notch on a square marks where a surah starts. A new «حسب الجزء / حسب السورة» switch adds a view with all 114 surahs as status bars. Tapping a square, or hovering one with a mouse, shows the juz, page and each surah on it with its status (مُراجَع / يحتاج مراجعة / يحتاج تثبيت / ضعيف جدًا / حفظ جديد / غير محدد), plus «انتقل إلى الصفحة». A tapped popover stays put while the mouse moves to its button. Really weak pages have their own colour on the map.
@@ -63,7 +75,7 @@ tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub
 - `hunks`: the word diff as `[startA, lenA, startB, lenB]`;
 - `marks`: bit 1 means ayah 1 is coloured in the mushaf, bit 2 means ayah 2 is.
 
-The file is rebuilt from the mushaf text with `node tools/build_mutashabihat.mjs`, so every number comes straight from the printed page. The letter-level marks and tags are worked out in the app from the same text.
+The file is rebuilt from the mushaf text with `node tools/build_mutashabihat.mjs`, so every number comes straight from the printed page. The highlighted words and the one-line reason are worked out in the app from the same text (since v40, whole words only).
 
 ## Credits and sources
 - **Quran text and page layout:** quran-text (quran.ws), KFGQPC Uthmanic Hafs v3.0, CC BY 4.0.
