@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v37)
+# وردك (Wardak): installable offline hifz planner (v38)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -37,6 +37,31 @@ tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v38
+- **One status picker everywhere.** The surah sheet, each juz of a surah, the juz list and the reader's status sheet all share it. It offers five levels in two rows: مُراجَع (Revised), جديد (New), مراجعة (Needs revision), تثبيت (Needs تثبيت) and **ضعيف جدًا (Really weak)**. One tap sets the level, saves it and redraws at once.
+- **Really weak sets two things at once.** The part goes to the تثبيت track, and the really weak level is placed on every part in the range, so it comes back every day and first (see v36). Picking any other level takes "really weak" off and leaves other strength levels alone.
+- **Clearing is never accidental.** «✕ مسح» is separate from the levels. The first tap only arms it, and it shows «تأكيد المسح» for 4 seconds; a second tap marks the surah or juz غير محفوظ (not memorized).
+- **Setup grid on touch screens.** A tap paints exactly one juz or surah, and the grid scrolls with `touch-action: pan-y`. Dragging across cells only paints after you turn on **وضع الرسم (Paint mode)**. With a mouse, dragging still paints. The brushes are مُراجَع · حفظ جديد · يحتاج تثبيت · ضعيف جدًا · غير محفوظ / مسح. Really weak is saved as تثبيت plus the level, and Today's wird starts with it.
+- **Choosing a surah.** The cramped inline scroll box is gone from «أين تحفظ الآن؟», from the revision start point, from the khatmah dialog and from the reader's Go to panel. Each now shows a compact button that opens a search sheet. On phones it is a bottom sheet that respects the safe area. Rows show the surah number, name, ayah count and starting page. Keys: ↓ / ↑ move through the list, Enter picks, and Escape closes and returns focus.
+- **Mutashabihat at the letter level.** When two differing words mostly share their letters, only the letters that differ are marked strongly: وَكُلَا / فَكُلَا marks just و and ف, and a dropped or added letter is marked the same way. Words in uneven stretches are paired by their letters first. Each difference gets a tag: «و ↔ ف», «زيادة حرف», «الكلمة نفسها بصيغة أخرى», «بداية الآية» or «خاتمة الآية». The tags only state what the letters prove, so there are no guesses such as "singular/plural".
+- **Accessibility.** An axe-core WCAG 2.2 AA audit is clean in light and night mode for the picker, the armed Clear, the setup grid, the surah sheet and the comparison card. The armed button's night contrast and the gold quarter-hizb labels on Really weak parts were fixed. Hover effects only apply on devices that can hover, so they no longer stick after a tap.
+
+## Mutashabihat data (`mutashabihat.json`)
+`{v, about, fields, categories, kinds, marks, hunks, pairs}`. Each pair is `[n1, a1, p1, n2, a2, p2, cat, kind, run, hunks, marks]`:
+- surah and ayah numbers, with Madinah page numbers from `mushaf.json`;
+- `cat`: `c` السياق والمعنى (context and meaning), `r` قاعدة ضبط (rule) or `e` بداية ونهاية (opening and ending);
+- `kind`: `same`, `order`, `prefix`, `edge`, `extra`, `swap` or `mixed`;
+- `run`: the longest shared run of words;
+- `hunks`: the word diff as `[startA, lenA, startB, lenB]`;
+- `marks`: bit 1 means ayah 1 is coloured in the mushaf, bit 2 means ayah 2 is.
+
+The file is rebuilt from the mushaf text with `node tools/build_mutashabihat.mjs`, so every number comes straight from the printed page. The letter-level marks and tags are worked out in the app from the same text.
+
+## Credits and sources
+- **Quran text and page layout:** quran-text (quran.ws), KFGQPC Uthmanic Hafs v3.0, CC BY 4.0.
+- **Font:** `hafs.ttf` is the KFGQPC HAFS Uthmanic Script v3.0 by King Fahd Glorious Quran Printing Complex (fonts.qurancomplex.gov.sa). It is bundled unmodified, with its licence and copyright in the font's name table.
+- **Audio, streamed per ayah:** www.everyayah.com, with verses.quran.com, cdn.islamic.network and mirrors.quranicaudio.com as fallbacks. The reciters include الحصري (مرتّل) `Husary_128kbps`, المنشاوي (مرتّل) `Minshawy_Murattal_128kbps` and الشاطري `Abu_Bakr_Ash-Shaatree_128kbps`.
 
 ## What's new in v37
 - **Reciters:** added **الشيخ أبو بكر الشاطري (Abu Bakr Al-Shatri)**. Its audio comes from everyayah.com, with quran.com, islamic.network and the quranicaudio mirror as fallbacks, tried in that order.
