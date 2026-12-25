@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v42)
+# وردك (Wardak): installable offline hifz planner (v55)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -20,13 +20,13 @@ tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub
 
 ## Features
 - **Typography:** the KFGQPC Uthmanic Hafs font keeps the printed 15-line page layout, waqf signs and ۝ ayah-end markers with Arabic-Indic numbers. The script setting offers Uthmani, Simplified (Quranic annotation signs removed, Amiri Quran) and No diacritics (for self-testing).
-- **Arabic and English UI:** full RTL mirroring through `dir="rtl"`. The bottom navigation, cards, progress bars and confidence edges flip; mushaf pages swipe in reading direction.
-- **Daily session:** three cards. **New hifz**, **Recent review (sabqi)** (recent pages plus newly memorized surahs) and **Older revision (manzil)**, grouped as Hardcore, Needs revision and Revised.
+- **Arabic and English UI:** opens in Arabic, with English one tap away. Full RTL mirroring through `dir="rtl"`. The bottom navigation, cards, progress bars and confidence edges flip; mushaf pages swipe in reading direction.
+- **Daily session:** up to five steps, sized by your level or by your own amounts. **New**, **Current hizb**, **Weak parts**, **Recent** and **The rest** (see v48).
 - **Strength levels:** rate any part **Strong (متقن)**, **Medium (متوسط)**, **Weak (ضعيف)** or **Really weak (ضعيف جدًا)**, from the bar at the end of a recitation or from a part's panel. Strong moves the part into the spaced revised queue, Medium into needs revision, and Weak into تثبيت. Really weak also goes into تثبيت, but it comes round every day, first (see v36).
 - **Pace:** Normal, **Light day** (half the revision and half the new pages) or **Catch up** (+15% per missed day, up to 3 days). Missed days never pile up: the plan carries on from where you stopped.
 - **Boundaries:** part cards show mushaf pages, Rub' al-Hizb (۞ H30·2), or both.
-- **Similar verses:** fully local lookup that highlights whole words only, so letters stay connected. Context of ±1–2 ayat, an "only surahs I've memorized" filter, and a watchlist (Review → Watchlist) with both ayat side by side.
-- **Themes:** Light (parchment), **Sepia** (warm paper), **Warm night** (low-light amber on deep brown) and Night. The ☀/◑/☽/☾ button cycles through them; Me → Look has them too.
+- **Similar verses:** fully local lookup that highlights whole words only, so letters stay connected. Context of ±1–2 ayat, an "only surahs I've memorized" filter, and a watchlist (Review → Similar verses) with both ayat side by side.
+- **Themes:** Light (parchment), **Sepia** (warm paper), **Warm night** (low-light amber on deep brown) and Night. The ☀/◑/☽/☾ button cycles through them; Settings → Look and language has them too.
 - **Mushaf page turns:** drag or flick pages (right-to-left), use the ‹ › buttons, or the arrow keys. Only the open page and its neighbours are drawn.
 - **Navigation:** the ⌕ quick jump finds a surah by number or name (Arabic or English, with or without diacritics, hamza or alef forms), "juz 5" / "جزء ٥", or a page number. **Focus mode** (More in the reader) hides everything except the page and controls. JSON export and import are under Me → Backup.
 
@@ -37,6 +37,92 @@ tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v55
+- **Settings is six rows.** Daily amounts, Memorization path, Look and language, Mushaf page, Listening, and Backup and reset. The finish date is in Me.
+- **Rare options are folded away.** Each page shows what you change often; the rest is under **More options**.
+- **Moved:** the khatmah cycle is in Daily amounts, and the quick setup and the reset are with the backup.
+
+## What's new in v54
+- **Today is one list.** The big Start button is gone. The next part is highlighted in the list with **Start** beside it, and the highlight moves down as you finish. Tap any other row to open that part instead.
+- **Two headings.** New and Revision. The line under each surah says why it is there: Current hizb, Weak part, Recent, The rest, or Weak last time. The coloured bar still shows the strength.
+- **Extras behind one row.** Tap **Pace** for a light day, catching up, adding a surah, ticking everything, and how often your older hifz comes round.
+- **Beginners** read one line about the step they are on, in place of a paragraph under every heading.
+
+## What's new in v53
+- **One page map, in Review.** The two maps are now one, called **Your pages**. The colour is how you hold the page and a dot means you stumbled there: in the last 30 days, or on an ayah still marked weak. Tap a juz for its page numbers, then a page for its surahs, how each is held and its stumble history. The switches for 30 days or all time and for juz or surah are gone.
+- **Me fits about one screen.** Your total, the last 5 weeks, one line for this week, then Finish date and Next 7 days. The weekly suggestion still shows when there is one.
+- **Review is in one order.** What is due, your pages, what to work on first, tests, then your lists. **Waiting the longest** moved there from Me.
+
+## What's new in v52
+- **The wird looks like the mushaf.** The page is no longer faded around your part. The title is the surah with your ayat under it, the ayah signs of your part are green, and the bookmark is there too. The ayat start visible, with **Hide** one tap away. Loose weak ayat and saved pairs still fade the rest of the page, so you can find them.
+- **Look-alike ayat come in pairs.** Review, Similar verses shows both ayat, one above the other on a phone and side by side on a wide screen. One line says what kind of difference it is, only the words that matter are tinted, and a small box puts each one's own words next to each other. When two ayat only share a phrase, the phrase is tinted and the box shows what follows it.
+- **No setup needed.** The tab lists the pairs in what you memorized, closest first. Add one to your list to be quizzed on it, or add a pair by hand. The mushaf's look-alike drawer uses the same cards.
+
+## What's new in v51
+- **Arabic is the default language.** A new person starts in Arabic, with an English button at the top of the setup. Saved plans keep their language.
+- **Minutes a day.** Say how long you have and the day fits it. New hifz gives way first but never disappears, then the older hifz comes round more slowly, then the recent hizbs. The current hizb and the weak parts go last. The app says what gave way, and names a safer number of minutes when the older hifz would wait too long.
+- **Your own new amount is kept.** If the day is then too long, Today says by how much and offers to shorten it.
+- **Days off.** Nothing is planned on them, the streak carries over, and the finish date and khatmah count only the days you recite. "Recite anyway" opens the day.
+- **It learns your speed.** The time you spend reciting in the app replaces the first estimates, little by little.
+- **Simpler plan screens.** Daily amounts and the last setup step show minutes and days off. Everything else is behind "More options", and each explanation is one line.
+
+## What's new in v50
+- **Rate each part with one tap.** After reciting a part of today's plan, or ticking it by hand, the app asks how it went: good, some mistakes, or weak. You can skip it or change it until you finish the day. New hifz and the due weak ayat are not rated.
+- **Weak comes back tomorrow**, first in its step, and says why.
+- **Ratings move the status.** Good three times in a row lifts a weak part, twice lifts one that needs revision, and weak twice in a row lowers a part one step. Only that part of a long surah moves. Nothing moves during the day: it happens when you finish, the app lists what changed, and undoing the finish puts it all back. Turn it off with "Update marks from my recitations" in the plan settings.
+- **One suggestion a week**, after seven active days, with its reason and a yes or no: raise new hifz by about 10%, lighten the plan by about 20%, or halve new hifz for a week. If several fit, the most cautious one is shown. It starts with the next session.
+- **Changed:** the Strength button in the reader moved inside the question for parts of today's plan.
+- **Fixed:** a light day with a custom amount halved new hifz twice.
+
+## What's new in v49
+- **Finish date.** Choose what to finish, everything left or up to a surah, and by when. The app shows the pages a day it needs, the days to go, and when you finish at your current amount. Open it from Me or Settings.
+- **Hijri or Gregorian.** Hijri dates follow the Umm al-Qura calendar, and 27 Ramadan is one tap.
+- **When the date is too soon** it says how late you would be and offers three ways out: a later date, a smaller goal, or a higher daily amount with the total including revision. It never suggests more than 5 new pages a day. Every change can be undone.
+- **Honest dates.** They come from walking your real daily portions, which stop at the end of a surah, not from dividing pages by days.
+- **Changed:** with a custom amount of 1½ pages a day or more, a small leftover at the end of a surah (up to a quarter of the day's portion) joins the day before instead of taking a day of its own.
+
+## What's new in v48
+- **A plan that follows your level.** Today is now up to five short steps: **New**, **Current hizb** (what you have learned of it, every day), **Weak parts**, **Recent** (the five hizbs you memorized before this one) and **The rest** (older hifz, in turn). How much of each depends on how much you hold: Beginner, Growing, Established, Advanced or Hafiz. When you reach the next level the app offers it; it never switches by itself.
+- **How it chooses.** Parts that need revision come round about twice as often as revised ones. At most two hardcore surahs are worked on at once. When the setup shows a break of more than a month, or more than a third of your hifz is weak, new hifz is half for the first two weeks.
+- **Portions are named by ayat.** New hifz is measured in lines and stops at the end of an ayah.
+- **Your own amounts.** New hifz and revision each have a suggested amount, ready choices, **¼ hizb** and **Custom**, where you type the pages. The khatmah cycle takes any number of days. Your own amount always wins over the level.
+- **A new setup.** Mark what you know by juz or by surah: both are the same record, so a strong Juz 30 shows its surahs strong. The strength step shows only what you memorized. Select a range, the whole Quran or Juz Amma in a tap or two, or slide sideways across several.
+- **The Mushaf tab** asks whether a status is for what you know of a juz or for the whole juz, when you hold only part of it.
+- **If you already use the app,** your amounts stay as you set them. Choose Suggested under Settings, Daily amounts, to follow your level.
+
+## What's new in v47
+- **A shorter Mushaf tab.** Continue reading, one search box, then your juz. The page total, status counts, weak ayat and similar verses are gone from here, because Me and Review have them.
+- **One search box** finds a surah by name or number, a juz ("juz 5") or a page. It replaces Go to page, the surah search and the Contents button. Contents is still in the reader.
+- **Your juz first.** The list starts where you are memorizing, then what you hold. The rest folds into one row at the end. Surahs work the same way, and one menu shows a single status.
+- **A juz, opened,** lists its surahs with Open, Set status and Save audio. Setting a whole juz now takes one more tap, so it is harder to do by accident.
+- **Moved:** Bookmarks open as a page of their own. Memorization path and splitting are in Settings, under Your plan. "Today's review" is now called "Today's pages".
+- **Fixed:** grey text in the Sepia theme is a little darker, so it is easier to read.
+
+## What's new in v46
+- **Review is for what to fix.** It opens with the weak ayat due today, then your three weakest pages and whether each is getting better or slipping, then the tests. Weak ayat and Similar verses (it was called Watchlist) open as pages of their own. The stumble map moved here from Me.
+- **Me is only your progress.** Total pages with how they are held, this week, the last 5 weeks and the page map. Next 7 days and Waiting the longest open as pages of their own.
+- **Settings have their own page.** The settings button at the top of every tab opens it: Your plan, The app and Your data. Backup, offline and reset are there too. The two audio sections are now one.
+- **Fixed:** "This week" said any recitation counts your stumbles; only one with the ayat hidden does, and it now says so. Deleting saved audio happened on the first tap; it now asks for a second. Me, Review and the page details use the same digits as the other menus in Arabic.
+
+## What's new in v45
+- **Stumble map.** The page map in Me has a new view, **Stumbles**: the more you stumble on a page, the stronger its colour, for the last 30 days or all time. Pages you have not tested are hollow, so they don't look like clean ones. Your three weakest pages are listed under the map.
+- **A page's history.** Tap a page to see your last five tries, whether they are getting better, the ayat you stumble on and the usual kind of mistake. **Test this page** opens it with the ayat hidden and brings you back.
+- **Easier to tap.** Tap a juz, in either view, to open its pages as large numbered squares.
+- **What counts.** A page counts as tested when you recite a good part of it (40% or more) with the ayat hidden. A stumble you mark while the text is showing is counted too, but not as a try. The history starts with this version; weak ayat you already had appear under All time. It is saved in your backup.
+
+## What's new in v44
+- **Backup reminder.** Your record lives only on your device, so Today now reminds you when you have never saved a copy, or when the last one is 14 days old and something has changed since. "Remind me in a week" puts it off. Me, under Backup, shows when you last saved.
+- **The screen stays on** while the reader is open or a recitation plays. After 10 minutes without a touch (30 while listening in the reader) the phone may sleep as usual. You can turn this off in Me, under Mushaf page. It needs a browser that supports it; elsewhere the setting doesn't show.
+- **Hide for new hifz.** Today's new page now has a **Hide** button, with the same tools as the mushaf: show the next word, ayah or page, or hide it all again. Nothing is scored, so you can repeat it as often as you like. It also works on a part you have not memorized yet and on similar pairs.
+
+## What's new in v43
+- **The mushaf page fits the screen.** Its 15 lines share the space between the top and bottom bars, on every phone size, so nothing is hidden behind the bar and there is nothing to scroll. It makes room for the player too. Larger text sizes and the other scripts still scroll.
+- **Ayat start visible.** A recitation now opens with the text showing. **Hide** covers it when you want to test yourself. To always start covered, turn on "Start each recitation with the ayat hidden" in Me, under Mushaf page. The tests in Review still start covered.
+- **Finishing a visible recitation** ticks the part and moves its due weak ayat to their next date. It does not change a surah's status by itself, because the app can't tell whether you were reading or reciting.
+- **No more shake.** Strength is now one button that opens over the page, so the bar and the text stay still. Ticking a row on Today no longer changes its height.
+- **Rating a part keeps its tick.** Rating a part of today's session Strong, Weak or Really weak used to move it to another group and lose its tick. The new level now counts from the next session.
+- **Undo works inside the reader.** Messages used to be hidden behind it.
 
 ## What's new in v42
 - **A much shorter Today.** Each surah has one row with its status, pages, Recite and a tick. A surah with several parts folds into its row: tap it to see each part. A bar along the top shows the whole day, one segment per part, filled as you go.
