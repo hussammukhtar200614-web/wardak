@@ -64,10 +64,9 @@ input[type=number]{width:84px}
 .panel{display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}.between{justify-content:space-between}
 .stack{display:flex;flex-direction:column;gap:12px}
-.brand{display:flex;gap:10px;align-items:center}.brand>div{min-width:0;flex:1}.logo{width:32px;height:32px;flex:none;border-radius:8px}
+.brand{display:flex;gap:10px;align-items:center}.brand>div{min-width:0;flex:1}
 .brand #save{font-size:12px}
 .brand>.prefs{display:flex;gap:6px;flex:none}.prefs button{width:40px;height:40px;min-height:0;padding:0;border-radius:50%;font-size:16px;line-height:1;display:grid;place-items:center}
-.chip{display:inline-block;margin-top:2px;background:var(--surface);border-radius:99px;padding:0 10px;font-size:12px;font-weight:600;color:var(--accent)}
 .masthead{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .masthead h2{font-size:30px;line-height:1.15;order:-1}.masthead .ar{font-size:17px;color:var(--muted)}
 :root[lang=ar] .masthead .ar{font-size:30px;font-weight:700;color:var(--fg);line-height:1.3}
@@ -87,13 +86,7 @@ input[type=checkbox]{appearance:none;-webkit-appearance:none;width:30px;height:3
 input[type=checkbox]:checked{background:var(--fill);border-color:var(--fill);color:var(--on)}input[type=checkbox]:checked::after{content:"✓";font-size:18px;font-weight:700}
 /* revision rows */
 .track h2{display:flex;align-items:center;font-size:18px}.track .how{margin:2px 0 4px}
-.item{display:grid;grid-template-columns:40px minmax(0,1fr) auto 30px;gap:2px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
-.badge{width:40px;height:40px;border-radius:11px;background:var(--surface);display:grid;place-items:center;font-family:var(--ar);font-weight:700;color:var(--accent);box-shadow:var(--shadow)}
 .what{min-width:0}.what label{display:flex;flex-direction:column;cursor:pointer}.what .nm{font-size:20px;font-weight:600;line-height:1.35}
-.item>.dot{margin:0}
-.item .foot{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
-.item select{font-size:13px;min-height:34px;padding:2px 8px}
-.item.on .what,.item.on .badge{opacity:.45}
 .name{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;font-weight:600}.name .ar{font-size:20px}
 .num{color:var(--muted);font-weight:400;font-variant-numeric:tabular-nums}
 .links{display:flex;gap:4px 14px;flex-wrap:wrap;font-size:14px;align-items:center}.links a,.linkbtn{color:var(--accent)}
@@ -193,13 +186,12 @@ button.listen{display:inline-flex;align-items:center;min-height:44px;padding:8px
 .sim{display:flex;flex-direction:column;gap:10px;background:var(--bg);border-radius:12px;padding:10px}.sim .ayt{font-family:var(--q);font-size:20px;line-height:2;margin:0}.sim mark{background:none;color:var(--accent);border-bottom:2px solid var(--gold)}
 .credit{margin-top:8px;text-align:center}
 @media (max-width:400px){.pagecard{height:220px}.what .nm{font-size:19px}}
-
 /* clean pass: flat white surfaces, hairlines instead of shadows, more air */
 :root{--bg:#f6f6f4;--bg2:#f6f6f4;--surface:#fff;--paper:#fffefb;--line:#e7e6e1;--shadow:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]):not([data-mode="light"]):not([data-mode="sepia"]){--bg:#0f1012;--bg2:#0f1012;--surface:#17181b;--paper:#141414;--line:#25262a}}
 :root[data-theme="dark"]:not([data-mode="light"]),:root[data-mode="dark"]{--bg:#0f1012;--bg2:#0f1012;--surface:#17181b;--paper:#141414;--line:#25262a}
 main{gap:22px;padding-block:18px 112px}
-.brand #save{display:none}.brand .logo{width:28px;height:28px}.brand h1{font-size:15px;color:var(--muted);font-weight:500}
+.brand #save{display:none}.brand h1{font-size:15px;color:var(--muted);font-weight:500}
 .prefs button{background:transparent;border:1px solid var(--line)}
 .masthead h2{font-size:34px;letter-spacing:-.02em}
 .pagecard{box-shadow:none;border:1px solid var(--line);height:220px}
@@ -207,8 +199,6 @@ button{box-shadow:none}
 .chips button{background:var(--surface);border:1px solid var(--line)}.chips .hot{border-color:var(--fill)}
 .track{margin-top:4px}.track h2{font-size:15px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.04em}:root[lang=ar] .track h2{text-transform:none;letter-spacing:0}
 .track>.row{padding-bottom:4px}
-.item{border-bottom:1px solid var(--line);padding:14px 0}.badge{box-shadow:none;background:var(--bg);border:1px solid var(--line)}
-.item .foot .links a{display:none}
 details.panel,.tiles>div,.marks,input[type=search]{box-shadow:none;border:1px solid var(--line)}
 .page{box-shadow:none;border:1px solid var(--line);border-radius:12px}
 .pbar,.rfoot{background:var(--bg)}.rfoot{border-top:1px solid var(--line)}
@@ -216,7 +206,6 @@ details.panel,.tiles>div,.marks,input[type=search]{box-shadow:none;border:1px so
 .pbox a.listen,.pbox button.listen{box-shadow:none;border:1px solid var(--line)}
 .credit{opacity:.7;font-size:12px}
 nav{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-
 #sheet{position:fixed;inset:0;z-index:15}.scrim{position:absolute;inset:0;background:var(--scrim)}
 .bsheet{position:absolute;left:0;right:0;bottom:0;max-width:640px;margin:0 auto;max-height:86svh;overflow:auto;background:var(--surface);border-radius:20px 20px 0 0;padding:10px max(18px,env(safe-area-inset-right,0px)) calc(22px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:14px}
 .grab{width:40px;height:4px;border-radius:2px;background:var(--line);align-self:center}
@@ -234,7 +223,6 @@ button.what{all:unset;cursor:pointer;display:flex;flex-direction:column;min-widt
 input[type=range]{width:100%;accent-color:var(--fill)}
 .hidemode .aya.hid .bl{filter:none;opacity:0}.noweak .aya.weak{text-decoration:none}.notwin .aya.twin{background-image:none}
 details.panel>summary{font-size:16px}
-
 /* ===== Ink & Paper with soft tactile cards ===== */
 :root{--bg:#f3ede1;--bg2:#efe8da;--surface:#fbf7ee;--paper:#fffbf2;--fg:#1d2522;--muted:#6a6355;--line:#e2d7c2;--gold:#a8874a;--gold-soft:#f1e6cc;
  --fill:#1f5d4c;--accent:#1f5d4c;--on:#fffdf6;--slip:#f6dfd3;--solid:#3f8a5e;--need:#c08a1e;--hard:#b4472f;--new:#3a6ea8;--none:#e3dac8;
@@ -255,10 +243,7 @@ h3{margin:0;font-family:var(--display);font-weight:600;font-size:20px;line-heigh
 .card{padding:18px}
 .pagecard{background:var(--paper);height:228px}
 .track{padding:6px 16px 4px}.track h2{font-family:var(--ui);font-size:12.5px;letter-spacing:.08em;padding-top:10px}
-.item{padding:14px 0;border-bottom:1px solid var(--line)}.track .item:last-child{border-bottom:0}
-.item .nm{font-family:var(--ar);font-size:22px;font-weight:700}
 .part{display:inline-block;font-size:12.5px;font-weight:600;color:var(--accent);background:color-mix(in srgb,var(--fill) 10%,transparent);border-radius:99px;padding:1px 9px;margin:2px 0;width:max-content;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.badge{border-radius:14px;background:var(--paper);border:1px solid var(--line);font-family:var(--ar)}
 input[type=checkbox]{width:32px;height:32px;border-radius:10px}
 button{border-radius:14px;min-height:48px}button.primary{min-height:54px;border-radius:16px;box-shadow:0 6px 16px -8px color-mix(in srgb,var(--fill) 70%,transparent)}
 .chips button,.tests button,.juzgrid button{min-height:48px}
@@ -282,24 +267,11 @@ button{border-radius:14px;min-height:48px}button.primary{min-height:54px;border-
 .page{background:var(--paper);border-radius:14px;box-shadow:var(--card-shadow)}
 nav{border-top:1px solid var(--line)}nav button{min-height:60px}
 .mk{border-radius:99px}
-@media (prefers-reduced-motion:no-preference){.card,.tests button,.ck,.item{transition:transform .12s ease}.tests button:active,.ck:active,.card:active{transform:scale(.985)}}
-
-.session{padding:14px 16px 10px;display:flex;flex-direction:column;gap:2px}
-.shead{display:flex;gap:12px;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:4px}.shead>div{flex:1;min-width:0}
-.snum{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:17px;background:var(--fill);color:var(--on)}
-.term{font-family:var(--ar);font-size:.8em;color:var(--gold);font-weight:700}
+@media (prefers-reduced-motion:no-preference){.card,.tests button,.ck{transition:transform .12s ease}.tests button:active,.ck:active,.card:active{transform:scale(.985)}}
 .pill.prog{background:color-mix(in srgb,var(--new) 15%,transparent);color:var(--new)}.pill.due{background:color-mix(in srgb,var(--need) 16%,transparent);color:var(--need)}
-.session.hifz .pagecard{margin-top:6px}
-.sublabel{font-size:12.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:10px 0 0;display:flex;align-items:center}:root[lang=ar] .sublabel{text-transform:none;letter-spacing:0}
-.recentrow .go{font-weight:600;color:var(--accent);font-size:14px}
-.item.cf-solid{box-shadow:inset 3px 0 0 var(--solid)}.item.cf-shaky{box-shadow:inset 3px 0 0 var(--need)}.item.cf-review{box-shadow:inset 3px 0 0 var(--hard)}
-:root[dir=rtl] .item.cf-solid{box-shadow:inset -3px 0 0 var(--solid)}:root[dir=rtl] .item.cf-shaky{box-shadow:inset -3px 0 0 var(--need)}:root[dir=rtl] .item.cf-review{box-shadow:inset -3px 0 0 var(--hard)}
-.item[class*=cf-]{padding-inline-start:10px}
 .ck.cf-solid{border-bottom:3px solid var(--solid)}.ck.cf-shaky{border-bottom:3px solid var(--need)}.ck.cf-review{border-bottom:3px solid var(--hard)}.ck .rubl{color:var(--gold)}
 .seg3.conf button[aria-pressed=true]{color:var(--on);background:var(--fill)}
 .rfoot{flex-wrap:wrap}.rfoot .seg3.conf{flex:1 1 100%;max-width:640px}
-.pace{margin-top:-6px}
-
 .sim .ayt{font-family:"KFGQPC Hafs","Amiri Quran",serif;line-height:2.1}.ayt.ctx{opacity:.6}.ayt.mine{font-size:18px;opacity:.85}
 .wl .ayt{font-family:"KFGQPC Hafs","Amiri Quran",serif;font-size:22px;line-height:2.1;margin:0}
 .lines.alt{font-family:"Amiri Quran","KFGQPC Hafs",serif}.lines.alt .ln{line-height:2.2}
@@ -314,18 +286,14 @@ nav{border-top:1px solid var(--line)}nav button{min-height:60px}
 #reader.focus .rbody{padding-top:2px}
 .pbar [data-r=focus][aria-pressed=true]{background:var(--fill);color:var(--on)}
 nav button svg,.go,.pgnav{unicode-bidi:isolate}
-
 /* ===== وردك (Wardak) ===== */
 /* Sepia / warm paper: a third reading mode between parchment light and night */
 :root[data-mode="sepia"]{color-scheme:light;--bg:#ecdfc6;--bg2:#e6d7bb;--surface:#f5ead3;--paper:#f7ebd1;--fg:#3a2e20;--muted:#76644c;--line:#d9c6a2;--gold:#946f2f;--gold-soft:#eadab4;
  --slip:#efcdb8;--none:#dccaa6;--half2:rgba(120,80,20,.05);--card-shadow:0 1px 0 rgba(255,250,235,.6) inset,0 1px 2px rgba(90,60,20,.08),0 8px 22px -12px rgba(90,60,20,.32)}
 /* brand */
-.brand{gap:12px}.brand .logo{width:38px;height:38px;border-radius:11px}
+.brand{gap:12px}
 .brand h1#title{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font:inherit;color:var(--fg);line-height:1.1}
 .wm{font-family:"Amiri","Noto Naskh Arabic",serif;font-weight:700;font-size:30px;line-height:1;color:var(--accent);letter-spacing:0}
-.wm-sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-family:var(--ui);font-size:11.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--gold)}
-:root[lang=ar] .wm-sub{text-transform:none;letter-spacing:0;font-size:13px}
-.brand .chip{margin-top:4px}
 /* touch targets: 44px or more for everything you tap */
 .prefs button,.round{width:44px;height:44px}
 .marks button,.kinds button,button.recite,.pbox a.listen,.pbox button.listen,#netbar button,.juzgrid button,.reps button{min-height:44px}
@@ -334,7 +302,6 @@ nav button svg,.go,.pgnav{unicode-bidi:isolate}
 input[type=range]{min-height:44px}
 .rfoot .seg3.conf{order:-1}
 .reps button{min-width:40px}
-.item{grid-template-columns:40px minmax(0,1fr) auto 44px}
 .hit{display:grid;place-items:center;width:44px;height:44px;cursor:pointer;margin:-6px 0}
 /* reader: no pull-to-refresh or rubber-band behind the page; bars sit above the measured footer */
 html.reading,html.reading body{overflow:hidden;overscroll-behavior:none}
@@ -350,37 +317,18 @@ html.reading,html.reading body{overflow:hidden;overscroll-behavior:none}
 .pagecard{contain:layout style paint;content-visibility:auto;contain-intrinsic-size:auto 228px}
 .jz{content-visibility:auto;contain-intrinsic-size:auto 420px}
 /* daily session at a glance */
-.glance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.gl{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:start;min-height:84px;padding:10px 12px 12px;border:1px solid var(--line);background:var(--surface);border-radius:16px;box-shadow:var(--card-shadow);overflow:hidden;font-weight:400}
-.gl .gl-t{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;text-transform:uppercase;display:flex;align-items:center;gap:6px}
-:root[lang=ar] .gl .gl-t{text-transform:none;letter-spacing:0;font-size:13px}
-.gl .gl-n{width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-size:11px;background:var(--fill);color:var(--on);font-weight:700}
-.gl b{font-family:var(--display);font-size:21px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:root[lang=ar] .gl b{font-family:var(--ar);font-weight:700;font-size:19px}
-.gl .gl-s{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.gl::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(to right,var(--fill) var(--p,0%),transparent var(--p,0%))}
-:root[dir=rtl] .gl::after{background:linear-gradient(to left,var(--fill) var(--p,0%),transparent var(--p,0%))}
-.gl.ok{background:color-mix(in srgb,var(--solid) 9%,var(--surface));border-color:color-mix(in srgb,var(--solid) 30%,var(--line))}.gl.ok .gl-n{background:var(--solid)}.gl.ok::after{background:var(--solid)}
-.gl.off{opacity:.55;box-shadow:none}
-.session{scroll-margin-top:calc(12px + env(safe-area-inset-top,0px))}
-.session.done .shead{border-bottom-color:color-mix(in srgb,var(--solid) 35%,var(--line))}.session.done .snum{background:var(--solid)}
-@media (prefers-reduced-motion:no-preference){.gl{transition:transform .12s ease}.gl:active{transform:scale(.97)}}
 @media (prefers-reduced-motion:reduce){.ptrack,.pages,.rbody>.tip,.pbox,.credit,.pgnav{transition:none!important}}
 /* small phones, 360 to 430px wide */
 @media (max-width:430px){
  body{padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px))}
  main{gap:14px;padding-block:10px 116px}
  .masthead h2{font-size:34px}:root[lang=ar] .masthead h2{font-size:31px}
- .card{padding:14px}.session{padding:12px 12px 8px}.track{padding:4px 12px}
- .shead{gap:10px}.item{gap:2px 10px;padding:12px 0}.item .nm{font-size:20px}
- .badge{width:36px;height:36px;border-radius:12px}.item{grid-template-columns:36px minmax(0,1fr) auto 44px}
+ .card{padding:14px}.track{padding:4px 12px}
  .pagecard{height:206px;padding:12px 14px}.over{padding:56px 14px 12px}.over b{font-size:20px}
  .tiles{gap:8px}.tiles b{font-size:24px}
- .gl{min-height:78px;padding:9px 10px 11px}.gl b{font-size:19px}
  .rbody{padding-inline:6px}.page{padding:10px 10px 8px}
  .wm{font-size:28px}
 }
-
 /* ===== v28: one hue family, tinted shadows, one-line buttons, motion ===== */
 /* every neutral, shadow and highlight leans toward the emerald/parchment family (rule 4, 16) */
 :root{--sh-1:rgba(74,52,14,.10);--sh-2:rgba(74,52,14,.16);--scrim:rgba(36,30,18,.42);--half2:rgba(31,93,76,.045)}
@@ -389,11 +337,11 @@ html.reading,html.reading body{overflow:hidden;overscroll-behavior:none}
 :root[data-mode="dark"]{--sh-1:rgba(2,10,6,.45);--sh-2:rgba(2,10,6,.6);--scrim:rgba(4,10,7,.6);--half2:rgba(120,196,166,.05)}
 /* buttons keep their label on one line (rule 5); content cards that are buttons may wrap */
 button{white-space:nowrap}
-.obopt,.pagecard,.what,.cont,.gl,.jr,.srow,.duebar,.stchips button,.startcta,.marks.m5 button,.tests button{white-space:normal}
+.obopt,.pagecard,.what,.cont,.jr,.srow,.duebar,.stchips button,.marks.m5 button,.tests button{white-space:normal}
 .marks.m5 button{overflow:hidden;text-overflow:ellipsis}
 .seg3 button,.rfoot button,.acts button,.chips button{overflow:hidden;text-overflow:ellipsis}
 /* numbers that are identifiers read unambiguously (rule 7) */
-input[type=number],.pcode,code,kbd,.gl b,.stchips b{font-variant-numeric:tabular-nums slashed-zero}
+input[type=number],.pcode,code,kbd,.stchips b{font-variant-numeric:tabular-nums slashed-zero}
 code,kbd{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 /* quotes hang outside the text edge where supported (rule 17) */
 blockquote,q,.quote{hanging-punctuation:first last}
@@ -405,17 +353,11 @@ html,body{overflow-x:clip}
 /* smooth in-page scrolling, unless motion is reduced */
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}#reader{scroll-behavior:smooth}}
 /* magnetic buttons: settle back softly, follow the pointer quickly; GPU-composited translate only (rule 3) */
-.primary,.mp-pp,.cont,.gl,.obopt{transition:translate .45s cubic-bezier(.2,.8,.2,1),background-color .2s ease,border-color .2s ease,box-shadow .2s ease;will-change:translate}
+.primary,.mp-pp,.cont,.obopt{transition:translate .45s cubic-bezier(.2,.8,.2,1),background-color .2s ease,border-color .2s ease,box-shadow .2s ease;will-change:translate}
 .mag{transition:translate .12s ease-out,background-color .2s ease,border-color .2s ease,box-shadow .2s ease}
-@media (prefers-reduced-motion:reduce){.primary,.mp-pp,.cont,.gl,.obopt,.mag{transition:none;translate:none!important}}
+@media (prefers-reduced-motion:reduce){.primary,.mp-pp,.cont,.obopt,.mag{transition:none;translate:none!important}}
 /* the start button on Today */
-.startcta{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;min-height:64px;padding:10px 16px;border-radius:18px;box-shadow:0 10px 24px -14px color-mix(in srgb,var(--fill) 80%,transparent)}
-.startcta span{font-size:17px;font-weight:700}.startcta small{font-size:13px;font-weight:500;opacity:.88;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.gl.hot{border-color:color-mix(in srgb,var(--hard) 55%,var(--line));background:color-mix(in srgb,var(--hard) 7%,var(--surface))}
-.gl.hot .gl-s{color:var(--hard);font-weight:600}
-.gl-static{cursor:default}
 .mp-chip.on{background:var(--fill);color:var(--on);border-color:var(--fill)}
-
 /* ===== v27: statuses ===== */
 .marks.m5,.stchips{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.4fr) minmax(0,.85fr) minmax(0,1fr)}
 .marks.m5 button{font-size:12.5px;line-height:1.15;min-height:44px;padding:2px;white-space:normal}
@@ -438,13 +380,12 @@ details.jz>summary .jzbar{grid-area:b;height:5px;background:none}
 details.psec>summary{min-height:44px;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}.psec .stbar{max-width:140px}
 button.pt{background:none;border:0;box-shadow:none;padding:0 4px;min-height:44px;color:inherit;font:inherit;border-radius:12px}
 button.pt small{display:inline-flex;align-items:center;justify-content:center;gap:2px}button.pt small .dot{width:8px;height:8px;margin-inline:4px 2px}
-
 /* ===== v26 ===== */
 /* one Quranic face for everything that is Quran or a surah name: KFGQPC Hafs, then Amiri Quran */
 :root{--q:"KFGQPC Hafs","Amiri Quran",serif}
-.lines,.bs,.mini,.frame,.ln.frame,.ln.bsl,.ph-head,.ph-foot,.nm,.item .nm,.bsheet .big,.badge,.ayt,.sim .ayt,.wl .ayt,.obnow b.q{font-family:var(--q);font-feature-settings:"kern" 1,"liga" 1,"rlig" 1,"calt" 1;font-kerning:normal;text-rendering:optimizeLegibility}
+.lines,.bs,.mini,.frame,.ln.frame,.ln.bsl,.ph-head,.ph-foot,.nm,.bsheet .big,.ayt,.sim .ayt,.wl .ayt,.obnow b.q{font-family:var(--q);font-feature-settings:"kern" 1,"liga" 1,"rlig" 1,"calt" 1;font-kerning:normal;text-rendering:optimizeLegibility}
 .lines.alt{font-family:"Amiri Quran","KFGQPC Hafs",serif}
-.nm,.item .nm,.bsheet .big{line-height:1.9}.ph-head,.ph-foot,.frame{line-height:2}.badge{line-height:1}
+.nm,.bsheet .big{line-height:1.9}.ph-head,.ph-foot,.frame{line-height:2}
 .qerr{font-size:13px;margin-top:8px}
 /* mini audio player: above the nav bar, or above the reader's footer */
 #mplayer{position:fixed;left:0;right:0;bottom:var(--navh,69px);z-index:25;max-width:640px;margin:0 auto;padding:0 max(8px,env(safe-area-inset-right,0px)) 6px max(8px,env(safe-area-inset-left,0px));pointer-events:none}
@@ -557,7 +498,7 @@ details.jz[open] .jzh::before{transform:rotate(90deg)}:root[dir=rtl] details.jz[
 .jz{contain-intrinsic-size:auto 64px}
 .srow{content-visibility:auto;contain-intrinsic-size:auto 72px}
 .bmrow b{font-weight:600}
-@media (max-width:370px){.glance{gap:6px}.gl{padding:8px}.gl .gl-t{font-size:11px}.gl b{font-size:17px}.seg3 button{font-size:13px;padding:4px 2px}}
+@media (max-width:370px){.seg3 button{font-size:13px;padding:4px 2px}}
 /* v33: weak ayat, hide mode, review queue, warm night */
 .aya.weak{text-decoration:underline 1.5px dotted color-mix(in srgb,var(--hard) 62%,transparent);text-underline-offset:12px}
 .aya.flash{animation:ayaflash 2.8s ease-out}
@@ -578,7 +519,6 @@ details.jz[open] .jzh::before{transform:rotate(90deg)}:root[dir=rtl] details.jz[
 .gopanel{margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .gopanel .row.nowrap{flex-wrap:nowrap}.gopanel input{width:7.5em;min-width:0}.gopanel select{flex:1;min-width:0}
 .gopanel .spl{max-height:150px}
-.qbtn{white-space:nowrap}
 .qn{display:inline-grid;place-items:center;min-width:1.6em;height:1.6em;padding:0 .4em;border-radius:99px;background:var(--hard);color:#fff;font-size:12px;font-weight:700;line-height:1}
 .qcard{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:start;padding:12px 16px;border:1px solid var(--line);border-radius:16px;white-space:normal}
 .qcard>span:first-child{display:flex;flex-direction:column;gap:2px}
@@ -604,7 +544,7 @@ details.jz[open] .jzh::before{transform:rotate(90deg)}:root[dir=rtl] details.jz[
 .rfoot .rnb:disabled{opacity:.35}
 .rnb .wide{display:none}
 @media (min-width:1024px){.rfoot.mf,.rfoot.mbar{flex-direction:row;justify-content:center;gap:28px}.rnav{width:auto;max-width:none;gap:8px}.rnc{flex:none;min-width:7.5em}.rnb .wide{display:inline}}
-@media (max-width:360px){.rfoot .rnb .lbl{display:none}.rfoot .rnb{padding-inline:9px}.rfoot .rnb:not(.wpill){min-width:40px;justify-content:center}.rfoot .rnb.pg{min-width:42px}.rfoot .rnb.keep{padding-inline:7px}.wpill .wl{display:none}}
+@media (max-width:360px){.rfoot .rnb .lbl{display:none}.rfoot .rnb{padding-inline:9px}.rfoot .rnb:not(.wpill){min-width:40px;justify-content:center}.rfoot .rnb.pg{min-width:42px}.wpill .wl{display:none}}
 .sidenav{display:none}
 @media (min-width:1024px) and (orientation:landscape){#reader.mf .sidenav{display:grid;place-items:center;position:fixed;z-index:4;top:calc(50% + (60px - var(--rf,78px)) / 2 - 28px);width:56px;height:56px;padding:0;border-radius:50%;background:var(--surface);border:1px solid var(--line);color:var(--accent);box-shadow:0 2px 10px var(--sh-1)}
  #reader.mf .sidenav svg{width:26px;height:26px}#reader.mf .sidenav.prev{right:max(20px,env(safe-area-inset-right,0px))}#reader.mf .sidenav.next{left:max(20px,env(safe-area-inset-left,0px))}#reader.mf .sidenav:disabled{opacity:.3}
@@ -628,13 +568,6 @@ details.jz[open] .jzh::before{transform:rotate(90deg)}:root[dir=rtl] details.jz[
 .aya.twin{background-image:none}
 .aya.twin:not(.sel):not(.slip):not(.flash):not(.playing){background-color:color-mix(in srgb,var(--mut-soft) 62%,transparent);border-radius:6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .rbody.notwin .aya.twin:not(.sel):not(.slip):not(.flash):not(.playing){background-color:transparent}
-.round.mtog{font-size:20px;font-weight:600}
-.round.mtog[aria-pressed="true"]{color:var(--mut);background:var(--mut-soft);outline:1.5px solid color-mix(in srgb,var(--mut) 40%,transparent)}
-
-
-
-
-
 .sheet{container:sheet/inline-size}
 .sheet:has(.mcard){max-width:920px}
 .sheet .row button.mbtn{color:var(--mut);background:var(--mut-soft);border-color:color-mix(in srgb,var(--mut) 30%,transparent);white-space:nowrap}
@@ -643,21 +576,11 @@ details.jz[open] .jzh::before{transform:rotate(90deg)}:root[dir=rtl] details.jz[
 .mtitle{color:var(--mut)}
 .mcard{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--mut) 20%,var(--line));border-inline-start:3px solid var(--mut);border-radius:12px;background:var(--bg)}
 .mhead{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
-
-
-
-
-
-
 @container sheet (min-width:600px){}
-
-
 .mnote{display:flex;flex-direction:column;gap:4px}
 .linkbtn.mgo{color:var(--mut);font-weight:600}
 /* v35: the Wird reader uses the mushaf's bottom bar (letters · previous · page · next · similar ayat) */
 .rnb.hide{display:none}
-.rfoot .rnb.keep .lbl,.rfoot .rnb.keep{display:inline-flex}
-.rfoot .rnb.msim span[aria-hidden]{font-size:18px;font-weight:700;color:var(--mut)}
 .rfoot .rnb[aria-pressed="true"]{background:var(--gold-soft);outline:1.5px solid var(--gold)}
 .rfoot.wird .racts{flex-wrap:wrap}
 .rfoot.wird .racts .primary{flex:1 1 auto;min-width:110px;max-width:300px}
@@ -694,7 +617,6 @@ details.jz[open] .jzh::before{transform:rotate(90deg)}:root[dir=rtl] details.jz[
 .wdb{display:inline-flex;align-items:center;padding:0 9px;border-radius:99px;font-size:12px;line-height:1.6;color:var(--accent);background:color-mix(in srgb,var(--fill) 12%,transparent);white-space:nowrap}
 .rnb.wpill{white-space:nowrap;color:var(--accent);border:1px solid color-mix(in srgb,var(--fill) 45%,var(--line));background:color-mix(in srgb,var(--fill) 9%,var(--surface));border-radius:99px;padding-inline:12px;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .rnb.wpill span{overflow:hidden;text-overflow:ellipsis}
-.rnb.msim[aria-pressed=true],.round.mtog[aria-pressed=true]{background:var(--mut-soft);color:var(--mut);border-color:var(--mut)}
 .msheet .sim.mut{margin-top:4px}
 .mempty{padding:10px 0}
 .maphead{gap:10px;flex-wrap:wrap;margin-bottom:10px}.maphead h2{margin:0}.maphead .seg2{min-width:0;width:auto}.maphead .seg2 button{white-space:nowrap;padding-inline:12px}
@@ -726,8 +648,6 @@ input.mnote{display:block;width:100%;min-height:40px;font-size:14px;border-radiu
 .msheet .mtitle{font-weight:700}
 .vwb{display:inline-flex;align-items:center;gap:4px;padding:1px 9px;border-radius:99px;font-size:12px;font-weight:600;line-height:1.6;color:var(--vw);background:var(--vw-soft);white-space:nowrap;font-family:var(--ar,inherit)}
 .ph-head .vwb{font-size:11px;padding:0 8px}
-.item.cf-vweak{box-shadow:inset 4px 0 0 var(--vw)}:root[dir=rtl] .item.cf-vweak{box-shadow:inset -4px 0 0 var(--vw)}
-.item .vwb{margin-inline-start:6px;vertical-align:middle}
 .ck.cf-vweak{border-bottom:3px solid var(--vw);background:color-mix(in srgb,var(--vw-soft) 70%,var(--surface))}.ck.cf-vweak .rubl{color:var(--vw)}
 .seg3.conf{grid-template-columns:repeat(4,minmax(0,1fr))}
 .seg3.conf button{white-space:nowrap}
@@ -736,16 +656,46 @@ input.mnote{display:block;width:100%;min-height:40px;font-size:14px;border-radiu
 .chips.wkf{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
 .chips.wkf button{white-space:nowrap}
 .chips.wkf button[aria-pressed=true]{background:var(--fill);color:var(--on)}
+
+/* v42: one-line header, today as a rail and one row per surah */
+.brand{gap:4px;min-height:44px;margin-block:-4px -8px}.brand h1#title{flex:1}.prefs #langbtn{width:auto;padding:0 14px;border-radius:12px;font-size:15px}.prefs button:not(#langbtn){background:none;box-shadow:none;border:0;color:var(--fg)}
+.brand>.prefs{gap:0;margin-inline-end:-10px}
+.dl{display:flex;justify-content:space-between;align-items:baseline;gap:12px;width:100%}.dhead{align-items:stretch}.dcount{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rail{display:flex;gap:3px;height:22px;align-items:center;margin-block:-4px}.rail.tight{gap:1.5px}
+.rail i{flex:1 1 0;min-width:2px;height:12px;border-radius:3px;background:color-mix(in srgb,var(--c) 28%,var(--bg));transition:background-color .25s ease,height .25s ease}.rail i.on{background:var(--c)}.rail i.now{height:22px;box-shadow:inset 0 0 0 2px var(--c)}
+.startcta{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;width:100%;min-height:66px;padding:10px 18px;border-radius:16px;text-align:start;white-space:normal}.startcta b{font-size:18px;font-weight:600;line-height:1.35}.startcta small{font-size:14px;font-weight:400;opacity:.9}
+.drow{border-bottom:1px solid var(--line)}.day{margin-top:-6px}
+.dline{display:flex;align-items:center;gap:6px;min-height:62px}.dmain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:62px;padding:6px 0;background:none;box-shadow:none;border-radius:8px;text-align:start;font-weight:400;white-space:normal}
+.dbar{flex:none;width:4px;height:34px;border-radius:2px;background:var(--c)}.dnm{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start}.dnm b{font-size:17px;font-weight:600;line-height:1.35;display:flex;align-items:center;gap:4px}.dnm small{font-size:14px;color:var(--muted);line-height:1.4}
+.drow.done .dmain .dnm b{color:var(--muted);font-weight:500}.dn{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.dchev{display:inline-grid;color:var(--muted);transition:rotate .2s ease}.dchev svg{width:18px;height:18px}.drow.open>.dline .dchev{rotate:180deg}
+.drec{min-height:44px;padding:0 6px;font-size:15px;white-space:nowrap}.dline .hit{margin:0;margin-inline-end:-7px;flex:none}
+.dparts{padding-inline-start:16px;padding-bottom:6px}.dparts .dline,.dparts .dmain{min-height:50px}.dparts .dnm b{font-size:15px;font-weight:500}.dparts .dnm small{font-size:13px}
+.dnew{padding-bottom:14px}.dnew .pagecard{margin-top:2px}
+.dfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-block:-8px}.dfoot .linkbtn,.dall .linkbtn{min-height:44px;font-size:15px;text-align:start;white-space:normal}.dfoot .linkbtn:last-child{text-align:end}
+.dfin{min-height:50px;border-radius:14px;background:none;box-shadow:none;border:1.5px solid var(--accent);color:var(--accent);font-weight:600}.dall{text-align:center;margin-block:-8px}
+/* v42: reader bars that fit a phone, and the More sheet */
+.pbar>span.round{visibility:hidden}.ptx::after{content:"·";margin-inline:5px 1px}.pt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.rfoot .rnb{min-width:44px;min-height:44px;justify-content:center}.rfoot .rnb:not(.pg):not(.wpill){border-color:transparent}
+@media (max-width:1023px){.wpill .wl{display:none}}
+.rfoot .rplay{flex:none;width:50px;min-height:50px;padding:0;display:grid;place-items:center;border-radius:14px;border:1px solid var(--line);background:var(--surface);color:var(--accent)}.rfoot.wird .racts{width:100%;max-width:560px}.rfoot.wird .racts #rdone{max-width:none}
+@media (min-width:1024px){.rfoot.wird .racts{width:auto}}
+.mopt{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:6px 0;background:none;box-shadow:none;border:0;border-top:1px solid var(--line);border-radius:0;text-align:start;white-space:normal;font-weight:400}
+.mopt>span:first-child{flex:1;min-width:0}.mopt b{display:block;font-weight:500}.mopt small{display:block;font-size:14px;color:var(--muted);line-height:1.35}.mopt em{font-style:normal;font-weight:600;color:var(--accent)}.mopt select{max-width:58%}
+.sheet.rmore{max-height:min(64svh,calc(100svh - var(--rf,78px) - var(--mp,0px) - 72px))}
+@media (max-width:430px){.rfoot .seg3.conf button{font-size:13px;padding-inline:2px}}@media (max-width:350px){.rfoot .seg3.conf button{font-size:11.5px}}
+.msz{display:flex;gap:8px}.msz button{width:48px;min-height:44px;padding:0;box-shadow:none;border:1px solid var(--line)}
+.msw{flex:none;position:relative;width:46px;height:28px;border-radius:14px;background:color-mix(in srgb,var(--muted) 70%,var(--surface));transition:background-color .2s ease}.msw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:inset-inline-start .2s ease}
+[aria-checked=true]>.msw{background:var(--fill)}[aria-checked=true]>.msw::after{inset-inline-start:21px}
+#view .drec,.rfoot .racts button,.rfoot.mbar .racts .primary{min-width:44px}#view .rail i{min-width:2px}.drec{flex:none;justify-content:center;text-align:center}
+@media (max-width:360px){.rfoot.mf,.rfoot.mbar{padding-inline:max(8px,env(safe-area-inset-left,0px))}.rnav{gap:3px}.rfoot .rnb:not(.wpill),.rfoot .rnb.pg{min-width:44px;padding-inline:4px}.rfoot .rnb.wpill{padding-inline:7px}#rtop .round{width:44px;height:44px}.rfoot .seg3.conf button{white-space:normal;line-height:1.2}}
+@media (min-width:1024px){.rfoot.wird .racts .seg3.conf{flex:0 0 420px}.rfoot .seg3.conf button{padding-inline:4px}.rfoot.wird .racts #rdone{flex:none;padding-inline:20px}}
+@media (prefers-reduced-motion:reduce){.rail i,.dchev,.msw,.msw::after{transition:none}}
 </style>
 <main>
  <header class="brand">
-  <svg class="logo" role="img" aria-label="وردك · Wardak" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" style="fill:var(--fill)"/><g style="fill:var(--paper)"><rect x="23" y="23" width="54" height="54" rx="5"/><rect x="23" y="23" width="54" height="54" rx="5" transform="rotate(45 50 50)"/></g><path style="fill:var(--fill)" d="M48.5 40C43 35.5 36 35 30 37V63C36 61 43 61.500 48.5 66ZM51.5 40C57 35.5 64 35 70 37V63C64 61 57 61.500 51.5 66Z"/></svg>
-  <div>
-  <h1 id="title"><span class="wm" lang="ar" dir="rtl">وردك</span><span class="wm-sub" id="tagline">Wardak · Hifz planner</span></h1>
-  <p class="muted small"><span id="save">Loading your marks…</span></p>
-  <span class="chip" id="streak" hidden></span>
-  </div>
-  <div class="prefs"><button id="jumpbtn" data-jump="1" aria-label="Jump to a surah, juz or page">⌕</button><button id="langbtn" data-ui="lang"></button><button id="themebtn" data-ui="theme"></button></div>
+  <h1 id="title"><span class="wm" lang="ar" dir="rtl">وردك</span><span id="save" hidden></span></h1>
+  <div class="prefs"><button id="langbtn" data-ui="lang" hidden></button><button id="jumpbtn" data-jump="1"></button><button id="prefsbtn" data-act="prefs"></button></div>
  </header>
  <div id="netbar" role="status" hidden></div>
 <div id="view" class="stack"></div>
@@ -898,6 +848,8 @@ const CYD=[7,10,15,30],STEPS=[1,3,7,14],addDays=(d,n)=>{const x=new Date(d+"T12:
 const ayKey=(a,b)=>{const[x,y]=a.split(":").map(Number),[p,q]=b.split(":").map(Number);return x-p||y-q};
 const dueSlips=()=>Object.keys(S.slips).filter(k=>S.slips[k].due<=todayStr()).sort(ayKey);
 const blank=()=>({marks:{},settings:{pages:20,hard:2,sabaq:1,every:3,font:29,lang:"en",theme:"auto",reciter:"afasy",auto:true,half:true,rep:1},hifz:{n:16,pos:267.3},ptr:{new:0,hard:0,need:0,solid:0},credit:{new:0,hard:0,need:0,solid:0},history:{},last:{},notes:{},goal:null,verses:[],slips:{},rec:{},path:{dir:"back",start:16,order:[]},conf:{},pace:null,today:null,bookmarks:[],parts:{},khatma:null,mnotes:{}});
+// format of S.today: bump it when the plan changes shape. clean() and ensureToday() must agree, or a reload throws away the day's ticks
+const TODAYV=5;
 function clean(d){const s=blank();if(!d||typeof d!=="object")d={};
  const isDate=x=>/^\d{4}-\d\d-\d\d$/.test(x);
  if(!d.marks&&d.statuses?.surahs&&typeof d.statuses.surahs==="object"){d={...d,marks:{}};const F={revised:"solid",needs_revision:"need",hardcore_revision:"hard",newly_memorized:"new"};for(const[n,v]of Object.entries(d.statuses.surahs)){const st=F[v?.status];if(st&&+n>=1&&+n<=114)d.marks["s"+n]={st,since:String(v.updatedAt||"").slice(0,10),at:Date.parse(v.updatedAt)||undefined}}}
@@ -918,11 +870,11 @@ function clean(d){const s=blank();if(!d||typeof d!=="object")d={};
  if(!s.hifz.at[s.hifz.n])s.hifz.at[s.hifz.n]=Math.min(byN(s.hifz.n).e,Math.max(byN(s.hifz.n).s,s.hifz.pos));
  for(const k of KEYS)s.ptr[k]=c(d.ptr?.[k],0,605,0);
  for(const k of KEYS)s.credit[k]=c(d.credit?.[k],-200,200,0);
- const items=a=>Array.isArray(a)?a.filter(x=>x&&x.n>=2&&x.n<=114):[];
- if(d.today&&d.today.items){const t=d.today;s.today={date:String(t.date),done:!!t.done,dirty:!!t.dirty,checked:Array.isArray(t.checked)?t.checked.map(String):[],items:{},next:t.next||{},prev:t.prev||null,v:[2,3,4].includes(t.v)?t.v:1,sabaq:t.sabaq&&t.sabaq.n>=2&&t.sabaq.n<=16?t.sabaq:null,nextCredit:t.nextCredit||{}};for(const k of KEYS)s.today.items[k]=items(t.items[k])}
+ const items=a=>Array.isArray(a)?a.filter(x=>x&&x.n>=1&&x.n<=114):[];
+ if(d.today&&d.today.items){const t=d.today;s.today={date:String(t.date),done:!!t.done,dirty:!!t.dirty,checked:Array.isArray(t.checked)?t.checked.map(String):[],items:{},next:t.next||{},prev:t.prev||null,v:Number.isInteger(t.v)&&t.v>=2&&t.v<=TODAYV?t.v:1,sabaq:t.sabaq&&t.sabaq.n>=1&&t.sabaq.n<=114?t.sabaq:null,nextCredit:t.nextCredit||{}};for(const k of KEYS)s.today.items[k]=items(t.items[k])}
  for(const k of Object.keys(d.history||{}).filter(isDate).sort().slice(-400)){const v=d.history[k];if(v)s.history[k]={p:+v.p||0,s:+v.s||0,m:+v.m||0}}
  for(const u of SURAHS){const k="s"+u.n;if(isDate(d.last?.[k]))s.last[k]=d.last[k];if(typeof d.notes?.[k]==="string"&&d.notes[k].trim())s.notes[k]=d.notes[k].slice(0,200)}
- if(d.goal&&isDate(d.goal.date)&&d.goal.n>=2&&d.goal.n<=16)s.goal={n:+d.goal.n,date:d.goal.date};
+ if(d.goal&&isDate(d.goal.date)&&d.goal.n>=1&&d.goal.n<=114)s.goal={n:+d.goal.n,date:d.goal.date};
  const sn=n=>Number.isInteger(+n)&&n>=2&&n<=114,an=a=>Math.min(286,Math.max(1,Math.round(+a)||1));
  if(Array.isArray(d.verses))s.verses=d.verses.filter(v=>v&&sn(v.n1)&&sn(v.n2)).slice(0,100).map(v=>({id:String(v.id),n1:+v.n1,a1:an(v.a1),n2:+v.n2,a2:an(v.a2),note:String(v.note||"").slice(0,200)}));
  for(const[k,v]of Object.entries(d.slips||{})){const m=/^(\d{1,3}):(\d{1,3})$/.exec(k);if(m&&+m[1]>=1&&+m[1]<=114&&+m[2]>=1&&+m[2]<=286&&v&&+v.c>0)s.slips[k]={c:Math.min(99,Math.round(+v.c)),d:isDate(v.d)?v.d:todayStr(),iv:STEPS.includes(+v.iv)?+v.iv:1,due:isDate(v.due)?v.due:todayStr()};const o=s.slips[k];if(o){if(+v.p>=1&&+v.p<=604)o.p=+v.p;const kk={};for(const t of["f","m","t"])if(+v.k?.[t]>0)kk[t]=Math.min(99,Math.round(+v.k[t]));o.k=kk;if(["m","o","w","j"].includes(v.r))o.r=v.r;if(typeof v.note==="string"&&v.note.trim())o.note=v.note.trim().slice(0,140);if(isDate(v.lr))o.lr=v.lr}}
@@ -1097,9 +1049,9 @@ const noteHTML=n=>{const t=S.notes["s"+n];if(noteOpen===n)return`<div><textarea 
 const noteBtn=n=>noteOpen===n?"":`<button class="linkbtn" id="nb${n}" data-opennote="${n}">${S.notes["s"+n]?L("Edit note","عدّل الملاحظة"):L("Add note","أضف ملاحظة")}</button>`;
 const key=(k,it)=>k+":"+it.n+":"+it.from;
 function ensureToday(){const d=todayStr(),t=S.today;
- if(t&&t.date===d&&(t.done||(!t.dirty&&t.v===5)))return;
+ if(t&&t.date===d&&(t.done||(!t.dirty&&t.v===TODAYV)))return;
  const p=plan(S.ptr,S.credit);
- S.today={v:5,sabaq:todaysSabaq(),date:d,done:false,dirty:false,checked:t&&t.date===d&&t.v>=2?t.checked:[],items:p.items,next:p.next,nextCredit:p.credit,prev:null}}
+ S.today={v:TODAYV,sabaq:todaysSabaq(),date:d,done:false,dirty:false,checked:t&&t.date===d&&t.v>=2?t.checked:[],items:p.items,next:p.next,nextCredit:p.credit,prev:null}}
 const changed=()=>{if(S.today&&!S.today.done)S.today.dirty=true};
 
 const where=it=>it.from===it.to?L("page ","صفحة ")+it.from:L("pages ","الصفحات ")+it.from+"–"+it.to;
@@ -1309,58 +1261,65 @@ function cyPanelHTML(){const k=S.khatma,on=cyOn();return`<section class="panel s
 function resetHTML(){return`<section class="panel stack" id="reset"><h2>${L("Reset progress","إعادة ضبط التقدم")}</h2><p class="small muted">${L("Restart only the current khatmah cycle, or start over from the setup.","أعد دورة الختمة الحالية فقط، أو ابدأ من جديد من الإعداد.")}</p><div class="row"><button data-cy="resetcy"${dis()}>${L("Reset cycle only","أعد الدورة فقط")}</button><button class="dangerline" data-cy="reset"${dis()}>${L("Reset everything","أعد ضبط كل شيء")}</button></div></section>`}
 
 // ---- the next thing to recite today: new hifz first, then تثبيت, then regular revision ----
-function nextItem(){const t=S.today;if(!t||t.done)return null;
- if(t.sabaq&&!t.checked.includes("sabaq"))return{id:"sabaq",sec:"sess-hifz",label:L("New hifz","الحفظ الجديد")+" · "+sname(t.sabaq.n)};
- const tr={new:L("Recent review","السبقي"),hard:L("تثبيت","تثبيت"),need:L("Needs revision","يحتاج مراجعة"),solid:L("Revision","مراجعة")};
- for(const k of ["new","hard","need","solid"])for(const it of t.items[k]){const id=key(k,it);if(!t.checked.includes(id))return{id,sec:k==="new"?"sess-sabqi":"sess-manzil",label:tr[k]+" · "+sname(it.n)+(it.of>1?" ("+it.i+"/"+it.of+")":"")}}
- return null}
+// today's work in the order you recite it: weak ayat and تثبيت first, then new hifz, what you memorized lately, and the older rotation.
+// Parts of one surah share a row. "weak" and "recent" are ticks of their own: they count towards the day, never towards the pages logged
+let dOpen=null,paceOpen=false;
+function dayGroups(){const t=S.today,out=[],by=new Map();if(!t)return out;const sb=t.sabaq,due=dueSlips();
+ const add=(k,kind,n,id,size,it)=>{const gid=kind==="rev"?k+"-"+n:kind;let g=by.get(gid);if(!g){g={gid,k,kind,n,due,p:[]};by.set(gid,g);out.push(g)}g.p.push({id,size,it,g,on:t.checked.includes(id)})};
+ const track=k=>{for(const it of t.items[k])add(k,"rev",it.n,key(k,it),it.size,it)};
+ if(due.length||t.checked.includes("weak"))add("hard","weak",0,"weak",.8);
+ track("hard");
+ if(sb){add("new","sabaq",sb.n,"sabaq",sb.to-sb.from);const u=byN(sb.n);if(recent(u,sb.from))add("new","recent",sb.n,"recent",Math.min(5,sb.from-u.s))}
+ track("new");track("need");track("solid");return out}
+const dayItems=()=>dayGroups().flatMap(g=>g.p);
+// reciting the last weak ayah that was due ticks the row, however you got there
+function weakTick(had){const t=S.today;if(had&&!dueSlips().length&&t&&!t.done&&t.date===todayStr()&&!t.checked.includes("weak"))t.checked=[...t.checked,"weak"]}
+const dName=g=>g.kind==="weak"?(g.due.length?L(`${g.due.length} weak ayah${g.due.length>1?"s":""} due`.replace("ayahs","ayat"),"آيات ضعيفة حان موعدها: "+g.due.length):L("Weak ayat","الآيات الضعيفة")):sname(g.n);
+const dKind=g=>g.kind==="sabaq"?L("New hifz","حفظ جديد"):g.kind==="recent"?L("Recent review","السبقي"):g.k==="hard"?L("Needs tathbit","يحتاج تثبيت"):g.k==="new"?L("Newly memorized","المحفوظ حديثًا"):LABEL[g.k];
+function dWhere(g){if(g.kind==="weak"){const l=g.due.slice(0,2).map(id=>{const[n,a]=id.split(":").map(Number);return sname(n)+" "+a}),m=g.due.length-l.length;return g.due.length?l.join(comma())+(m?comma()+L("and "+m+" more","و"+m+" أخرى"):""):L("Recited today","سُمّعت اليوم")}
+ if(g.kind==="sabaq")return dKind(g)+comma()+sabaqText(S.today.sabaq);
+ if(g.kind==="recent")return dKind(g)+comma()+recent(byN(g.n),S.today.sabaq.from);
+ const its=g.p.map(x=>x.it).sort((a,b)=>a.from-b.from),run=its.every((x,i)=>!i||x.from<=its[i-1].to+1);
+ return dKind(g)+comma()+(run?where({from:its[0].from,to:Math.max(...its.map(x=>x.to))}):L(its.length+" parts","الأقسام: "+its.length))}
+const nextItem=()=>S.today&&!S.today.done?dayItems().find(x=>!x.on)||null:null;
 function startSession(){const nx=nextItem();if(!nx)return;reciteItem(nx.id)}
 
 function todayView(){
  const marked=Object.keys(S.marks).length;
  if((!marked&&!S.settings.onboarded)||obForce)return onboardHTML();
- ensureToday();const t=S.today,{q,z}=quotas(),day=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"});
- const sb=t.sabaq,keys=KEYS.flatMap(k=>t.items[k].map(i=>key(k,i))).concat(sb?["sabaq"]:[]),count=keys.length,ticked=keys.filter(k=>t.checked.includes(k)).length;
+ ensureToday();const t=S.today,{q,z}=quotas(),day=new Date().toLocaleDateString(loc(),{weekday:"long",day:"numeric",month:"long"}),str=streak();
+ const gs=t.done?[]:dayGroups(),items=gs.flatMap(g=>g.p),count=items.length,ticked=items.filter(x=>x.on).length,nx=nextItem();
  const pages=Math.round(KEYS.reduce((a,k)=>a+t.items[k].reduce((b,i)=>b+i.size,0),0));
- let h=`<div class="masthead"><h2>${t.done?L("Done for today","أتممت ورد اليوم"):L("Today","ورد اليوم")}</h2><p class="muted small">${day} · ${t.done?L("May it stay with you.","ثبّته الله في صدرك."):L(ticked+" of "+count+" done · about "+pages+" pages","تمّ "+ticked+" من "+count+" · نحو "+cnt(pages,PG))}</p></div>`;
- const mastEnd=h.length;
- const un=outside().length;if(un)h+=`<p class="small muted">${L(`${un} surah${un>1?"s":""} outside your memorization path ${un>1?"are":"is"} not marked yet, so ${un>1?"they are":"it is"} left out of revision.`,`سور خارج مسار حفظك لم تُحدَّد بعد، فهي خارج المراجعة: ${un}`)} <button class="linkbtn" data-tab="mushaf">${L("Mark them","حدّدها")}</button></p>`;
+ let h=`<div class="masthead dhead"><div class="dl"><h2>${t.done?L("Done for today","أتممت ورد اليوم"):L("Today","ورد اليوم")}</h2>${count?`<b class="dcount">${L(`${ticked} of ${count} done`,`تمّ ${ticked} من ${count}`)}</b>`:""}</div><p class="muted small dl"><span>${day}</span>${str?`<span>${L(str+"-day streak","أيام متتالية: "+str)}</span>`:""}</p>${t.done?`<p class="muted small">${L("May it stay with you.","ثبّته الله في صدرك.")}</p>`:""}</div>`,notes="";
+ const un=outside().length;if(un)notes+=`<p class="small muted">${L(`${un} surah${un>1?"s":""} outside your memorization path ${un>1?"are":"is"} not marked yet, so ${un>1?"they are":"it is"} left out of revision.`,`سور خارج مسار حفظك لم تُحدَّد بعد، فهي خارج المراجعة: ${un}`)} <button class="linkbtn" data-tab="mushaf">${L("Mark them","حدّدها")}</button></p>`;
  const old=SURAHS.filter(u=>S.marks["s"+u.n]?.st==="new"&&(Date.now()-new Date(S.marks["s"+u.n].since))/864e5>=30);
- if(old.length)h+=`<div class="warn row between"><p>${L(`${old.length} surah${old.length>1?"s have":" has"} been newly memorized for 30 days:`,"مضى 30 يومًا على حفظ هذه السور:")} ${old.map(u=>esc(sname(u.n))).join(comma())}.</p><button data-act="grad"${dis()}>${L("Move to Revised","انقلها إلى المُراجَع")}</button></div>`;
- if(!cyOn()&&z.solid&&Math.ceil(z.solid/q.solid)>30)h+=`<div class="warn"><p>${L(`Your revised pages only come round every ${Math.ceil(z.solid/q.solid)} days. Raise pages a day if you can, so they don't slip.`,`صفحاتك المُراجَعة لا تعود إليك إلا كل ${cnt(Math.ceil(z.solid/q.solid),DY)}. زد صفحات المراجعة إن استطعت حتى لا تتفلّت.`)}</p></div>`;
+ if(old.length)notes+=`<div class="warn row between"><p>${L(`${old.length} surah${old.length>1?"s have":" has"} been newly memorized for 30 days:`,"مضى 30 يومًا على حفظ هذه السور:")} ${old.map(u=>esc(sname(u.n))).join(comma())}.</p><button data-act="grad"${dis()}>${L("Move to Revised","انقلها إلى المُراجَع")}</button></div>`;
+ if(!cyOn()&&z.solid&&Math.ceil(z.solid/q.solid)>30)notes+=`<div class="warn"><p>${L(`Your revised pages only come round every ${Math.ceil(z.solid/q.solid)} days. Raise pages a day if you can, so they don't slip.`,`صفحاتك المُراجَعة لا تعود إليك إلا كل ${cnt(Math.ceil(z.solid/q.solid),DY)}. زد صفحات المراجعة إن استطعت حتى لا تتفلّت.`)}</p></div>`;
  const cur=current();
  if(t.done){const n=plan(S.ptr,S.credit),nx=todaysSabaq();
-  return h+`<div class="stack"><h2>${L("Next time","المرة القادمة")}</h2>${nx?`<p>${dot("new")}${L("Memorize","حفظ")} ${esc(sname(nx.n))}${comma()}${sabaqText(nx)}</p>`:""}<p>${KEYS.map(k=>n.items[k].length?dot(k)+esc(n.items[k].map(i=>sname(i.n)).join(comma())):"").filter(Boolean).join("<br>")||L("Nothing scheduled","لا شيء مجدول")}</p><div class="row"><button class="primary" data-act="again"${dis()}>${L("Do another session today","جلسة أخرى اليوم")}</button><button data-act="undo"${dis()}>${L("Undo finish","تراجع عن الإنهاء")}</button></div></div>${cur?`<section class="panel stack"><h2>${L("Memorization goal","هدف الحفظ")}</h2>${goalHTML(cur)}</section>`:""}`}
- // the three parts of the session at a glance: tap one to jump to its card
- {const grp=ks=>{const all=ks.flatMap(k=>t.items[k].map(it=>[k,it])),dn=all.filter(([k,it])=>t.checked.includes(key(k,it))).length;return{n:all.length,dn,pg:Math.round(all.reduce((a,[,it])=>a+it.size,0))}};
-  const gH=grp(["hard"]),sOn=sb&&t.checked.includes("sabaq"),pct=(a,b)=>b?Math.round(a/b*100):0,str=streak(),today=!!S.history[todayStr()];
-  const nx=nextItem(),tz=Math.round(total(units("hard")));
-  const tile=(id,i,label,main,sub,state,p)=>`<button class="gl ${state}" data-goto="${id}" style="--p:${p}%"><span class="gl-t"><span class="gl-n">${i}</span>${label}</span><b>${main}</b><span class="gl-s">${sub}</span></button>`;
-  // the home screen leads with what to do now: today's wird, what needs تثبيت, the streak, and one button to start
-  const gl=`<div class="glance" role="group" aria-label="${L("Today's session","جلسة اليوم")}">`
-   +tile(nx?.sec||"sess-hifz",1,L("Today's wird","ورد اليوم"),ticked+"/"+count,ticked===count?"✓ "+L("All done","تمّ كله"):"≈"+pages+" "+L("pages","ص")+(sb&&!sOn?" + "+L("new","جديد"):""),ticked===count?"ok":"due",pct(ticked,count))
-   +tile("sess-manzil",2,L("Needs تثبيت","يحتاج تثبيت"),gH.n?gH.dn+"/"+gH.n:"—",gH.n?(gH.dn===gH.n?"✓ "+L("Done","تم"):L("Do these first","ابدأ بها")):tz?L(tz+" p in rotation",tz+" ص بالتناوب"):L("Nothing weak","لا ضعف"),gH.n?(gH.dn===gH.n?"ok":"hot"):"off",pct(gH.dn,gH.n))
-   +`<div class="gl ${today?"ok":str?"due":"off"} gl-static" role="group"><span class="gl-t"><span class="gl-n">🔥</span>${L("Streak","المداومة")}</span><b>${L(str+" day"+(str===1?"":"s"),cnt(str,DY))}</b><span class="gl-s">${today?"✓ "+L("Kept today","حُفظت اليوم"):str?L("Finish today to keep it","أتمّ اليوم لتحافظ عليها"):L("Start one today","ابدأ اليوم")}</span></div></div>`
-   +(nx?`<button class="primary startcta" data-act="startsess"${dis()}><span>${ticked?L("Continue today's session","تابع ورد اليوم"):L("Start today's session","ابدأ ورد اليوم")}</span><small>${L("Next","التالي")}: ${esc(nx.label)}</small></button>`:"");
-  h=h.slice(0,mastEnd)+gl+h.slice(mastEnd)}
+  return h+notes+`<div class="stack"><h2>${L("Next time","المرة القادمة")}</h2>${nx?`<p>${dot("new")}${L("Memorize","حفظ")} ${esc(sname(nx.n))}${comma()}${sabaqText(nx)}</p>`:""}<p>${KEYS.map(k=>n.items[k].length?dot(k)+esc(n.items[k].map(i=>sname(i.n)).join(comma())):"").filter(Boolean).join("<br>")||L("Nothing scheduled","لا شيء مجدول")}</p><div class="row"><button class="primary" data-act="again"${dis()}>${L("Do another session today","جلسة أخرى اليوم")}</button><button data-act="undo"${dis()}>${L("Undo finish","تراجع عن الإنهاء")}</button></div></div>${cur?`<section class="panel stack"><h2>${L("Memorization goal","هدف الحفظ")}</h2>${goalHTML(cur)}</section>`:""}`}
+ const rec=(id,l)=>`<button class="linkbtn drec" data-recite="${id}">${l||L("Recite","سمّع")}</button>`;
+ const box=(x,l)=>`<label class="hit" for="c-${x.id}"><input type="checkbox" id="c-${x.id}" data-check="${x.id}" aria-label="${esc(l)}"${x.on?" checked":""}${dis()}></label>`;
+ const vw=it=>it&&(it.vw||((it.of>1||it.s!==undefined)&&isVW({n:it.n,s:it.s??it.pos})))?VWB():"";
+ // the rail: one segment per part, as wide as its pages, in its status colour; ticked parts fill in and the next one stands taller
+ if(count)h+=`<div class="rail${count>24?" tight":""}" role="img" aria-label="${L(`${ticked} of ${count} parts done`,`تمّ ${ticked} من ${count}`)}">${items.map(x=>`<i class="${x.on?"on":nx&&x.id===nx.id?"now":""}" style="--c:var(--${vw(x.it)?"vw":x.g.k});flex-grow:${Math.max(.6,x.size).toFixed(2)}"></i>`).join("")}</div>`;
+ if(nx){const g=nx.g,nm=g.kind==="weak"?L("your weak ayat","الآيات الضعيفة"):sname(g.n);
+  h+=`<button class="primary startcta" data-act="startsess"${dis()}><b>${ticked?L("Continue with ","تابع: "):L("Start with ","ابدأ: ")}${esc(nm)}</b><small>${esc(nx.it?.of>1?L(`Part ${nx.it.i} of ${nx.it.of}`,`القسم ${nx.it.i} من ${nx.it.of}`)+comma()+where(nx.it):dWhere(g))}</small></button>`}
  h+=cyBarHTML();
- if(sb){const u=byN(sb.n),on=t.checked.includes("sabaq"),had=sb.from>u.s+.05,done=Math.round((sb.from-u.s)/u.size*100);
-  h+=`<section class="card session hifz newmem${on?" done":""}" id="sess-hifz"><div class="shead"><span class="snum">1</span><div><h3>${L("New hifz","الحفظ الجديد")}</h3><p class="small muted">${esc(sname(u.n))} · ${sabaqText(sb)}</p></div><span class="pill ${on?"ok":"prog"}">${on?L("Done","تم"):L("In progress","قيد الحفظ")}</span></div><button class="pagecard" data-recite="sabaq"><div class="ph-head" dir="rtl"><span>الجزء ${AD(juzOf(sb.from))}</span><span>سورة ${u.ar}</span></div><div class="mini" lang="ar" dir="rtl">${preview(sb)}</div><div class="over"><small>${L("New","حفظ جديد")} · ${sabaqText(sb)}${sb.to>=u.e?L(" · finishes the surah"," · تُتمّ السورة"):""}</small><b>${L("Continue "+esc(u.en),"أكمل سورة "+u.ar)}</b><span>${L("Open today's page →","افتح صفحة اليوم ←")}</span></div></button><div class="sabaq-acts">${chunkStrip(u)}<progress max="100" value="${done}" aria-label="${L(done+"% of the surah done","أُنجز "+done+"% من السورة")}"></progress><label class="tick" for="c-sabaq"><input type="checkbox" id="c-sabaq" data-check="sabaq"${on?" checked":""}${dis()}><span>${L("I can recite it without looking","أقرؤه غيبًا دون نظر")}</span></label>${noteHTML(sb.n)}<div class="links">${noteBtn(sb.n)}</div></div></section>`}
- {const m=paceMode(),gap=missed();h+=`<div class="seg3 pace" role="group" aria-label="${L("Today's pace","وتيرة اليوم")}">${[["normal",L("Normal","عادي")],["light",L("Light day","يوم خفيف")],["catch",L("Catch up","تعويض")]].map(([v,l])=>`<button data-pace="${v}" aria-pressed="${m===v}"${dis()}>${l}</button>`).join("")}</div>`;
+ if(count)h+=`<div class="day">${gs.map(g=>{const dn=g.p.filter(x=>x.on).length,all=dn===g.p.length,open=dOpen===g.gid,many=g.p.length>1,x=g.p[0],sb=g.kind==="sabaq",nm=dName(g);
+  const label=`<span class="dbar"></span><span class="dnm"><b>${esc(nm)}${sb?`<i class="dchev">${ICO_DOWN}</i>`:""}</b><small>${esc(dWhere(g))}</small>${g.p.some(y=>vw(y.it))?VWB():""}</span>`;
+  const act=many||sb?`data-dopen="${g.gid}" aria-expanded="${open}"`:g.kind==="rev"?`data-sheet="${g.n}" data-ctx="${x.id}"`:`data-recite="${x.id}"`;
+  return`<section class="drow${all?" done":""}${open?" open":""}" id="g-${g.gid}" style="--c:var(--${g.p.some(y=>vw(y.it))?"vw":g.k})"><div class="dline"><button class="dmain" ${act}>${label}${many?`<span class="dn">${dn}/${g.p.length}</span><i class="dchev">${ICO_DOWN}</i>`:""}</button>${many?"":(x.on||(g.kind==="weak"&&!g.due.length)?"":rec(x.id,sb?L("Open","افتح"):""))+box(x,nm+comma()+dKind(g)+(sb?comma()+L("I can recite it without looking","أقرؤه غيبًا دون نظر"):""))}</div>`
+   +(open&&many?`<div class="dparts">${g.p.map(y=>{const it=y.it,cf=confOf({n:it.n,s:it.s??it.pos}),info=[partLabel(it).split(" · ")[1],cf&&cf!=="vweak"?CONFL(cf):"",S.last["s"+it.n]?ago(S.last["s"+it.n]):""].filter(Boolean).join(comma());
+     return`<div class="dline"><button class="dmain" data-sheet="${it.n}" data-ctx="${y.id}"><span class="dnm"><b>${it.of>1?L("Part ","القسم ")+it.i+comma():""}${where(it)}</b>${info?`<small>${esc(info)}</small>`:""}${vw(it)}</span></button>${y.on?"":rec(y.id)}${box(y,nm+comma()+L("part ","القسم ")+it.i)}</div>`}).join("")}</div>`:"")
+   +(open&&sb?(()=>{const sb=t.sabaq,u=byN(sb.n),done=Math.round((sb.from-u.s)/u.size*100);return`<div class="dnew"><button class="pagecard" data-recite="sabaq"><div class="ph-head" dir="rtl"><span>الجزء ${AD(juzOf(sb.from))}</span><span>سورة ${u.ar}</span></div><div class="mini" lang="ar" dir="rtl">${preview(sb)}</div><div class="over"><small>${L("New","حفظ جديد")} · ${sabaqText(sb)}${sb.to>=u.e?L(" · finishes the surah"," · تُتمّ السورة"):""}</small><b>${L("Continue "+esc(u.en),"أكمل سورة "+u.ar)}</b><span>${L("Open today's page →","افتح صفحة اليوم ←")}</span></div></button><div class="sabaq-acts">${chunkStrip(u)}<progress max="100" value="${done}" aria-label="${L(done+"% of the surah done","أُنجز "+done+"% من السورة")}"></progress><p class="small muted">${L("Tick it when you can recite it without looking.","علّمها حين تقرؤها غيبًا دون نظر.")}</p>${noteHTML(sb.n)}<div class="links">${noteBtn(sb.n)}</div></div></div>`})():"")+"</section>"}).join("")}</div>`;
+ {const m=paceMode(),gap=missed(),open=paceOpen||(gap&&m==="normal"),P=[["normal",L("Normal","عادي")],["light",L("Light day","يوم خفيف")],["catch",L("Catch up","تعويض")]];
+  h+=`<div class="dfoot">${count?`<button class="linkbtn" data-act="more"${ready&&extra(t)?"":" disabled"}>${L("Add a surah","أضف سورة")}</button>`:"<span></span>"}<button class="linkbtn" data-dpace="1" aria-expanded="${!!open}">${L("Pace: ","الوتيرة: ")}${P.find(x=>x[0]===m)[1]}${comma()}${L("about "+pages+" pages","نحو "+cnt(pages,PG))}</button></div>`;
+  if(open)h+=`<div class="seg3" role="group" aria-label="${L("Today's pace","وتيرة اليوم")}">${P.map(([v,l])=>`<button data-pace="${v}" aria-pressed="${m===v}"${dis()}>${l}</button>`).join("")}</div>`;
   if(gap&&m==="normal")h+=`<p class="small muted">${L(`Welcome back. Missed days don't pile up: your plan continues where you left off. Choose Catch up to add a little extra over the next days.`,`أهلًا بعودتك. الأيام الفائتة لا تتراكم، وخطتك تكمل من حيث توقفت. اختر «تعويض» لإضافة قليل في الأيام القادمة.`)}</p>`}
- {const due=dueSlips();if(due.length)h+=`<button class="duebar" data-weakdue="1"><b>${due.length}</b> ${L("weak ayat due today · recite them","آيات ضعيفة حان موعدها · سمّعها")}</button>`}
- {const groups=[["sabqi",["new"]],["manzil",["hard","need","solid"]]],recentTxt=sb&&sb.from>byN(sb.n).s+.05?recent(byN(sb.n),sb.from):null;
- for(const[g,ks]of groups){const all=ks.flatMap(k=>t.items[k].map(it=>[k,it]));if(!all.length&&!(g==="sabqi"&&recentTxt))continue;
-  const dn=all.filter(([k,it])=>t.checked.includes(key(k,it))).length,pg=Math.round(all.reduce((a,[,it])=>a+it.size,0));
-  h+=`<section class="card session ${g}${all.length&&dn===all.length?" done":""}" id="sess-${g}"><div class="shead"><span class="snum">${g==="sabqi"?2:3}</span><div><h3>${g==="sabqi"?L("Recent review","المراجعة القريبة"):L("Older revision","المراجعة البعيدة")} <span class="term" lang="ar">${g==="sabqi"?"السَّبْقي":"المَنزِل"}</span></h3><p class="small muted">${g==="sabqi"?L("What you memorized lately, linked to today's page","ما حفظته مؤخرًا، موصولًا بصفحة اليوم"):L("Your memorized surahs in rotation","محفوظك القديم بالتناوب")}${pg?" · ≈"+pg+" "+L("p","ص"):""}</p></div>${all.length?`<span class="pill ${dn===all.length?"ok":"due"}">${dn===all.length?L("Done","تم"):dn+"/"+all.length}</span>`:""}</div>`;
-  if(g==="sabqi"&&recentTxt)h+=`<div class="item recentrow"><span class="badge">↺</span><button class="what" data-recite="recent"><span class="nm ar" lang="ar" dir="rtl">سورة ${byN(sb.n).ar}</span><span class="small muted">${L("Recent pages","الصفحات القريبة")}: ${recentTxt}</span></button><span></span><span class="go">${L("Recite","سمّع")}</span></div>`;
-  let lastK=null;for(const[k,it]of all){const id=key(k,it),on=t.checked.includes(id),u=byN(it.n);
-   if(g==="manzil"&&k!==lastK){h+=`<p class="sublabel">${dot(k)}${tracks().find(x=>x[0]===k)[1]}</p>`;lastK=k}
-   h+=`<div class="item${on?" on":""}${it.of>1||it.s!==undefined?(()=>{const cf=confOf({n:it.n,s:it.s??it.pos});return cf?" cf-"+cf:""})():""}"><span class="badge">${AD(u.n)}</span><button class="what" data-sheet="${it.n}" data-ctx="${id}"><span class="nm ar" lang="ar" dir="rtl">سورة ${u.ar}</span>${it.vw||((it.of>1||it.s!==undefined)&&isVW({n:it.n,s:it.s??it.pos}))?VWB():""}${it.of>1?`<span class="part">${partLabel(it)}</span>`:""}<span class="small muted">${isAr()?"":esc(u.en)+" · "}${where(it)}${S.last["s"+it.n]?" · "+ago(S.last["s"+it.n]):""}</span></button><span class="dot c-${k}"></span><label class="hit" for="c-${id}"><input type="checkbox" id="c-${id}" data-check="${id}" aria-label="${esc(sname(u.n))} ${L("recited","قُرئت")}"${on?" checked":""}${dis()}></label></div>`}
-  h+="</section>"}}
  if(!count)h+=`<p>${L("Nothing scheduled.","لا شيء مجدول.")}</p>`;
- else h+=`<button data-act="more"${ready&&extra(t)?"":" disabled"}>${L("+ Add another surah to today","+ أضف سورة أخرى لليوم")}</button><button class="primary" data-act="finish"${ticked&&ready?"":" disabled"}>${L("Finish today","أنهِ ورد اليوم")} (${ticked}/${count})</button><div class="row between"><button class="linkbtn" data-act="all"${dis()}>${L("Tick all","حدّد الكل")}</button></div>`;
- return h}
+ else h+=`<button class="${ticked===count?"primary":"dfin"}" data-act="finish"${ticked&&ready?"":" disabled"}>${L("Finish today","أنهِ ورد اليوم")}</button>${ticked<count?`<div class="dall"><button class="linkbtn" data-act="all"${dis()}>${L("Tick all","حدّد الكل")}</button></div>`:""}`;
+ return h+notes}
 
 let sheetN=null,sheetCtx=null;
 let jumpQ="";
@@ -1387,7 +1346,7 @@ function surahSheetHTML(){if(sheetN==="jump")return jumpHTML();const n=sheetN,u=
  ${chunks(u).length>1?`<p class="small muted">${L("Parts","الأقسام")} · ${L("tap one to open it","اضغط على قسم لفتحه")}</p>${chunkStrip(u)}`:""}
  ${noteHTML(n)}<div>${noteBtn(n)}</div></div>`}
 const SVG=d=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const ICO_TOC=SVG('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2.6"/>'),ICO_Q=SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+const ICO_FIND=SVG('<circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>'),ICO_PREFS=SVG('<path d="M4 7h8.5M17.5 7H20M4 17h2.5M11.5 17H20"/><circle cx="15" cy="7" r="2.3"/><circle cx="9" cy="17" r="2.3"/>'),ICO_MORE=SVG('<path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/>'),ICO_PLAY=`<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>`,ICO_DOWN=SVG('<path d="m6 9.5 6 6 6-6"/>'),ICO_TOC=SVG('<path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2.6"/>'),ICO_Q=SVG('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
  CHEV_R=SVG('<path d="M9 5l7 7-7 7"/>'),CHEV_L=SVG('<path d="M15 5l-7 7 7 7"/>');
 function mushafView(){const lp=S.settings.lastPage,ns=PAGES?[...new Set(PAGES[lp].flatMap(l=>typeof l==="string"?[]:l.map(r=>r[3])))]:[...new Set((SEGP[lp]||[]).map(g=>g.n))];if(!PAGES&&!QERR)loadQ().then(()=>{if(tab==="mushaf")render()}).catch(()=>{if(tab==="mushaf")render()});
  if(!jzInit){jzInit=true;const c=current();jzOpen.add(juzOf(c?c.s:lp))}
@@ -1480,7 +1439,7 @@ function meView(){
  return`<div class="masthead"><h2>${L("Me","حسابي")}</h2></div>`+progressView()+`<details class="panel" id="d-week"><summary>${L("Next 7 days","الأيام السبعة القادمة")}</summary><div class="stack" style="margin-top:10px">${weekOpen?weekView():""}</div></details>`
  +offlineHTML()+`<h2 class="sec">${L("Settings","الإعدادات")}</h2>`+settingsHTML()+cyPanelHTML()+`<div><button class="linkbtn" data-ob="redo">${L("Run the quick setup again","أعد الإعداد السريع")}</button></div>`+prefsHTML()+`<details class="panel" id="d-audio"><summary>${L("Recitation audio","صوت التلاوة")}</summary>${audioHTML()}</details>${backupHTML()}${resetHTML()}`}
 function prefsHTML(){const st=S.settings,sel=(id,opts)=>`<select data-pref="${id}" id="p-${id}"${dis()}>${opts.map(([v,l])=>`<option value="${v}"${String(st[id])===String(v)?" selected":""}>${l}</option>`).join("")}</select>`,tog=(id,l)=>`<label class="tick"><input type="checkbox" data-pref="${id}" id="p-${id}"${st[id]?" checked":""}${dis()}><span>${l}</span></label>`;
- return`<details class="panel" id="d-look"><summary>${L("Look","المظهر")}</summary><div class="stack" style="margin-top:12px">
+ return`<details class="panel" id="d-look"><summary>${L("Look and language","المظهر واللغة")}</summary><div class="stack" style="margin-top:12px">
  <div><p class="small muted">${L("Colour","اللون")}</p><div class="swatches">${Object.entries(ACCENTS).map(([k,c])=>`<button class="sw" data-accent="${k}" style="background:${c}" aria-label="${k}" aria-pressed="${st.accent===k}"></button>`).join("")}</div></div>
  <label>${L("Page colour","لون الصفحة")} ${sel("paper",[["white",L("White","أبيض")],["cream",L("Cream","كريمي")],["sepia",L("Sepia","بنّي فاتح")]])}</label>
  <label>${L("Theme","السمة")} ${sel("theme",[["auto",L("Follow my phone","حسب الجهاز")],["light",L("Light","فاتح")],["sepia",L("Sepia · warm paper","بنّي · ورق دافئ")],["night",L("Warm night · low light","ليلي دافئ · إضاءة خافتة")],["dark",L("Night","ليلي")]])}</label>
@@ -1523,7 +1482,6 @@ const isDark=()=>{const r=document.documentElement,m=S.settings.theme;return m==
 // the mode in use now: light (parchment), sepia (warm paper) or dark (night)
 const modeNow=()=>S.settings.theme==="night"?"night":isDark()?"dark":S.settings.theme==="sepia"?"sepia":"light";
 const MODES={light:["☀",["Light mode","الوضع الفاتح"],"#f3ede1"],sepia:["◑",["Sepia mode","الوضع البنّي"],"#ecdfc6"],night:["☽",["Warm night","الليلي الدافئ"],"#17120c"],dark:["☾",["Night mode","الوضع الليلي"],"#111513"]};
-const NEXTMODE={light:"sepia",sepia:"night",night:"dark",dark:"light"};
 // set a custom property only when it changes, so a re-render doesn't restyle the whole page
 const UIV={};const setVar=(k,v)=>{if(UIV[k]===v)return;UIV[k]=v;const r=document.documentElement.style;v==null?r.removeProperty(k):r.setProperty(k,v)};
 // language, direction, theme and the fixed header text
@@ -1533,9 +1491,11 @@ function applyUI(){const r=document.documentElement,m=modeNow(),c=ACCENTS[S.sett
  const lang=L("en","ar");if(r.lang!==lang){r.lang=lang;r.dir=L("ltr","rtl")}
  const dm=S.settings.theme==="night"?"dark":S.settings.theme;if(dm==="auto")delete r.dataset.mode;else if(r.dataset.mode!==dm)r.dataset.mode=dm;if(S.settings.theme==="night")r.dataset.warm="1";else delete r.dataset.warm;
  const tc=$("themecolor");if(tc&&tc.content!==MODES[m][2])tc.content=MODES[m][2];
- $("tagline").textContent=L("Wardak · Hifz planner","مخطِّط الحفظ والمراجعة");$("save").textContent=L(...statusMsg);
- const l=$("langbtn"),t=$("themebtn"),nx=NEXTMODE[m];l.textContent=L("ع","En");l.lang=L("ar","en");l.setAttribute("aria-label",L("العربية","English"));l.title=l.getAttribute("aria-label");
- t.textContent=MODES[nx][0];t.setAttribute("aria-label",L(...MODES[nx][1]));t.title=t.getAttribute("aria-label");
+ $("save").textContent=L(...statusMsg);
+ // language and theme live in Me → Look and language; the language button only shows during the first setup
+ const l=$("langbtn"),j=$("jumpbtn"),g=$("prefsbtn"),lbl=(el,t)=>{el.setAttribute("aria-label",t);el.title=t};
+ l.textContent=L("العربية","English");l.lang=L("ar","en");l.hidden=!!S.settings.onboarded||!!Object.keys(S.marks).length;
+ if(!j.firstChild){j.innerHTML=ICO_FIND;g.innerHTML=ICO_PREFS}lbl(j,L("Go to a surah, juz or page","انتقل إلى سورة أو جزء أو صفحة"));lbl(g,L("Settings","الإعدادات"));
  $("tabs").setAttribute("aria-label",L("Sections","الأقسام"));$("reader").setAttribute("aria-label",L("Recitation","التسميع"))}
 darkQuery.addEventListener?.("change",()=>applyUI());
 
@@ -1573,14 +1533,16 @@ function render(){
  if(tab==="me")renderMap();if(tab==="mushaf")applyFind();
  if(!(sheetN==="jump"&&$("jumpq")))morph($("sheet"),sheetN?surahSheetHTML():"");$("sheet").hidden=!sheetN;
  morph($("netbar"),location.protocol==="file:"?`<span>${L("Opened as a file, so the browser blocks the mushaf text and fonts. Audio still plays.","فُتح كملف، فيمنع المتصفح نص المصحف والخطوط. الصوت يعمل.")}</span><a class="listen" href="https://hussammukhtar200614-web.github.io/wardak/">${L("Open the app ↗","افتح التطبيق ↗")}</a>`:updReady?`<span>${L("A new version of وردك is ready.","نسخة جديدة من وردك جاهزة.")}</span><button data-act="update">${L("Update","حدّث")}</button>`:!online?`<span>${swReady?L("Offline · everything works from this device","دون اتصال · كل شيء يعمل من هذا الجهاز"):L("Offline · changes are kept on this device","دون اتصال · تُحفظ التغييرات على هذا الجهاز")}</span>`:"");$("netbar").hidden=!(location.protocol==="file:"||updReady||!online);
- const n=streak();$("streak").hidden=!n;$("streak").textContent=L(n+" day streak","أيام متتالية: "+n)}
+ }
 
 function toast(msg,plain){const t=$("toast");t.innerHTML=`<span>${esc(msg)}</span>${plain?"":`<button data-act="revert">${L("Undo","تراجع")}</button>`}`;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,6000)}
 function bulk(list,st){if(!list.length)return;undo=JSON.stringify(S);list.forEach(u=>setMark(u.n,st));changed();save();render();toast(L(list.length+" surahs marked "+LABEL[st],cnt(list.length,SR)+": "+LABEL[st]))}
 
 document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
- if(d.ui){if(d.ui==="lang"){S.settings.lang=isAr()?"en":"ar";verseMsg=backupMsg="";$("toast").hidden=true}else S.settings.theme=NEXTMODE[modeNow()];if(ready)save();render();return}
- if(d.goto){$(d.goto)?.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});return}
+ if(d.ui){if(d.ui==="lang"){S.settings.lang=isAr()?"en":"ar";verseMsg=backupMsg="";$("toast").hidden=true}if(ready)save();render();return}
+ if(d.act==="prefs"){tab="me";noteOpen=null;sheetN=null;render();const el=$("d-look");if(el){el.open=true;el.scrollIntoView({block:"start",behavior:"instant"});el.querySelector("summary").focus({preventScroll:true})}return}
+ if(d.dopen){dOpen=dOpen===d.dopen?null:d.dopen;render();return}
+ if(d.dpace){paceOpen=!paceOpen;render();return}
  if(d.tab){tab=d.tab;noteOpen=null;sheetN=null;render();top0();return}
  if(d.closesheet){sheetN=null;noteOpen=null;render();return}
  if(d.arm){const a=d.arm;armed=a;clearTimeout(armT);armT=setTimeout(()=>{if(armed===a){armed=null;reader?drawReader():render()}},4000);
@@ -1649,7 +1611,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(d.set){const[n,k]=d.set.split(":");undo=JSON.stringify(S);setSt("s",+n,0,k);changed();if(k==="vweak"||k==="none")toast(L(`${sname(+n)}: ${LABEL[k]}`,`سورة ${sname(+n)}: ${LABEL[k]}`))}
  else if(d.setjuz){const[j,k]=d.setjuz.split(":");undo=JSON.stringify(S);setSt("j",+j,0,k);changed();save();render();toast(L(`Juz ${j}: ${LABEL[k]}`,`الجزء ${j}: ${LABEL[k]}`));return}
  else if(d.setpart){const[n,j,k]=d.setpart.split(":");undo=JSON.stringify(S);setSt("p",+n,+j,k);changed()}
- else if(d.act==="all"){S.today.checked=KEYS.flatMap(k=>S.today.items[k].map(i=>key(k,i))).concat(S.today.sabaq?["sabaq"]:[])}
+ else if(d.act==="all"){S.today.checked=dayItems().map(x=>x.id)}
  else if(d.act==="finish"){const t=S.today;t.prev={ptr:{...S.ptr},credit:{...S.credit},hifz:{...S.hifz},learned:null};logDay(t);
   const sb=t.sabaq;if(sb&&t.checked.includes("sabaq")&&!mark(sb.n)){setHifz(sb.n,sb.to);if(sb.to>=byN(sb.n).e-1e-6){setMark(sb.n,"new",true);t.prev.learned=sb.n}}S.credit={...S.credit,...t.nextCredit};
   for(const k of KEYS){const list=t.items[k];if(!list.length)continue;const m=list.findIndex(i=>!t.checked.includes(key(k,i)));S.ptr[k]=m<0?t.next[k]:list[m].pos;
@@ -1679,7 +1641,7 @@ document.addEventListener("change",e=>{const el=e.target,d=el.dataset;
  if(el.id==="ob-n"){obState().n=+el.value;render();return}
  if(d.spf){const[of,f]=d.spf.split(":"),o=of==="ob"?obState().sp:dlg?.sp;if(!o)return;const mx={j:30,n:114,p:604}[f];o[f]=Math.max(1,Math.min(mx,Math.round(+el.value)||1));of==="ob"?render():dlgDraw();return}
  if(el.id==="keepaudio"){S.settings.keepAudio=el.checked;if(ready)save();return}
- if(el.id==="mp-rec"){if(RECITERS[el.value]){S.settings.reciter=el.value;if(ready)save();if(player.list)playAt(player.i)}return}
+ if(el.id==="mp-rec"||el.id==="rrec"){if(RECITERS[el.value]){S.settings.reciter=el.value;if(ready)save();if(player.list)playAt(player.i);if(reader)drawReader()}return}
  if(el.id==="find"||d.draft)return;
  if(!ready)return;
  // saved without re-drawing, so the tap that left the box still lands
@@ -1922,6 +1884,8 @@ function goToPage(p,flash){const r=reader,k=pagesOf(r).indexOf(p);r.sel=null;r.s
 // open the mushaf at one ayah and light it up for a moment
 function goAya(n,a){const go=()=>{const x=ayat(n)[a-1];if(!x)return;dlgClose();sheetN=null;openPage(x.p,{flash:n+":"+a})};Q?go():loadQ().then(go).catch(()=>toast(L("The mushaf text couldn't load","تعذّر تحميل نص المصحف"),true))}
 const hizbOf=p=>Math.floor(rubOf(p+.001)/4)+1;
+// the surah a page counts as: on a page shared by two surahs, the one you are reciting
+const headSeg=(r,p)=>{const g=SEGP[p]||[];return(!r.mushaf&&r.list&&g.find(s=>r.list.some(x=>x.n===s.n)))||g[0]};
 const rTitle=(r,p)=>r.mushaf&&p?L("Juz ","الجزء ")+juzOf(p)+" · "+L("Hizb ","الحزب ")+hizbOf(p):r.title;
 function closeReader(){if(reader?.wird&&wirdBack?.r){backToWird();return}wirdBack=null;if(reader?.mushaf&&reader.list){const ps=pagesOf(reader);S.settings.lastPage=ps[reader.pg]||S.settings.lastPage;if(ready)save()}if(pr&&(pr.role==="host"||reader?.partnerView))endPartner();reader=null;document.documentElement.classList.remove("reading");document.querySelector("main").inert=$("tabs").inert=false;$("reader").hidden=true;document.documentElement.style.removeProperty("--rfp");render();renderPlayer()}
 // first letter of each word (two after a leading "al"), so you recite with a light cue
@@ -1972,8 +1936,8 @@ function toggleWeak(id){const[n,a]=id.split(":").map(Number);undo=JSON.stringify
  if(s[id]){delete s[id];S.slips=s;save();redraw();toast(L("Removed from weak ayat","أُزيلت من الآيات الضعيفة"));return}
  const d=todayStr(),x=Q?ayat(n)[a-1]:null;s[id]={c:1,d,iv:1,due:addDays(d,1),p:x?.p||1,k:{},...(TWIN.get(id)?{r:"m"}:{})};S.slips=s;save();redraw();toast(L("Marked weak · it comes back tomorrow","عُلّمت ضعيفة · تعود إليك غدًا"))}
 // reviewed cleanly: the next step out (1, 3, 7, 14 days); after 14 days it is healed and leaves the list
-function weakDone(id){const o=S.slips[id];if(!o)return;const d=todayStr(),nx=STEPS.find(v=>v>(o.iv||1)),s={...S.slips};undo=JSON.stringify(S);
- if(nx)s[id]={...o,iv:nx,due:addDays(d,nx),lr:d};else delete s[id];S.slips=s;save();redraw();
+function weakDone(id){const o=S.slips[id];if(!o)return;const had=dueSlips().length,d=todayStr(),nx=STEPS.find(v=>v>(o.iv||1)),s={...S.slips};undo=JSON.stringify(S);
+ if(nx)s[id]={...o,iv:nx,due:addDays(d,nx),lr:d};else delete s[id];S.slips=s;weakTick(had);save();redraw();
  toast(nx?L(`Next review in ${nx} days`,`المراجعة القادمة بعد ${cnt(nx,DY)}`):L("Healed: it left the weak list","ثبتت: خرجت من قائمة الضعيفة"))}
 function weakEditHTML(id,W){const d=todayStr(),due=W.due<=d;
  return`<div class="wedit stack tight"><span class="small muted">${L("Why is it weak?","سبب الضعف")}</span><div class="kinds" role="group" aria-label="${L("Why is it weak?","سبب الضعف")}">${WHY().map(([k,l])=>`<button data-why="${id}:${k}" aria-pressed="${W.r===k}"${dis()}>${l}</button>`).join("")}</div><input type="text" class="wnote" data-wnote="${id}" maxlength="140" value="${esc(W.note||"")}" placeholder="${L("Short note (optional)","ملاحظة قصيرة (اختياري)")}" aria-label="${L("Note","ملاحظة")}"${dis()}><p class="small muted">${due?`<b>${L("Due for review today","حان موعد مراجعتها اليوم")}</b>`:L("Next review ","المراجعة القادمة ")+nice(new Date(W.due+"T12:00"))}${W.lr?" · "+L("last reviewed ","آخر مراجعة ")+nice(new Date(W.lr+"T12:00")):""}</p>${due?`<div><button data-wdone="${id}"${dis()}>${L("✓ Reviewed it cleanly","✓ راجعتها دون خطأ")}</button></div>`:""}</div>`}
@@ -2083,24 +2047,36 @@ for(const mq of[SPQ,WIDE])mq.addEventListener?.("change",()=>{if(reader&&reader.
 const ICO_BOOK=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.6 3.5 5v13c3.5-.4 6.5 0 8.5 1.5 2-1.5 5-1.9 8.5-1.5V5C17 4.6 14 5 12 6.5zM12 6.5v13"/></svg>`,ICO_PAGE=`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="3.5" width="12" height="17" rx="1.6"/><path d="M9 8h6M9 11.5h6M9 15h4"/></svg>`;
 // the mushaf's page controls. Always right-to-left like a printed mushaf: the previous page is to the right,
 // the next page to the left (and ArrowRight / ArrowLeft go the same way)
-function navHTML(r){const sp=spPages(r),k=spOf(r,r.pg),first=navEnd(r,-1),last=navEnd(r,1),ps=pagesOf(r),mf=r.mushaf&&!r.testing,qn=mf?queueN():0;
- return`<div class="rnav" dir="rtl">${mf?"":`<button class="rnb keep" data-r="${r.cue?"full":"cue"}" aria-pressed="${r.cue}">${L("Letters","الأوائل")}</button>`}<button class="rnb${mf||isWird(r)?"":" hide"}" data-q="toc" aria-label="${L("Contents: surahs and juz","الفهرس: السور والأجزاء")}">${ICO_TOC}<span class="lbl">${L("Contents","الفهرس")}</span></button><button class="rnb pg" data-r="prevpg" aria-label="${L("Previous page","الصفحة السابقة")}"${first?" disabled":""}>${CHEV_R}<span class="wide">${L("Previous","السابقة")}</span></button><span class="rnc" id="pgcount" aria-live="polite">${sp.map(p=>AD(p)).join("–")}<small>${mf?" / "+AD(ps[ps.length-1]):L(` (${k+1} of ${spCount(r)})`,` (${AD(k+1)} من ${AD(spCount(r))})`)}</small></span><button class="rnb pg" data-r="nextpg" aria-label="${L("Next page","الصفحة التالية")}"${last?" disabled":""}><span class="wide">${L("Next","التالية")}</span>${CHEV_L}</button>${mf?"":`<button class="rnb msim" data-r="twins" aria-pressed="${!!S.settings.mutHL}" aria-label="${L("Mutashabihat mode: tap an ayah","وضع المتشابهات: اضغط على آية")}"><span aria-hidden="true">≈</span><span class="lbl">${L("Similar","المتشابه")}</span></button>`}${r.wird?`<button class="rnb wpill" data-r="backwird" title="${L("Back to your wird","عودة إلى الورد")}">↩ <span>${wirdLbl(r.wird)}</span></button>`:""}<button class="rnb qbtn${mf&&!r.wird?"":" hide"}" data-q="open" aria-label="${L("Today's review","مراجعة اليوم")}${qn?" · "+qn:""}">${ICO_Q}<span class="lbl">${L("Review","المراجعة")}</span>${qn?`<span class="qn">${AD(qn)}</span>`:""}</button></div>`}
+function navHTML(r){const sp=spPages(r),k=spOf(r,r.pg),first=navEnd(r,-1),last=navEnd(r,1),ps=pagesOf(r),mf=r.mushaf&&!r.testing;
+ return`<div class="rnav" dir="rtl"><button class="rnb" data-q="toc" aria-label="${L("Contents: surahs and juz","الفهرس: السور والأجزاء")}">${ICO_TOC}<span class="wide">${L("Contents","الفهرس")}</span></button><button class="rnb pg" data-r="prevpg" aria-label="${L("Previous page","الصفحة السابقة")}"${first?" disabled":""}>${CHEV_R}<span class="wide">${L("Previous","السابقة")}</span></button><span class="rnc" id="pgcount" aria-live="polite"><bdi>${sp.map(num).join("–")}</bdi>${r.wird?"":mf?`<small> / ${num(ps[ps.length-1])}</small>`:spCount(r)>1?`<small> <bdi dir="${L("ltr","rtl")}">(${L(`${k+1} of ${spCount(r)}`,`${AD(k+1)} من ${AD(spCount(r))}`)})</bdi></small>`:""}</span><button class="rnb pg" data-r="nextpg" aria-label="${L("Next page","الصفحة التالية")}"${last?" disabled":""}><span class="wide">${L("Next","التالية")}</span>${CHEV_L}</button>${r.wird?`<button class="rnb wpill" data-r="backwird" aria-label="${L("Back to your wird","عودة إلى الورد")}">↩ <span>${wirdLbl(r.wird)}</span></button>`:""}<button class="rnb" id="rmoreb" data-r="more" aria-expanded="${!!r.more}" aria-label="${L("More","المزيد")}">${ICO_MORE}<span class="wide">${L("More","المزيد")}</span></button></div>`}
+// everything that isn't needed on every page: opened from "More" in the bottom bar
+function moreHTML(r){const mf=r.mushaf&&!r.testing,qn=mf?queueN():0,p=pagesOf(r)[r.pg],g=headSeg(r,p),st=g?markAt(g.n,g.pos+g.size/2)||"none":null;
+ const sw=(a,on,l,s)=>`<button class="mopt" role="switch" aria-checked="${!!on}" data-r="${a}"><span><b>${l}</b><small>${s}</small></span><i class="msw"></i></button>`;
+ return`<div class="sheet rmore" id="rmore" role="group" aria-label="${L("Reader options","خيارات القراءة")}"><div class="row between"><b>${L("Reader options","خيارات القراءة")}</b><button class="round" data-r="more" aria-label="${L("Close","إغلاق")}">✕</button></div><div>
+ ${mf?`<button class="mopt" data-q="open"><span><b>${L("Today's review","مراجعة اليوم")}</b><small>${L("Weak ayat and today's portions","الآيات الضعيفة ومقاطع اليوم")}</small></span>${qn?`<em>${num(qn)}</em>`:""}</button>`:""}
+ ${sw("twins",S.settings.mutHL,L("Similar verses","المتشابهات"),L("Tint look-alike ayat; tap one to compare","تلوين الآيات المتشابهة، واضغط على آية للمقارنة"))}
+ ${r.mask?"":sw(r.cue?"full":"cue",r.cue,L("First letters only","الأوائل فقط"),L("Show how each word starts, recite the rest","يظهر أول كل كلمة وتُسمّع الباقي"))}
+ <div class="mopt"><span><b>${L("Text size","حجم الخط")}</b></span><span class="msz"><button data-r="smaller" aria-label="${L("Smaller text","خط أصغر")}">${L("A−","أ−")}</button><button data-r="bigger" aria-label="${L("Bigger text","خط أكبر")}">${L("A+","أ+")}</button></span></div>
+ <label class="mopt" for="rrec"><span><b>${L("Reciter","القارئ")}</b></span><select id="rrec">${Object.keys(RECITERS).map(k=>`<option value="${k}"${S.settings.reciter===k?" selected":""}>${esc(L(RECITERS[k][0],RECITERS[k][1]))}</option>`).join("")}</select></label>
+ ${st?`<button class="mopt" data-r="stat"><span><b>${L("Memorization status","حالة الحفظ")}</b><small>${esc(sname(g.n))}</small></span><em>${LABEL[st]}</em></button>`:""}
+ ${sw("focus",S.settings.focus,L("Focus mode","وضع التركيز"),L("Only the page and its controls","الصفحة وأزرارها فقط"))}</div></div>`}
 // big arrows beside the pages on a wide screen (the bottom bar has the same controls for keyboard and screen readers)
 function sideHTML(r){return`<button class="sidenav prev" data-r="prevpg" tabindex="-1" aria-hidden="true"${navEnd(r,-1)?" disabled":""}>${CHEV_R}</button><button class="sidenav next" data-r="nextpg" tabindex="-1" aria-hidden="true"${navEnd(r,1)?" disabled":""}>${CHEV_L}</button>`}
 function drawReader(){const el=$("reader");if(!reader){el.hidden=true;return}el.hidden=false;el.classList.toggle("focus",!!S.settings.focus);const r=reader;el.classList.toggle("mf",!r.partnerView);el.classList.toggle("wird",!r.partnerView&&!(r.mushaf&&!r.testing));
  const pages=r.list?pagesOf(r):[];r.pg=Math.max(0,Math.min(pages.length-1,r.pg||0));
- const top=`<div class="pbar" id="rtop"><button id="rclose" class="round" data-r="close" aria-label="${r.wird?L("Back to your wird","عودة إلى الورد"):L("Close","إغلاق")}">${r.wird?"↩":"✕"}</button><button class="round" data-r="focus" aria-pressed="${S.settings.focus}" aria-label="${L("Focus mode","وضع التركيز")}" title="${L("Focus mode","وضع التركيز")}">◎</button>${(()=>{const p=pages[r.pg],g=p&&(SEGP[p]||[])[0],st=g?markAt(g.n,g.pos+g.size/2)||"none":null;
-  const sp=pages.length?spPages(r):[],pt=sp.length>1?L("Pages ","الصفحتان ")+sp[0]+"–"+sp[1]:L("Page ","صفحة ")+p;
-  return st&&!r.partnerView?`<button class="pt" data-r="stat" aria-expanded="${!!r.stat}" aria-label="${L("Memorization status","حالة الحفظ")}: ${esc(sname(g.n))}, ${LABEL[st]}"><b id="pgtitle">${pt}</b><small>${esc(rTitle(r,p))} · <span class="dot c-${st}"></span>${SHORT[st]}</small></button>`
-  :`<div class="pt"><b id="pgtitle">${pages.length?pt:""}</b><small>${esc(rTitle(r,p))}</small></div>`})()}<span class="row">${WIDE.matches&&pages.length>1?`<button class="round" data-r="spread" aria-pressed="${spOn()}" aria-label="${L("Two-page spread","عرض صفحتين")}" title="${spOn()?L("Showing two pages · tap for one","صفحتان · اضغط لصفحة واحدة"):L("Showing one page · tap for two","صفحة واحدة · اضغط لصفحتين")}">${spOn()?ICO_BOOK:ICO_PAGE}</button>`:""}${pages.length?`<button class="round mtog" data-r="twins" aria-pressed="${!!S.settings.mutHL}" aria-label="${L("Mutashabihat mode","وضع المتشابهات")}" title="${S.settings.mutHL?L("Mutashabihat in colour · tap to hide","المتشابهات ملوّنة · اضغط للإخفاء"):L("Show mutashabihat in colour","لوّن المتشابهات")}">≈</button>`:""}<button class="round" data-r="smaller" aria-label="${L("Smaller text","خط أصغر")}">${L("A−","أ−")}</button><button class="round" data-r="bigger" aria-label="${L("Bigger text","خط أكبر")}">${L("A+","أ+")}</button></span></div>`;
+ const top=`<div class="pbar" id="rtop"><button id="rclose" class="round" data-r="close" aria-label="${r.wird?L("Back to your wird","عودة إلى الورد"):L("Close","إغلاق")}">${r.wird?"↩":"✕"}</button>${(()=>{const p=pages[r.pg],g=p&&headSeg(r,p),st=g?markAt(g.n,g.pos+g.size/2)||"none":null,nm=g?sname(g.n):"";
+  // the surah and how well you know it; the page number is in the bottom bar
+  if(!st||r.partnerView)return`<div class="pt"><b id="pgtitle">${esc(r.title||rTitle(r,p)||"")}</b>${p?`<small>${L("Page ","صفحة ")+p}</small>`:""}</div>`;
+  const ti=r.mushaf?nm:r.title,sub=r.mushaf?rTitle(r,p):String(r.title).startsWith(nm)?"":nm;
+  return`<button class="pt" data-r="stat" aria-expanded="${!!r.stat}" aria-label="${L("Memorization status","حالة الحفظ")}: ${esc(nm)}, ${LABEL[st]}"><b id="pgtitle">${esc(ti)}</b><small>${sub?`<span class="ptx">${esc(sub)}</span>`:""}<span class="dot c-${st}"></span>${SHORT[st]}</small></button>`})()}${r.partnerView?`<span class="row"><button class="round" data-r="smaller" aria-label="${L("Smaller text","خط أصغر")}">${L("A−","أ−")}</button><button class="round" data-r="bigger" aria-label="${L("Bigger text","خط أكبر")}">${L("A+","أ+")}</button></span>`:WIDE.matches&&pages.length>1?`<button class="round" data-r="spread" aria-pressed="${spOn()}" aria-label="${L("Two-page spread","عرض صفحتين")}" title="${spOn()?L("Showing two pages · tap for one","صفحتان · اضغط لصفحة واحدة"):L("Showing one page · tap for two","صفحة واحدة · اضغط لصفحتين")}">${spOn()?ICO_BOOK:ICO_PAGE}</button>`:`<span class="round" aria-hidden="true"></span>`}</div>`;
  if(r.err){morph(el,top+`<div class="rbody" data-k="rerr"><p>${L("Couldn't load the Quran text (mushaf.json). Check your connection, then try again.","تعذّر تحميل نص القرآن (mushaf.json). تحقق من الاتصال ثم أعد المحاولة.")}</p><button data-r="retry">${L("Try again","أعد المحاولة")}</button></div>`);return}
  if(!r.list){morph(el,top+`<div class="rbody" data-k="rload"><p class="muted">${r.slow?L("Still loading the mushaf text (1.5 MB). On a slow connection this takes a moment…","ما زال نص المصحف يُحمَّل (1.5 م.ب). يستغرق ذلك قليلًا على الاتصال البطيء…"):L("Loading the text…","جارٍ تحميل النص…")}</p></div>`);return}
  const left=r.list.length-r.shown;
  const tip=r.tath&&!r.read&&left?L("تثبيت passage: ayat with a look-alike elsewhere carry a dot. Tap one to compare them before you recite.","مقطع تثبيت: الآيات التي لها شبيه عليها نقطة. اضغط إحداها لتقارن بينها قبل أن تسمّع."):!r.read&&left&&!r.cue&&S.settings.reveal==="word"?L("Word by word: recite, then tap Next word (or the hidden ayah) to check each word.","كلمة كلمة: اقرأ غيبًا ثم اضغط «الكلمة التالية» أو الآية المخفية لتتحقق من كل كلمة."):r.cue?L("First letters only. Tap an ayah to show it in full.","أوائل الكلمات فقط. اضغط على الآية لتراها كاملة."):left?(r.cont&&r.shown===1?L("Recite what comes after this ayah, then tap Next ayah.","اقرأ ما بعد هذه الآية غيبًا، ثم اضغط «الآية التالية»."):L("Recite the blurred ayah from memory, then tap Next ayah. Tap it for its first word.","سمّع الآية المغطاة غيبًا، ثم اضغط «الآية التالية». اضغط عليها لترى أول كلمة.")):L("Tap an ayah to mark a stumble or see similar ayat.","اضغط على آية لتحديد تعثّر أو رؤية المتشابه.");
- const partner=r.mushaf&&!r.testing&&!r.partnerView?"":r.partnerView?`<p class="pbox">${L("Tap where your friend stumbles. Faded ayat are still ahead of them.","اضغط حيث يتعثّر صاحبك. الآيات الباهتة لم يصل إليها بعد.")}</p>`:pr&&pr.role==="host"?`<div class="pbox"><span>${L("Partner code","رمز الشريك")} <b dir="ltr">${pr.code}</b> · ${pr.peers?L("your partner is following","صاحبك يتابعك"):L("waiting for your partner","بانتظار صاحبك")}</span><button class="linkbtn" data-r="unhost">${L("Stop","إيقاف")}</button></div>`:`<div class="pbox">${r.mushaf&&!r.testing?(()=>{const qn=queueN();return`<button class="linkbtn qbtn" data-q="open">${L("Today's review","مراجعة اليوم")}${qn?` <span class="qn">${AD(qn)}</span>`:""}</button>`})():""}${r.mushaf&&r.mask&&!r.mv.size?`<span class="small muted">${L("Recite, then tap a hidden word to check it.","اقرأ غيبًا ثم اضغط كلمة مخفية لتتحقق منها.")}</span>`:""}${room&&!r.read?`<button class="linkbtn" data-r="host">${L("Recite to a partner","سمّع لصاحب")}</button>`:""}${!r.read&&r.list[r.shown]?listenLink(r.list[r.shown].n,r.list[r.shown].a,L("Listen to the next ayah","استمع للآية التالية")):r.list[0]&&(r.read||!left)?listenLink(r.list[0].n,r.list[0].a,L("Play from the first ayah","شغّل من أول آية"),"from"):""}</div>`;
+ const partner=r.mushaf&&!r.testing&&!r.partnerView?"":r.partnerView?`<p class="pbox">${L("Tap where your friend stumbles. Faded ayat are still ahead of them.","اضغط حيث يتعثّر صاحبك. الآيات الباهتة لم يصل إليها بعد.")}</p>`:pr&&pr.role==="host"?`<div class="pbox"><span>${L("Partner code","رمز الشريك")} <b dir="ltr">${pr.code}</b> · ${pr.peers?L("your partner is following","صاحبك يتابعك"):L("waiting for your partner","بانتظار صاحبك")}</span><button class="linkbtn" data-r="unhost">${L("Stop","إيقاف")}</button></div>`:room&&!r.read?`<div class="pbox"><button class="linkbtn" data-r="host">${L("Recite to a partner","سمّع لصاحب")}</button></div>`:"";
  const SP=spOn(),off=SP?spOff(r):0,csp=spOf(r,r.pg),win=k=>SP?Math.abs(spOf(r,k)-csp)<=1:Math.abs(k-r.pg)<=PGW,live=k=>SP?spOf(r,k)===csp:k===r.pg;
  const track=`<div class="pages${SP?" spread":""}" id="rpages"${r.ph&&!SP?` style="height:${r.ph}px"`:""}><div class="ptrack${drag?.on?" drag":""}" data-k="t${r.uid}${SP?"s":""}" style="transform:translate3d(calc(${csp} * (100% + ${spGap()}px)),0,0)">${off?`<section class="page ph blank" data-k="blank" aria-hidden="true"></section>`:""}${pages.map((p,k)=>win(k)?`<section class="page ${p%2?"pr":"pl"}" data-k="p${p}" data-pg="${k}" data-p="${p}" aria-label="${L("Page ","صفحة ")+p}"${live(k)?"":" inert"}>${pageHTML(r,p)}</section>`:`<section class="page ph" data-k="p${p}" data-pg="${k}" aria-hidden="true"></section>`).join("")}</div></div>`;
- morph(el,top+`<div class="rbody${S.settings.hide==="hide"?" hidemode":""}${S.settings.weakline?"":" noweak"}${S.settings.mutHL?"":" notwin"}" style="--ayah:${S.settings.font}px">${r.shown===0||r.partnerView?`<p class="small muted tip">${tip}</p>`:""}${fontNote()}${partner}${track}${pages.length>1&&r.partnerView?`<div class="pgnav" dir="rtl"><button class="round" data-r="prevpg" aria-label="${L("Previous page","الصفحة السابقة")}">›</button><span id="pgcount">${SP?AD(csp+1)+" / "+AD(spCount(r)):AD(r.pg+1)+" / "+AD(pages.length)}</span><button class="round" data-r="nextpg" aria-label="${L("Next page","الصفحة التالية")}">‹</button></div>`:""}${r.mushaf?"":left?`<p class="small muted">${L(left+" left","بقي: "+left)}</p>`:summaryHTML()}<p class="small muted credit">${L("Text and page layout: KFGQPC Uthmanic Hafs v3.0, via quran-text (quran.ws), CC BY 4.0. Font © King Fahd Glorious Quran Printing Complex.","النص وتخطيط الصفحات: مصحف المدينة برواية حفص من مجمع الملك فهد (الإصدار 3.0)، عبر <bdi>quran-text (quran.ws)</bdi> برخصة <bdi>CC BY 4.0</bdi>. الخط © مجمع الملك فهد لطباعة المصحف الشريف.")}</p></div>`+(r.sel!=null?sheetHTML(r):r.stat?statSheetHTML(r,pages[r.pg]):"")+`${r.mushaf&&!r.testing&&r.mask?`<div class="rfoot mbar" id="rfoot">${navHTML(r)}<div class="racts"><button class="primary" data-r="mword">${L("Word","كلمة")}</button><button data-r="maya">${L("Ayah","آية")}</button><button data-r="mpage">${L("Page","الصفحة")}</button><button data-r="mreset" aria-label="${L("Hide again","أعد الإخفاء")}" title="${L("Hide again","أعد الإخفاء")}">↺</button><button data-r="mask" aria-pressed="true">${L("Done","إنهاء")}</button></div></div>${sideHTML(r)}`:r.mushaf&&!r.testing?`<div class="rfoot mf" id="rfoot">${navHTML(r)}<div class="racts"><button data-r="${r.cue?"full":"cue"}" aria-pressed="${r.cue}">${L("Letters","الأوائل")}</button><button data-r="mask" aria-pressed="false">${L("Hide","إخفاء")}</button><button data-r="test">${L("Test me","اختبرني")}</button><button class="bm" data-r="bm" aria-pressed="${isBm(pages[r.pg])}" aria-label="${isBm(pages[r.pg])?L("Remove bookmark","أزل العلامة"):L("Bookmark this page","ضع علامة على الصفحة")}">${isBm(pages[r.pg])?"★":"☆"}</button><button class="primary" data-r="playpage" aria-label="${L("Play this page","شغّل الصفحة")}">▶<span class="lbl"> ${L("Play","شغّل")}</span></button></div></div>${sideHTML(r)}`:r.partnerView?`<div class="rfoot" id="rfoot"><button class="primary" data-r="close">${L("Stop listening","أوقف الاستماع")}</button></div>`:`<div class="rfoot mf wird" id="rfoot">${navHTML(r)}<div class="racts">${left?`<button data-r="reveal" aria-pressed="${S.settings.reveal==="word"}" aria-label="${L("Word by word","كلمة كلمة")}">${L("Word","كلمة")}</button><button data-r="all">${L("All","الكل")}</button>${S.settings.reveal==="word"?`<button class="primary" id="rnext" data-r="nextword">${L("Next word","الكلمة التالية")}</button><button class="r2" data-r="next">${L("Ayah","الآية")}</button>`:`<button class="primary" id="rnext" data-r="next">${L("Next ayah","الآية التالية")}</button>`}${r.partnerView?"":`<button class="r2" data-r="hear" aria-label="${L("Hear the hidden ayah","استمع إلى الآية المخفية")}">▶<span class="lbl"> ${L("Hear","استمع")}</span></button>`}${r.testing?`<button class="r2" data-r="untest">${L("Stop","إيقاف")}</button>`:""}`:r.testing?`<button class="primary" id="rdone" data-r="untest">${L("Done testing","انتهى الاختبار")}</button>`:`${!r.read&&!r.partnerView&&sessParts(r).length?`<div class="seg3 conf" role="group" aria-label="${L("How did it go?","كيف كان؟")}">${CONF().map(([v,l])=>`<button data-r="conf" data-v="${v}" aria-pressed="${r.conf===v}">${l}</button>`).join("")}</div>`:""}<button class="primary" id="rdone" data-r="finish">${r.check?L("Tick as recited","علّمها مقروءة"):L("Finish","إنهاء")}</button>`}</div></div>${sideHTML(r)}`}`);
+ morph(el,top+`<div class="rbody${S.settings.hide==="hide"?" hidemode":""}${S.settings.weakline?"":" noweak"}${S.settings.mutHL?"":" notwin"}" style="--ayah:${S.settings.font}px">${r.shown===0||r.partnerView?`<p class="small muted tip">${tip}</p>`:""}${fontNote()}${partner}${track}${pages.length>1&&r.partnerView?`<div class="pgnav" dir="rtl"><button class="round" data-r="prevpg" aria-label="${L("Previous page","الصفحة السابقة")}">›</button><span id="pgcount">${SP?AD(csp+1)+" / "+AD(spCount(r)):AD(r.pg+1)+" / "+AD(pages.length)}</span><button class="round" data-r="nextpg" aria-label="${L("Next page","الصفحة التالية")}">‹</button></div>`:""}${r.mushaf?"":left?`<p class="small muted">${L(left+" left","بقي: "+left)}</p>`:summaryHTML()}<p class="small muted credit">${L("Text and page layout: KFGQPC Uthmanic Hafs v3.0, via quran-text (quran.ws), CC BY 4.0. Font © King Fahd Glorious Quran Printing Complex.","النص وتخطيط الصفحات: مصحف المدينة برواية حفص من مجمع الملك فهد (الإصدار 3.0)، عبر <bdi>quran-text (quran.ws)</bdi> برخصة <bdi>CC BY 4.0</bdi>. الخط © مجمع الملك فهد لطباعة المصحف الشريف.")}</p></div>`+(r.sel!=null?sheetHTML(r):r.stat?statSheetHTML(r,pages[r.pg]):r.more&&!r.partnerView?moreHTML(r):"")+`${r.mushaf&&!r.testing&&r.mask?`<div class="rfoot mbar" id="rfoot">${navHTML(r)}<div class="racts"><button class="primary" data-r="mword">${L("Word","كلمة")}</button><button data-r="maya">${L("Ayah","آية")}</button><button data-r="mpage">${L("Page","الصفحة")}</button><button data-r="mreset" aria-label="${L("Hide again","أعد الإخفاء")}" title="${L("Hide again","أعد الإخفاء")}">↺</button><button data-r="mask" aria-pressed="true">${L("Done","إنهاء")}</button></div></div>${sideHTML(r)}`:r.mushaf&&!r.testing?`<div class="rfoot mf" id="rfoot">${navHTML(r)}<div class="racts"><button data-r="mask" aria-pressed="false">${L("Hide","إخفاء")}</button><button data-r="test">${L("Test me","اختبرني")}</button><button class="bm" data-r="bm" aria-pressed="${isBm(pages[r.pg])}" aria-label="${isBm(pages[r.pg])?L("Remove bookmark","أزل العلامة"):L("Bookmark this page","ضع علامة على الصفحة")}">${isBm(pages[r.pg])?"★":"☆"}</button><button class="primary" data-r="playpage" aria-label="${L("Play this page","شغّل الصفحة")}">▶<span class="lbl"> ${L("Play","شغّل")}</span></button></div></div>${sideHTML(r)}`:r.partnerView?`<div class="rfoot" id="rfoot"><button class="primary" data-r="close">${L("Stop listening","أوقف الاستماع")}</button></div>`:`<div class="rfoot mf wird" id="rfoot">${navHTML(r)}<div class="racts">${left?`<button data-r="reveal" aria-pressed="${S.settings.reveal==="word"}" aria-label="${L("Word by word","كلمة كلمة")}">${L("Word","كلمة")}</button><button data-r="all">${L("All","الكل")}</button>${S.settings.reveal==="word"?`<button class="primary" id="rnext" data-r="nextword">${L("Next word","الكلمة التالية")}</button><button class="r2" data-r="next">${L("Ayah","الآية")}</button>`:`<button class="primary" id="rnext" data-r="next">${L("Next ayah","الآية التالية")}</button>`}${r.partnerView?"":`<button class="r2" data-r="hear" aria-label="${L("Hear the hidden ayah","استمع إلى الآية المخفية")}">▶<span class="lbl"> ${L("Hear","استمع")}</span></button>`}${r.testing?`<button class="r2" data-r="untest">${L("Stop","إيقاف")}</button>`:""}`:r.testing?`<button class="primary" id="rdone" data-r="untest">${L("Done testing","انتهى الاختبار")}</button>`:`${!r.read&&!r.partnerView&&sessParts(r).length?`<div class="seg3 conf" role="group" aria-label="${L("How did it go?","كيف كان؟")}">${CONF().map(([v,l])=>`<button data-r="conf" data-v="${v}" aria-pressed="${r.conf===v}">${l}</button>`).join("")}</div>`:""}<button class="primary" id="rdone" data-r="finish">${r.check?L("Tick as recited","علّمها مقروءة"):L("Finish","إنهاء")}</button>${(x=>!x?"":canPlay(x.n,x.a)?`<button class="rplay" data-play="${x.n}:${x.a}" data-mode="from" aria-label="${L("Play from the first ayah","شغّل من أول آية")}">${ICO_PLAY}</button>`:`<a class="rplay" href="${audioURL(x.n,x.a)}" target="_blank" rel="noopener" aria-label="${L("Listen","استمع")}">${ICO_PLAY}</a>`)(r.list[0])}`}</div></div>${sideHTML(r)}`}`);
  afterDraw(el,r);if(pr&&pr.role==="host"&&!r.partnerView)sendState()}
 // after a draw: fit the open page now and its neighbours when idle; follow the open page's height; measure the footer
 let pageRO=null,footRO=null,roPage=null,roFoot=null;
@@ -2138,11 +2114,11 @@ function suggestion(){const r=reader,pages=Math.max(1,new Set(r.list.map(x=>x.p)
 function summaryHTML(){const r=reader,n=r.slips.size,s=r.mark&&!r.cont&&!S.settings.auto&&!r.partnerView?suggestion():null;
  return`<div class="rsum stack"><h2>${n?L(n+" ayah"+(n>1?"s":"")+" marked","آيات محددة: "+n):L("No stumbles marked","لا تعثّر")}</h2>${s&&s!==mark(r.mark)&&!(mark(r.mark)==="new"&&s==="solid")?`<p class="small">${L(`From this recitation, “${LABEL[s]}” fits ${esc(sname(r.mark))}.`,`بحسب هذا التسميع، الأنسب لسورة ${esc(sname(r.mark))}: «${LABEL[s]}».`)}</p><div><button data-r="apply"${dis()}>${L("Mark it","اجعلها:")} ${LABEL[s]}</button></div>`:""}${r.cont?`<div><button data-r="again">${L("Another ayah","آية أخرى")}</button></div>`:""}</div>`}
 // a stumble brings the ayah back tomorrow; each clean recital when it is due pushes it further out, and after 14 days it is healed
-function keepSlips(){const r=reader;if(!ready||!r.list||r.partnerView||r.kept)return;r.kept=true;const slips={...S.slips},d=todayStr();let dirty=false;
+function keepSlips(){const r=reader;if(!ready||!r.list||r.partnerView||r.kept)return;r.kept=true;const slips={...S.slips},d=todayStr(),had=dueSlips().length;let dirty=false;
  r.list.slice(0,r.shown).forEach((x,i)=>{const id=x.n+":"+x.a,o=slips[id];
   if(r.slips.has(id)){const k={...(o?.k||{})},t=r.slips.get(id);k[t]=(k[t]||0)+1;slips[id]={...(o||{}),c:Math.min(99,(o?.c||0)+1),d,iv:1,due:addDays(d,1),p:x.p,k};dirty=true}
   else if(o&&r.recited.has(i)&&o.due<=d){const nx=STEPS.find(v=>v>(o.iv||1));if(nx)slips[id]={...o,iv:nx,due:addDays(d,nx),lr:d};else delete slips[id];dirty=true}});
- if(dirty)S.slips=slips;
+ if(dirty){S.slips=slips;weakTick(had)}
  // one line per surah recited from memory in this session: pages covered and stumbles by kind
  if(!r.read){const by={};r.list.slice(0,r.shown).forEach((x,i)=>{if(x.n<2||!(r.recited.has(i)||r.slips.has(x.n+":"+x.a)))return;const b=by[x.n]||(by[x.n]={a:0,f:0,m:0,t:0});b.a++;const k=r.slips.get(x.n+":"+x.a);if(k)b[k]++});
   const rec={...S.rec};for(const[n,b]of Object.entries(by)){const u=byN(+n),p=Math.round(b.a/Q[n-1].length*u.size*100)/100;if(p<=0)continue;rec["s"+n]=[...(rec["s"+n]||[]),{d,p,f:b.f,m:b.m,t:b.t}].slice(-8);dirty=true;
@@ -2153,8 +2129,9 @@ function keepSlips(){const r=reader;if(!ready||!r.list||r.partnerView||r.kept)re
 function rateOf(list){if(!list?.length)return null;let w=0,st=0,pg=0;list.slice(-3).forEach((x,i,a)=>{const k=i===a.length-1?2:1;st+=k*(x.f+x.m+x.t);pg+=k*x.p;w+=k});return pg?st/pg:null}
 function autoMark(n,list){const rate=rateOf(list),cur=mark(n);if(rate===null)return;let to=rate<=.15?"solid":rate<=.8?"need":"hard";
  if(cur==="new"&&to!=="hard")return;if(to===cur)return;undo=JSON.stringify(S);setMark(n,to);changed();setTimeout(()=>toast(L(`${sname(n)} moved to ${LABEL[to]}`,`نُقلت سورة ${sname(n)} إلى «${LABEL[to]}»`)),50)}
-function reciteItem(id){const t=S.today;if(id==="sabaq"){const sb=t.sabaq,u=byN(sb.n),a=Math.floor(sb.from+1e-6),b=Math.ceil(sb.to-1e-6)-1;openReader({title:sname(u.n)+" · "+pageText(sb.from,sb.to),build:()=>ayat(sb.n,a,b),read:true});return}
- if(id==="recent"){const sb=t.sabaq,u=byN(sb.n),from=Math.max(u.s,sb.from-5),a=Math.floor(from+1e-6),b=Math.ceil(sb.from-1e-6)-1;openReader({title:sname(u.n)+L(" · recent pages"," · الصفحات القريبة"),build:()=>ayat(sb.n,a,b)});return}
+function reciteItem(id){const t=S.today;if(id==="weak"){const ids=dueSlips();openReader({title:L("Weak ayat","الآيات الضعيفة"),check:"weak",build:()=>ids.map(k=>{const[n,a]=k.split(":").map(Number);return ayat(n)[a-1]}).filter(Boolean)});return}
+ if(id==="sabaq"){const sb=t.sabaq,u=byN(sb.n),a=Math.floor(sb.from+1e-6),b=Math.ceil(sb.to-1e-6)-1;openReader({title:sname(u.n),build:()=>ayat(sb.n,a,b),read:true});return}
+ if(id==="recent"){const sb=t.sabaq,u=byN(sb.n),from=Math.max(u.s,sb.from-5),a=Math.floor(from+1e-6),b=Math.ceil(sb.from-1e-6)-1;openReader({title:sname(u.n)+L(", recent pages","، الصفحات القريبة"),check:"recent",build:()=>ayat(sb.n,a,b)});return}
  const [k,n,fr]=id.split(":"),it=t.items[k].find(i=>i.n===+n&&String(i.from)===fr)||t.items[k].find(i=>i.n===+n);if(it)openReader({title:sname(it.n)+(it.of>1?" · "+partLabel(it):""),mark:it.of>1?null:it.n,check:id,build:()=>it.of>1?ayatIn(it.n,it.s,it.e):ayat(it.n)});else if(+n>=1)openReader({title:sname(+n),mark:+n,build:()=>ayat(+n)})}
 
 let wkF="all";
@@ -2186,7 +2163,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(d.recite){reciteItem(d.recite);return}
  if(d.surah){const n=+d.surah;openReader({title:sname(n),mark:n,build:()=>ayat(n)});return}
  if(d.cont){const o=contTest();if(o)openReader(o);return}
- if(d.weakdue){const ids=dueSlips();openReader({title:L("Weak ayat","الآيات الضعيفة"),build:()=>ids.map(k=>{const[n,a]=k.split(":").map(Number);return ayat(n)[a-1]}).filter(Boolean)});return}
+ if(d.weakdue){reciteItem("weak");return}
  if(d.testpage){const p=+d.testpage,n=+d.n;openReader({title:L("Page ","صفحة ")+p,build:()=>ayat(n,p,p)});return}
  if(d.pair){const v=S.verses.find(x=>x.id===d.pair);if(v)openReader({title:L("Similar pair","آيتان متشابهتان"),read:true,build:()=>[ayat(v.n1)[v.a1-1],ayat(v.n2)[v.a2-1]].filter(Boolean)});return}
  if(d.practise){const[n,a]=d.practise.split(":").map(Number);openReader({title:sname(n)+" "+a,build:()=>ayat(n).slice(a-1,a)});return}
@@ -2227,7 +2204,8 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
   if(a==="smaller"||a==="bigger"){S.settings.font=Math.min(48,Math.max(20,S.settings.font+(a==="bigger"?3:-3)));if(ready)save();drawReader();return}
   if(a==="host"){startPartner("host",String(1000+Math.floor(Math.random()*9000))).then(ok=>{if(!ok)toast(L("Couldn't start a partner session here","تعذّر بدء جلسة مع صاحب هنا"));drawReader()});return}
   if(a==="unhost"){endPartner();drawReader();return}
-  if(a==="stat"){r.stat=!r.stat;r.sel=null;drawReader();return}
+  if(a==="stat"){r.stat=!r.stat;r.more=false;r.sel=null;drawReader();return}
+  if(a==="more"){r.more=!r.more;r.stat=false;r.sel=null;r.sim=null;r.mm=false;drawReader();if(!r.more)$("rmoreb")?.focus({preventScroll:true});return}
   // the text stays hidden while it plays; tap the ayah to reveal it once you have checked yourself
   if(a==="hear"){if(r.shown<r.list.length)playList(r.list,r.shown,{cont:false});return}
   if(a==="playpage"){const p=pagesOf(r)[r.pg],i=r.list.findIndex(x=>x.q>=p);if(i<0)return;playList(r.list,i);return}
@@ -2291,10 +2269,10 @@ document.addEventListener("keydown",e=>{const el=$("spk");if(!el?.open)return;e.
 document.addEventListener("input",e=>{if(e.target.id==="tocq"&&dlg){dlg.q=e.target.value;$("toclist").innerHTML=tocRows(dlg.tt||"s",dlg.q,tocCur());return}const pq=e.target.dataset?.pickq;if(pq){pickQ[pq]=e.target.value;const q=norm(pickQ[pq]);e.target.nextElementSibling.querySelectorAll("button").forEach(b=>{const u=byN(+b.dataset.n);b.hidden=!!q&&!(u._f||(u._f=norm(u.n+" "+u.en+" "+u.ar))).includes(q)});return}
  if(e.target.id!=="ob-q")return;const o=obState();o.q=e.target.value;const q=norm(o.q);document.querySelectorAll(".ob .jgrid.sg .jp").forEach(b=>{const u=byN(+b.dataset.ob.split(":")[1]);b.hidden=!!q&&!(u._f||(u._f=norm(u.n+" "+u.en+" "+u.ar))).includes(q)})});
 document.addEventListener("keydown",e=>{if(!reader&&sheetN&&e.key==="Escape"){sheetN=null;render();return}if(!reader&&(e.key==="Enter"||e.key===" ")&&e.target.matches?.(".srow[data-sheet]")){e.preventDefault();e.target.click()}});
-document.addEventListener("keydown",e=>{if(!reader||$("dlg").open)return;if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!e.target.closest?.("input,select,textarea")&&reader.list){e.preventDefault();goPage(pgStep(reader,e.key==="ArrowLeft"?1:-1));return}if(e.key==="Escape"){if(reader.sel!=null){reader.sel=null;reader.sim=null;drawReader()}else{keepSlips();closeReader()}return}
+document.addEventListener("keydown",e=>{if(!reader||$("dlg").open)return;if((e.key==="ArrowLeft"||e.key==="ArrowRight")&&!e.target.closest?.("input,select,textarea")&&reader.list){e.preventDefault();goPage(pgStep(reader,e.key==="ArrowLeft"?1:-1));return}if(e.key==="Escape"){if(reader.sel!=null||reader.stat||reader.more){reader.sel=null;reader.sim=null;reader.stat=reader.more=false;drawReader()}else{keepSlips();closeReader()}return}
  if((e.key==="Enter"||e.key===" ")&&e.target.dataset?.aya!==undefined){e.preventDefault();ayaTap(e.target)}});
 // tap a revealed ayah to act on it; tap the next hidden one for its first word
-function ayaTap(el){const r=reader,i=+el.dataset.aya;r.stat=false;if(i<r.shown){r.sel=r.sel===i?null:i;const x=r.list[i],xid=x&&x.n+":"+x.a;r.sim=r.sel!=null&&S.settings.mutHL&&hasMut(xid)?xid:null;r.mm=!!r.sim;simAll=null;if(r.sim&&!MUT&&Q)loadMut().then(()=>reader===r&&drawReader()).catch(()=>{});drawReader()}else if(i===r.shown){if(S.settings.reveal==="word")nextWord();else if(!r.hint){r.hint=true;drawReader()}}}
+function ayaTap(el){const r=reader,i=+el.dataset.aya;r.stat=r.more=false;if(i<r.shown){r.sel=r.sel===i?null:i;const x=r.list[i],xid=x&&x.n+":"+x.a;r.sim=r.sel!=null&&S.settings.mutHL&&hasMut(xid)?xid:null;r.mm=!!r.sim;simAll=null;if(r.sim&&!MUT&&Q)loadMut().then(()=>reader===r&&drawReader()).catch(()=>{});drawReader()}else if(i===r.shown){if(S.settings.reveal==="word")nextWord();else if(!r.hint){r.hint=true;drawReader()}}}
 // word-by-word self-test: each tap shows one more word; the last word completes the ayah
 const wordsIn=x=>x.t.split(" ").length;
 function nextWord(){const r=reader;if(!r||!r.list||r.shown>=r.list.length)return;r.words=(r.words||0)+1;
@@ -2304,7 +2282,7 @@ document.addEventListener("click",e=>{if(!reader)return;const w=e.target.closest
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tocq"){e.preventDefault();const b=$("toclist")?.querySelector(".tocrow");if(b)tocGo(b.dataset.toc);return}if(e.key==="Enter"&&e.target.id==="rgo"&&reader){e.preventDefault();$("reader").querySelector('[data-r="gopg"]')?.click()}});
 loadHave();loadAidx();
 // ---- magnetic buttons: the main actions lean a few pixels toward a mouse pointer (never on touch, never with reduced motion) ----
-{const fine=matchMedia("(hover:hover) and (pointer:fine)"),calm=matchMedia("(prefers-reduced-motion: reduce)"),SEL=".primary,.mp-pp,.cont,.gl:not(.gl-static),.obopt";let cur=null;
+{const fine=matchMedia("(hover:hover) and (pointer:fine)"),calm=matchMedia("(prefers-reduced-motion: reduce)"),SEL=".primary,.mp-pp,.cont,.obopt";let cur=null;
  const off=()=>{if(cur){cur.style.translate="";cur.classList.remove("mag");cur=null}};
  document.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse"||!fine.matches||calm.matches)return off();const b=e.target.closest?.(SEL);if(b!==cur)off();if(!b||b.disabled)return;cur=b;
   const r=b.getBoundingClientRect(),m=Math.min(6,Math.max(3,r.width*.03)),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;b.classList.add("mag");b.style.translate=`${(dx*2*m).toFixed(1)}px ${(dy*2*m*.6).toFixed(1)}px`},{passive:true});

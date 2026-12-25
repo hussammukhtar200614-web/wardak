@@ -1,4 +1,4 @@
-# وردك (Wardak): installable offline hifz planner (v40)
+# وردك (Wardak): installable offline hifz planner (v42)
 
 Wardak (وردك, "your daily portion"), formerly *Hifz planner*. Your existing data carries over: marks, history and downloaded audio use the same storage keys as before.
 
@@ -28,7 +28,7 @@ tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub
 - **Similar verses:** fully local lookup that highlights whole words only, so letters stay connected. Context of ±1–2 ayat, an "only surahs I've memorized" filter, and a watchlist (Review → Watchlist) with both ayat side by side.
 - **Themes:** Light (parchment), **Sepia** (warm paper), **Warm night** (low-light amber on deep brown) and Night. The ☀/◑/☽/☾ button cycles through them; Me → Look has them too.
 - **Mushaf page turns:** drag or flick pages (right-to-left), use the ‹ › buttons, or the arrow keys. Only the open page and its neighbours are drawn.
-- **Navigation:** the ⌕ quick jump finds a surah by number or name (Arabic or English, with or without diacritics, hamza or alef forms), "juz 5" / "جزء ٥", or a page number. **Focus mode** (◎ in the reader) hides everything except the page and controls. JSON export and import are under Me → Backup.
+- **Navigation:** the ⌕ quick jump finds a surah by number or name (Arabic or English, with or without diacritics, hamza or alef forms), "juz 5" / "جزء ٥", or a page number. **Focus mode** (More in the reader) hides everything except the page and controls. JSON export and import are under Me → Backup.
 
 ## Data notes and fallbacks
 - **Positions:** `page + line/15` on the 15-line Madinah page.
@@ -37,6 +37,18 @@ tools/                 build_audio.py, build_pwa.py, build_mutashabihat.mjs, rub
 - **Imlaei:** the bundled dataset is Uthmani only. "Simplified" is a normalized display, not a true Imlaei spelling edition.
 - **Search and similar-verse matching** ignore diacritics, Quranic signs, tatweel, and the أ/إ/آ/ٱ→ا, ى→ي, ة→ه variants. The full vocalized text is always what's displayed.
 - **Saving:** outside claude.ai, data saves to this browser's localStorage. Use Backup to move it to another device.
+
+## What's new in v42
+- **A much shorter Today.** Each surah has one row with its status, pages, Recite and a tick. A surah with several parts folds into its row: tap it to see each part. A bar along the top shows the whole day, one segment per part, filled as you go.
+- **One order for the day.** Weak ayat and تثبيت come first, then new hifz, recent pages, newly memorized surahs, needs revision and revised. The button at the top always opens the next part in that order.
+- **Weak ayat and recent pages have their own ticks.** They count towards finishing the day. They do not add to the pages logged.
+- **Reader bars that fit a phone.** The bottom bar has Contents, previous, page number, next and More. The ≈ button used to run off the edge of small phones in English.
+- **More** holds similar verses, first letters, text size, reciter, memorization status, focus mode and, in the mushaf, today's review.
+- **One-line header.** Language and theme are in Me, under Look and language. The settings button at the top of every tab goes straight there.
+
+## What's new in v41
+- **Today's ticks stay.** Closing or reloading the app part-way through a session used to clear the day's ticks and any surah added by hand, so Finish logged fewer pages than you recited. Today's session now comes back exactly as you left it.
+- **Goal dates work for every surah.** A "finish it by" date was only kept for surahs 2–16; it is now kept for all 114.
 
 ## What's new in v40
 - **A calmer mutashabihat drawer.** It now opens only for ayat that have entries in `mutashabihat.json`. Tapping any other ayah in mutashabihat mode opens its normal sheet. The drawer no longer has empty-state cards, made-up comparisons or forced placeholders. The ≈ button on an ayah's sheet, and the link in Review → Weak, appear only when that ayah has look-alikes.
